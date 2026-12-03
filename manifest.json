@@ -1,0 +1,9 @@
+{
+  "name": "N o'clock 開業準備",
+  "short_name": "N o'clock",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf5ee",
+  "theme_color": "#5a2c0e",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
