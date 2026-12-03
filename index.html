@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>N o'clock 開業準備</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#5a2c0e">
+<meta name="theme-color" content="#2b190e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="N o'clock">
@@ -13,154 +13,307 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#faf5ee; --card:#ffffff; --ink:#2e1c10; --sub:#8a7363; --line:#eadccb;
-  --brand:#5a2c0e; --brand2:#a8622a; --accent:#c27a35; --soft:#f6ebdc;
-  --red:#c0392b; --redbg:#fdecea; --amber:#b9770e; --amberbg:#fff4dc;
-  --green:#2e7d4f; --greenbg:#e5f4ea; --blue:#2f6db5; --bluebg:#e6effa; --gray:#7d7268; --graybg:#f0ebe6;
+  --bg:#f7f2ea; --card:#fffdf9; --ink:#22150c; --sub:#7d6a5b; --line:#e9dccb; --soft:#f1e6d6;
+  --espresso:#2b190e; --brand:#4a2a14; --caramel:#c8782e; --gold:#e3b26b; --cream:#fbefdf;
+  --red:#c0392b; --redbg:#fbe9e6; --amber:#a86a08; --amberbg:#fdf1d8; --green:#2f7d52; --greenbg:#e3f2e8;
+  --blue:#2d67ad; --bluebg:#e5eefa; --gray:#776a60; --graybg:#efe9e3;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+  --r:16px; --shadow:0 1px 0 rgba(74,42,20,.05),0 6px 18px rgba(74,42,20,.06);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#17110d; --card:#221913; --ink:#f3e8dc; --sub:#b49e8b; --line:#3a2c22; --soft:#2b2018;
-    --redbg:#3a1c18; --amberbg:#3a2c12; --greenbg:#17301f; --bluebg:#172638; --graybg:#2c241e; --red:#ef8a7c; --amber:#e8b45a; --green:#7cc79a; --blue:#8db8ea; --gray:#b5a89c; }
+  :root{ --bg:#15100c; --card:#1f1712; --ink:#f4e9dc; --sub:#b8a493; --line:#35281f; --soft:#2a2019; --cream:#2a2019;
+    --redbg:#3a1c18; --amberbg:#392b12; --greenbg:#16301f; --bluebg:#162538; --graybg:#2a231d;
+    --red:#f08a7c; --amber:#e9b65a; --green:#7cc99b; --blue:#8fbaec; --gray:#b9ab9e; --shadow:none; }
 }
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans JP",system-ui,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-/* ---------- login ---------- */
-#login{min-height:100svh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#4a230b,#a8622a)}
-.lbox{width:100%;max-width:360px;background:var(--card);border-radius:20px;padding:28px 24px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.logo{font-family:"Noto Serif JP",serif;font-size:30px;font-weight:700;letter-spacing:.02em;color:var(--brand)}
-.logo small{display:block;font:500 13px "Noto Sans JP";color:var(--sub);letter-spacing:.1em;margin-top:2px}
+.serif{font-family:"Shippori Mincho",serif}
+.num{font-family:"Cormorant Garamond","Shippori Mincho",serif;font-variant-numeric:lining-nums}
+/* login */
+#login{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 20% 0%,#7a4520,#2b190e 70%)}
+.lbox{width:100%;max-width:380px;background:var(--card);border-radius:24px;padding:32px 26px 26px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:700;color:var(--brand);line-height:1}
+.logo small{display:block;font:500 13px "Zen Kaku Gothic New";color:var(--sub);letter-spacing:.14em;margin-top:8px}
 .field{display:block;margin-top:14px}
-.field span{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
-.field input,.field select,.field textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.field textarea{min-height:84px;resize:vertical;line-height:1.6}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 18px;font-weight:700;background:var(--brand);color:#fff;min-height:44px}
-.btn.wide{width:100%;margin-top:20px}
+.field>span{display:block;font-size:13px;color:var(--sub);margin-bottom:5px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;font-size:16px;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--caramel)}
+.field textarea{min-height:90px;resize:vertical;line-height:1.7}
+.field input:disabled,.field select:disabled,.field textarea:disabled{opacity:.9;background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:12px 18px;font-weight:700;background:var(--brand);color:#fff;min-height:48px;font-size:15px}
+.btn.wide{width:100%;margin-top:18px}
 .btn.ghost{background:var(--soft);color:var(--brand)}
 .btn.danger{background:var(--redbg);color:var(--red)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13px;border-radius:10px}
 .err{color:var(--red);font-size:13px;margin-top:10px;min-height:1em}
-.note{font-size:12px;color:var(--sub);margin-top:14px;line-height:1.7}
-/* ---------- app ---------- */
-header.top{position:sticky;top:0;z-index:5;background:var(--brand);color:#fbeedd;padding:calc(var(--safe-t) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
-header.top .t{font-family:"Noto Serif JP",serif;font-weight:700;font-size:18px}
-header.top .u{margin-left:auto;font-size:12px;opacity:.8}
-.demo{background:#fbca04;color:#3b2a00;font-size:12px;text-align:center;padding:4px 8px}
-main{padding:14px 16px calc(84px + var(--safe-b));max-width:760px;margin:0 auto}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:var(--safe-b)}
-nav.tabs button{background:none;border:0;padding:8px 0 9px;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px}
-nav.tabs button svg{width:22px;height:22px}
-nav.tabs button.on{color:var(--brand);font-weight:700}
-/* home */
-.hero{background:linear-gradient(135deg,#5a2c0e,#b06a2c);color:#fbeedd;border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
-.hero .k{font-size:12px;opacity:.8}
-.hero .big{font-family:"Noto Serif JP",serif;font-size:52px;line-height:1;font-weight:700}
-.hero .big small{font-size:18px;margin-left:4px}
-.hero .d{text-align:right;font-size:13px}
-.hero .d b{display:block;font-size:17px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.stat .k{font-size:12px;color:var(--sub)}
-.stat .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
-.stat .v small{font-size:13px;color:var(--sub);font-weight:500;margin-left:4px}
-.bar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:var(--accent);border-radius:8px}
-h2.sec{font-size:15px;margin:22px 0 8px;display:flex;align-items:baseline;gap:8px}
+.note{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.7}
+/* shell */
+header.top{position:sticky;top:0;z-index:10;background:var(--espresso);color:var(--cream);padding:calc(var(--safe-t) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
+@media (prefers-color-scheme: dark){ header.top{color:#fbefdf} }
+header.top .t{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;line-height:1;letter-spacing:.01em}
+header.top .t small{font:500 11px "Zen Kaku Gothic New";letter-spacing:.16em;opacity:.7;margin-left:8px}
+.me{margin-left:auto;display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;padding:2px}
+.me .nm{font-size:12px;opacity:.85;text-align:right;line-height:1.3}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px;flex:0 0 auto}
+.av.sm{width:24px;height:24px;font-size:11px}
+.av.lg{width:56px;height:56px;font-size:22px}
+.demo{background:#f6d365;color:#3b2a00;font-size:12px;text-align:center;padding:5px 8px}
+main{padding:16px 16px calc(96px + var(--safe-b));max-width:820px;margin:0 auto}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--safe-b)}
+nav.tabs button{background:none;border:0;padding:9px 0 8px;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:500}
+nav.tabs svg{width:23px;height:23px}
+nav.tabs button.on{color:var(--caramel);font-weight:700}
+h1.pg{font-family:"Shippori Mincho",serif;font-size:24px;margin:4px 2px 12px;line-height:1.3}
+h1.pg small{display:block;font:500 13px "Zen Kaku Gothic New";color:var(--sub);margin-top:2px}
+h2.sec{font-size:16px;margin:26px 2px 10px;display:flex;align-items:baseline;gap:8px;font-weight:700}
 h2.sec .c{font-size:12px;color:var(--sub);font-weight:500}
-.phases{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px}
-.ph{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%}
-.ph:last-child{border-bottom:0}
-.ph .n{font-weight:700;font-size:14px}
-.ph .p{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
-.ph .bar{grid-column:1/-1;margin-top:2px}
-.ph .r{grid-column:1/-1;font-size:11px;color:var(--sub)}
+h2.sec .more{margin-left:auto;font-size:13px;color:var(--caramel);background:none;border:0;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card+.card{margin-top:12px}
+.card h4{margin:0 0 8px;font-size:15px}
+/* home */
+.hero{position:relative;overflow:hidden;background:linear-gradient(140deg,#2b190e 0%,#5b3216 55%,#b7712e 100%);color:#fbefdf;border-radius:22px;padding:20px 20px 18px}
+.hero:after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(227,178,107,.35),transparent 70%)}
+.hero .k{font-size:12px;letter-spacing:.16em;opacity:.75}
+.hero .big{font-family:"Cormorant Garamond",serif;font-size:76px;line-height:.9;font-weight:700;margin-top:4px}
+.hero .big small{font:700 18px "Zen Kaku Gothic New";margin-left:6px}
+.hero .od{font-size:14px;opacity:.9;margin-top:6px}
+.hero .phase{position:relative;z-index:1;margin-top:14px;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:13px}
+.hero .phase b{display:block;font-size:15px}
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ring{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.ring svg{width:56px;height:56px;flex:0 0 auto}
+.ring .k{font-size:12px;color:var(--sub)}
+.ring .v{font-size:18px;font-weight:700}
+.ring .v small{font-size:12px;color:var(--sub);font-weight:500}
+.alert{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;font-weight:700;font-size:14px;margin-top:12px;border:0;width:100%;text-align:left}
+.alert.r{background:var(--redbg);color:var(--red)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cat{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;box-shadow:var(--shadow)}
+.cat .hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto}
+.ic svg{width:18px;height:18px}
+.cat .p{font-size:12px;color:var(--sub)}
+.bar{height:7px;border-radius:7px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px;background:var(--caramel)}
 /* list */
-.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
-.filters::-webkit-scrollbar{display:none}
-.filters select{flex:0 0 auto;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);max-width:46vw}
-.search{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px}
-.count{font-size:12px;color:var(--sub);margin:4px 2px 8px}
-.group{font-size:13px;font-weight:700;color:var(--brand2);margin:16px 2px 6px}
-.item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px 14px;margin-bottom:8px}
-.item .ttl{font-weight:500;line-height:1.45;cursor:pointer}
-.item.done .ttl{text-decoration:line-through;color:var(--sub)}
-.item .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--sub);cursor:pointer}
-.item .meta .due.over{color:var(--red);font-weight:700}
-.item .meta .due.soon{color:var(--amber);font-weight:700}
-.item .memo{grid-column:1/-1;font-size:12px;background:var(--soft);border-radius:8px;padding:6px 8px;white-space:pre-wrap;cursor:pointer}
-.pill{border:0;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap;min-height:30px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{position:relative;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px 18px;box-shadow:var(--shadow);overflow:hidden}
+.item:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--cc,var(--caramel))}
+.item .ttl{font-weight:700;line-height:1.5;cursor:pointer;font-size:15.5px}
+.item.done{opacity:.6}
+.item.done .ttl{text-decoration:line-through}
+.item .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:12.5px;color:var(--sub);cursor:pointer}
+.due{font-weight:700;color:var(--ink);white-space:nowrap}
+.due.over{color:var(--red)} .due.soon{color:var(--amber)}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--cb,var(--soft));color:var(--cc,var(--sub));white-space:nowrap}
+.memo{grid-column:1/-1;font-size:13px;background:var(--soft);border-radius:10px;padding:7px 10px;white-space:pre-wrap;cursor:pointer;line-height:1.6}
+.avs{display:inline-flex}.avs .av{border:2px solid var(--card);margin-left:-6px}.avs .av:first-child{margin-left:0}
+.pill{border:0;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;min-height:32px}
 .s-未着手{background:var(--graybg);color:var(--gray)} .s-進行中{background:var(--bluebg);color:var(--blue)} .s-完了{background:var(--greenbg);color:var(--green)} .s-不要{background:var(--graybg);color:var(--gray);text-decoration:line-through}
-.s-未定{background:var(--redbg);color:var(--red)} .s-要確認{background:var(--amberbg);color:var(--amber)} .s-検討中{background:#fff7c2;color:#8a6d00} .s-仮決め{background:var(--bluebg);color:var(--blue)} .s-決定{background:var(--greenbg);color:var(--green)}
+.s-未定{background:var(--redbg);color:var(--red)} .s-要確認{background:var(--amberbg);color:var(--amber)} .s-検討中{background:#fff5c4;color:#7d6400} .s-仮決め{background:var(--bluebg);color:var(--blue)} .s-決定{background:var(--greenbg);color:var(--green)}
 @media (prefers-color-scheme: dark){ .s-検討中{background:#3a3412;color:#e7d46a} }
-.fab{position:fixed;right:18px;bottom:calc(74px + var(--safe-b));z-index:6;width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:28px;box-shadow:0 8px 20px rgba(90,44,14,.35)}
-.empty{text-align:center;color:var(--sub);padding:30px 0;font-size:14px}
-.mini{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.mini li{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.group{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:18px 2px 8px;color:var(--ink)}
+.group .n{font-size:12px;color:var(--sub);font-weight:500}
+.group:first-child{margin-top:4px}
+/* filters */
+.toolbar{background:var(--bg);margin:0 -16px;padding:0 16px 10px;border-bottom:1px solid var(--line)}
+.search{width:100%;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;color:var(--sub);min-height:38px}
+.chip svg{width:16px;height:16px}
+.chip.on{background:var(--cc,var(--brand));border-color:var(--cc,var(--brand));color:#fff}
+.chip.subc.on{background:var(--cb,var(--soft));color:var(--cc,var(--brand));border-color:var(--cc,var(--brand))}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px}
+.row select{font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);flex:1}
+.segm{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px;gap:2px}
+.segm button{border:0;background:none;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
+.segm button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.count{font-size:12.5px;color:var(--sub);margin:12px 2px 4px}
+.fab{position:fixed;right:18px;bottom:calc(80px + var(--safe-b));z-index:9;width:58px;height:58px;border-radius:50%;border:0;background:var(--caramel);color:#fff;box-shadow:0 10px 24px rgba(120,60,20,.4);display:grid;place-items:center}
+.fab svg{width:26px;height:26px}
+.empty{text-align:center;color:var(--sub);padding:26px 0;font-size:14px}
+.mini{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.mini li{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
 .mini li:last-child{border-bottom:0}
-.mini li .d{margin-left:auto;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mini li .d.over{color:var(--red);font-weight:700}.mini li .d.soon{color:var(--amber);font-weight:700}
+.mini li .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:var(--cc)}
+.mini li .d{margin-left:auto;font-size:12.5px;white-space:nowrap}
+/* schedule */
+.gwrap{position:relative;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+.gin{position:relative}
+.grow{display:flex;align-items:stretch;border-bottom:1px solid var(--line);min-height:40px}
+.grow:last-child{border-bottom:0}
+.glab{position:sticky;left:0;z-index:3;flex:0 0 118px;width:118px;background:var(--card);padding:8px 8px 8px 12px;font-size:12.5px;font-weight:700;line-height:1.35;border-right:1px solid var(--line);display:flex;align-items:center;gap:6px;cursor:pointer}
+.glab.task{font-weight:500;font-size:12px;color:var(--sub);padding-left:18px}
+.gtrack{position:relative;flex:0 0 auto}
+.ghead .glab{cursor:default}
+.gm{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);font-size:11px;color:var(--sub);padding:4px 0 0 5px;white-space:nowrap}
+.gm.y{border-left:1.5px solid var(--sub);color:var(--ink);font-weight:700}
+.gbar{position:absolute;top:9px;height:22px;border-radius:7px;background:var(--cb);border:1.5px solid var(--cc);overflow:hidden;cursor:pointer}
+.gbar i{position:absolute;left:0;top:0;bottom:0;background:var(--cc);opacity:.85}
+.gbar.thin{top:13px;height:14px;border-radius:5px}
+.gtoday{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:2;pointer-events:none}
+.gtoday b{position:absolute;top:2px;left:4px;font-size:10px;color:#fff;background:var(--red);border-radius:4px;padding:0 4px;white-space:nowrap}
+.gopen{position:absolute;top:0;bottom:0;width:2px;background:var(--caramel);z-index:2;pointer-events:none}
+.gms{position:absolute;top:12px;width:14px;height:14px;transform:rotate(45deg);background:var(--brand);border:2px solid var(--card);cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--sub);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.month{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.month .mh{display:flex;align-items:baseline;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+.month .mh b{font-family:"Shippori Mincho",serif;font-size:19px}
+.month .mh span{font-size:12px;color:var(--sub)}
+.month .mh .now{margin-left:auto;background:var(--caramel);color:#fff;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700}
+.mrow2{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.mrow2:last-child{border-bottom:0}
+.mrow2 .dd{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;line-height:1;text-align:center}
+.mrow2 .dd small{display:block;font:500 10px "Zen Kaku Gothic New";color:var(--sub)}
+.mrow2 .t{font-size:14.5px;font-weight:500;line-height:1.45}
+.mrow2 .t .tag{margin-top:4px}
+.mrow2.done .t{text-decoration:line-through;opacity:.6}
+.msm{padding:8px 14px 12px;font-size:12.5px;color:var(--sub)}
+/* shift */
+.sbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sbar select{flex:1;min-width:140px;font-size:15px;padding:9px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:700}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
+.days button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:6px 0;font-weight:700;font-size:14px;position:relative}
+.days button small{display:block;font-size:10px;font-weight:500;color:var(--sub)}
+.days button.on{background:var(--brand);border-color:var(--brand);color:#fff}.days button.on small{color:#f3dcc0}
+.days button .x{position:absolute;top:3px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.tlr{display:grid;grid-template-columns:104px 1fr 40px;align-items:center;border-bottom:1px solid var(--line);min-height:42px}
+.tlr:last-child{border-bottom:0}
+.tlr .lb{padding:6px 6px 6px 8px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px;line-height:1.25;cursor:pointer;overflow:hidden}
+.tlr .lb .nmx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tlr .tk{position:relative;height:100%;min-height:42px;cursor:pointer}
+.tlr .hr{font-size:12px;color:var(--sub);text-align:right;padding-right:10px;font-variant-numeric:tabular-nums}
+.tlr .off{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px)}
+.tlr .sb{position:absolute;top:9px;bottom:9px;border-radius:8px;background:var(--pc);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+.tlr .rest{position:absolute;inset:0;display:flex;align-items:center;padding-left:8px;font-size:12px;color:var(--sub)}
+.tlr .gl{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.tlr.head{min-height:26px;background:var(--soft)}.tlr.head .tk{min-height:26px}
+.tlr.head .tick{position:absolute;top:5px;font-size:10.5px;color:var(--sub);transform:translateX(-50%)}
+.cov{position:absolute;top:6px;bottom:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border-right:1px solid var(--card)}
+.cov.ok{background:var(--greenbg);color:var(--green)}.cov.short{background:var(--redbg);color:var(--red)}.cov.over{background:var(--bluebg);color:var(--blue)}
+.wk{width:100%;border-collapse:collapse;font-size:11.5px}
+.wk th,.wk td{padding:6px 2px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.wk th{font-size:11.5px;color:var(--sub);font-weight:700}
+.wk td.n{text-align:left;font-weight:700;padding-left:10px;max-width:84px;overflow:hidden;text-overflow:ellipsis}
+.wk td.c{cursor:pointer}
+.wk td.c span{display:block;font-size:10.5px;color:var(--sub)}
+.wk td.warn{color:var(--red);font-weight:700}
+.wk tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
+.kpi .k{font-size:11.5px;color:var(--sub)}.kpi .v{font-size:20px;font-weight:700}.kpi .v small{font-size:12px;color:var(--sub);font-weight:500}
+.kpi.bad .v{color:var(--red)}
+.tpl{display:flex;flex-wrap:wrap;gap:6px}
+.needrow{display:grid;grid-template-columns:1fr auto 1fr auto 70px auto;gap:6px;align-items:center;margin-top:8px}
+.needrow select{font-size:15px;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+/* rooms */
+.duties{display:flex;flex-direction:column;gap:8px}
+.duty{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;background:var(--brand);color:#fbefdf;white-space:nowrap}
+.badge.o{background:var(--soft);color:var(--brand)}
+.duty .who{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;justify-content:flex-end}
+.duty .who .p{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500}
+.duty .none{margin-left:auto;font-size:12px;color:var(--sub)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);text-align:left;padding:0;display:block;width:100%}
+.room .top{height:56px;background:var(--rc)}
+.room .bd{padding:0 14px 14px;margin-top:-28px}
+.room .av.lg{border:3px solid var(--card)}
+.room .n{font-weight:700;font-size:17px;margin-top:6px;display:flex;align-items:center;gap:8px}
+.room .h{font-size:13px;color:var(--sub);margin-top:2px;min-height:1.6em}
+.room .bs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.room .st{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-top:10px}
+.room .st b{color:var(--ink);font-size:15px}
+.rhead{border-radius:22px;padding:18px;color:#fff;background:var(--rc);position:relative;overflow:hidden}
+.rhead .back{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
+.rhead .who{display:flex;align-items:center;gap:12px;margin-top:14px}
+.rhead .av.lg{background:rgba(255,255,255,.95)!important;color:var(--rc)}
+.rhead .who .n{font-family:"Shippori Mincho",serif;font-size:24px;font-weight:700;line-height:1.2}
+.rhead .who .h{font-size:13.5px;opacity:.92}
+.rhead .bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rhead .bs .badge{background:rgba(255,255,255,.22);color:#fff}
+.rhead .edit{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.note-c{background:var(--nc,var(--card));border:1px solid var(--line);border-radius:14px;padding:12px;min-height:110px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);color:#2a1a0e}
+@media (prefers-color-scheme: dark){ .note-c{border-color:transparent} }
+.note-c .tt{font-weight:700;font-size:14.5px;line-height:1.4}
+.note-c .bd{font-size:13px;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;line-height:1.6;opacity:.9}
+.note-c .ft{margin-top:auto;display:flex;gap:6px;align-items:center;font-size:11px;opacity:.75}
+.addnote{border:2px dashed var(--line);background:none;border-radius:14px;min-height:110px;color:var(--sub);font-weight:700;font-size:14px}
 /* sheet */
-.veil{position:fixed;inset:0;z-index:20;background:rgba(30,15,5,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--card);width:100%;max-width:640px;max-height:92svh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 18px calc(18px + var(--safe-b))}
-.sheet h3{margin:0 0 4px;font-size:17px}
-.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.seg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 12px;font-size:13px;min-height:36px}
-.seg button.on{border-color:transparent}
+.veil{position:fixed;inset:0;z-index:30;background:rgba(25,12,4,.5);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet{background:var(--card);width:100%;max-width:640px;max-height:92svh;overflow:auto;border-radius:24px 24px 0 0;padding:10px 18px calc(20px + var(--safe-b));animation:up .2s ease-out}
+.sheet .grab{width:40px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0 0 4px;font-size:18px}
+@keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.veil,.sheet{animation:none}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.seg button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;font-size:13.5px;min-height:38px;font-weight:500}
+.seg button.on{border-color:transparent;font-weight:700}
+.seg.ro button{pointer-events:none}
+.seg[data-seg=role] button.on,.seg.pick button.on{background:var(--brand);color:#fff}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.colors button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;background:var(--c)}
+.colors button.on{border-color:var(--ink)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .info{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:14px;white-space:pre-wrap}
-.info b{display:block;font-size:12px;color:var(--sub);font-weight:500}
 .actions{display:flex;gap:10px;margin-top:20px}
 .actions .btn{flex:1}
-.who{font-size:11px;color:var(--sub);margin-top:12px}
-.toast{position:fixed;left:50%;bottom:calc(90px + var(--safe-b));transform:translateX(-50%);background:#2e1c10;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;z-index:30}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
-.card h4{margin:0 0 6px;font-size:14px}
-.members{list-style:none;padding:0;margin:0}
-.members li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
-.members li:last-child{border-bottom:0}
-.mrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.wholine{font-size:11.5px;color:var(--sub);margin-top:12px}
+.lock{font-size:12.5px;color:var(--sub);background:var(--soft);border-radius:10px;padding:9px 11px;margin-top:12px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.toggle input{width:22px;height:22px;accent-color:var(--caramel)}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translateX(-50%);background:#22150c;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:40;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.mrow{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .mrow:last-child{border-bottom:0}
 .mrow .nm{font-weight:700}
-.mrow .sub{grid-column:1/-1;font-size:12px;color:var(--sub)}
-.role{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap;align-self:start}
-.r-owner{background:#5a2c0e;color:#fbeedd}.r-admin{background:var(--bluebg);color:var(--blue)}.r-editor{background:var(--greenbg);color:var(--green)}.r-viewer{background:var(--graybg);color:var(--gray)}
+.mrow .sub{grid-column:2/-1;font-size:12px;color:var(--sub)}
+.role{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.r-owner{background:#4a2a14;color:#fbefdf}.r-admin{background:var(--bluebg);color:var(--blue)}.r-editor{background:var(--greenbg);color:var(--green)}.r-viewer{background:var(--graybg);color:var(--gray)}
 .pwrow{display:flex;gap:8px;align-items:center}.pwrow input{flex:1}
-.lock{font-size:12px;color:var(--sub);background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:10px}
-.field input:disabled,.field select:disabled,.field textarea:disabled{opacity:.85;background:var(--soft)}
-.seg.ro button{pointer-events:none}
-.seg[data-seg=role] button.on{background:var(--brand);color:#fff}
+.dutyedit{display:flex;flex-wrap:wrap;gap:8px}
+.dutyedit .badge{gap:6px;padding-right:6px}
+.dutyedit .badge button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;padding:0}
 </style>
 </head>
 <body>
 
-<!-- ログイン画面 -->
 <section id="login" class="hidden">
   <form class="lbox" id="loginForm" autocomplete="on">
-    <div class="logo">N o'clock<small>開業準備 メンバー専用</small></div>
+    <div class="logo">N o'clock<small>開業準備 ・ メンバー専用</small></div>
     <label class="field"><span>ログインID</span><input id="lid" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
     <label class="field"><span>パスワード</span><input id="lpw" type="password" autocomplete="current-password" required></label>
     <button class="btn wide" type="submit" id="lbtn">ログイン</button>
     <div class="err" id="lerr"></div>
-    <div class="note">IDとパスワードは代表者から受け取ってください。忘れた時も代表者に連絡してください。</div>
+    <div class="note">IDとパスワードはオーナーから受け取ってください。忘れた時もオーナーに連絡してください。</div>
   </form>
 </section>
 
-<!-- アプリ本体 -->
 <section id="app" class="hidden">
-  <header class="top"><span class="t">N o'clock 開業準備</span><span class="u" id="meName"></span></header>
-  <div class="demo hidden" id="demoBar">お試しモード：データはこの端末の中だけに保存されます（config.js を設定すると共有モードになります）</div>
+  <header class="top"><span class="t">N o'clock<small>開業準備</small></span>
+    <button class="me" id="meBtn" aria-label="設定"><span class="nm" id="meName"></span><span class="av" id="meAv"></span></button></header>
+  <div class="demo hidden" id="demoBar">お試しモード：データはこの端末の中だけに保存されます</div>
   <main id="view"></main>
-  <button class="fab hidden" id="fab" aria-label="追加">＋</button>
+  <button class="fab hidden" id="fab" aria-label="追加"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <nav class="tabs" id="tabs">
-    <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>ホーム</button>
-    <button data-v="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg>ToDo</button>
-    <button data-v="decisions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 7h14M7 7l-3 7a4 4 0 0 0 6 0L7 7zM17 7l-3 7a4 4 0 0 0 6 0l-3-7z"/></svg>決めること</button>
-    <button data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>設定</button>
+    <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>ホーム</button>
+    <button data-v="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h5M7.5 17h8"/></svg>予定</button>
+    <button data-v="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.5 6.5 1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg>ToDo</button>
+    <button data-v="decisions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M6 20.5h12M5 7.5h14"/><path d="M7 7.5 4 14a3.2 3.2 0 0 0 6 0zM17 7.5l-3 6.5a3.2 3.2 0 0 0 6 0z"/></svg>決める</button>
+    <button data-v="rooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.8-3.3 3.3-5 6-5s5.2 1.7 6 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 14.6c2.2.2 3.9 1.6 4.5 4.4"/></svg>部屋</button>
   </nav>
 </section>
 
@@ -174,23 +327,48 @@ h2.sec .c{font-size:12px;color:var(--sub);font-weight:500}
 const CFG = window.NOCLOCK_CONFIG || {};
 const DEMO = !(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY);
 const PHASES = ['① 土台づくり','② 修業と商品づくり','③ 試し営業と資金','④ 契約・融資・設計','⑤ 工事・届出・研修','⑥ 開業後'];
-const CATS = ['人・組織','お金','手続き・許可','物件・店づくり','商品・仕入','集客','運営'];
+const IC = {
+  team: '<path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 2.8-4.7 5.5-4.7S13.4 16 14 19M16 11a2.5 2.5 0 1 0 0-5M17 14.5c2 .3 3.4 1.8 4 4.5"/>',
+  money: '<circle cx="12" cy="12" r="8"/><path d="M9 8.5 12 12l3-3.5M12 12v5M9 13h6M9 15.5h6"/>',
+  doc: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5v4h4M9.5 12h5M9.5 15h5M9.5 18h3"/>',
+  shop: '<path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5h16v1a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.3 0zM5 12.5V20h14v-7.5M10 20v-4.5h4V20"/>',
+  cup: '<path d="M5 8.5h11v5a5.5 5.5 0 0 1-11 0zM16 10h1.5a2.5 2.5 0 0 1 0 5H15.5M8 3.5c-.6.8-.6 1.7 0 2.5M11.5 3.5c-.6.8-.6 1.7 0 2.5M4 20.5h13"/>',
+  mega: '<path d="M4 10v4h3l7 4.5v-13L7 10zM17 9a4 4 0 0 1 0 6M8 14l1 5h2.5l-1-4.5"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>' };
+const CATS = [
+  { k: '人・チーム', ic: 'team', c: '#6b5fc7', b: '#ece9fb', subs: ['メンバー・体制', '修業・研修', '雇用・労務'] },
+  { k: 'お金', ic: 'money', c: '#2f7d52', b: '#e3f2e8', subs: ['資金・融資', '補助金・助成', '会計・税務'] },
+  { k: '手続き・許可', ic: 'doc', c: '#2d67ad', b: '#e5eefa', subs: ['会社・届出', '保健所・衛生', '消防・警察', '表示・規約'] },
+  { k: '物件・店づくり', ic: 'shop', c: '#9b5524', b: '#f6e7da', subs: ['物件探し・契約', '設計・工事', '設備・機器'] },
+  { k: '商品', ic: 'cup', c: '#c17414', b: '#fbecd5', subs: ['メニュー開発', '仕入・原価', '物販'] },
+  { k: '集客・ブランド', ic: 'mega', c: '#c4466d', b: '#fae6ec', subs: ['ブランド・デザイン', 'SNS・Web', '販促・PR'] },
+  { k: '運営', ic: 'gear', c: '#4f6f7a', b: '#e4edf0', subs: ['仕組み・マニュアル', '業者・インフラ', '振り返り'] }];
+const CAT = Object.fromEntries(CATS.map(c => [c.k, c]));
+const catOf = k => CAT[k] || { k: k || '未分類', ic: 'gear', c: '#8a7a6c', b: '#efe9e3', subs: [] };
+const icon = (name, color) => `<svg viewBox="0 0 24 24" fill="none" stroke="${color || 'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[name] || ''}</svg>`;
 const DCATS = ['人・組織','お金','物件・店づくり','営業','商品','集客・ブランド','将来'];
 const TST = ['未着手','進行中','完了','不要'];
 const DST = ['未定','要確認','検討中','仮決め','決定'];
 const ROLES = { owner: 'オーナー', admin: '管理者', editor: '編集者', viewer: '閲覧のみ' };
-const ROLE_NOTE = { owner: 'すべての操作＋アカウントの作成・権限変更', admin: '追加・編集・削除、開業予定日の変更', editor: '追加・編集（削除はできない）', viewer: '見るだけ' };
+const ROLE_NOTE = { owner: 'すべての操作＋アカウントの作成・権限変更', admin: '追加・編集・削除、開業予定日・担当の種類の変更', editor: '追加・編集（削除はできない）', viewer: '見るだけ（自分の部屋のメモは書ける）' };
+const PALETTE = ['#9b5524','#6b5fc7','#2f7d52','#c4466d','#2d67ad','#c17414','#4f6f7a','#8a3f8f','#1f7f86','#a5452c'];
+const NOTE_COLORS = ['#fffdf9','#fbecd5','#fae6ec','#e5eefa','#e3f2e8','#ece9fb','#fff5c4'];
+const MILESTONES = ['東京都の創業助成事業に申請する','公庫の融資を申し込む','賃貸契約を結ぶ','内装工事','保健所に営業許可を申請する','グランドオープン'];
+const DEFAULT_DUTIES = ['経営・企画','ホール','キッチン','ドリンク','SNS','仕入','物販','経理・お金','採用・教育'];
+const DAYS = ['月','火','水','木','金','土','日'];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const S = { tasks: [], decisions: [], members: [], rooms: [], notes: [], shifts: [], shiftId: null, shiftDay: 0, duties: DEFAULT_DUTIES.slice(), openDate: '2029-04-01', me: null, view: 'home', roomId: null,
+  f: { phase: '', cat: '', sub: '', status: 'open', q: '', mine: false, group: 'phase' }, df: { cat: '', status: 'open', q: '' }, sch: 'gantt', openPh: {} };
+try { Object.assign(S.f, JSON.parse(localStorage.getItem('noclock_f2') || '{}'), { q: '' }); } catch (e) {}
+try { S.sch = localStorage.getItem('noclock_sch') || 'gantt'; } catch (e) {}
+
 const can = {
   edit: () => ['owner', 'admin', 'editor'].includes(S.me?.role),
   del: () => ['owner', 'admin'].includes(S.me?.role),
   settings: () => ['owner', 'admin'].includes(S.me?.role),
   owner: () => S.me?.role === 'owner' };
-const $ = s => document.querySelector(s);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-const S = { tasks: [], decisions: [], openDate: '2029-04-01', me: null, members: [], view: 'home',
-  f: { phase: '', cat: '', owner: '', status: 'open', q: '' }, df: { cat: '', status: 'open', q: '' } };
-try { Object.assign(S.f, JSON.parse(localStorage.getItem('noclock_f') || '{}')); } catch (e) {}
 
 /* ---------- 日付 ---------- */
 const DAY = 86400000;
@@ -201,168 +379,403 @@ const fromDays = n => n == null ? null : new Date(parse(S.openDate).getTime() - 
 const toDays = s => s ? Math.round((parse(S.openDate) - parse(s)) / DAY) : null;
 const WD = '日月火水木金土';
 const fmt = d => d ? `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}(${WD[d.getDay()]})` : '—';
+const fmtS = d => d ? `${d.getMonth() + 1}/${d.getDate()}` : '—';
+const ym = d => `${d.getFullYear()}年${d.getMonth() + 1}月`;
 const dueClass = (d, done) => { if (!d || done) return ''; const diff = (d - today()) / DAY; return diff < 0 ? 'over' : diff <= 30 ? 'soon' : ''; };
 const isDone = t => t.status === '完了' || t.status === '不要';
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
-/* ---------- データ（共有モード：Supabase／お試し：この端末） ---------- */
+/* ---------- メンバー ---------- */
+const room = id => S.rooms.find(r => r.user_id === id) || {};
+const mem = id => S.members.find(m => m.user_id === id);
+const mcolor = id => room(id).color || PALETTE[Math.max(0, S.members.findIndex(m => m.user_id === id)) % PALETTE.length];
+const initial = n => (n || '?').trim().slice(0, 1);
+const avatar = (id, cls = '') => { const m = mem(id); return `<span class="av ${cls}" style="background:${esc(mcolor(id))}" title="${esc(m?.name || '')}">${esc(initial(m?.name))}</span>`; };
+const dutiesOf = id => room(id).duties || [];
+
+/* ---------- データ ---------- */
 let sb = null;
 const api = {};
 if (!DEMO) {
   sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
   const chk = r => { if (r.error) throw r.error; return r.data; };
   api.session = async () => (await sb.auth.getSession()).data.session;
-  api.login = async (id, pw) => {
-    const email = id.includes('@') ? id : `${id}@${CFG.LOGIN_DOMAIN || 'noclock.local'}`;
-    const r = await sb.auth.signInWithPassword({ email, password: pw }); if (r.error) throw r.error;
-  };
+  api.login = async (id, pw) => { const email = id.includes('@') ? id : `${id}@${CFG.LOGIN_DOMAIN || 'noclock.local'}`;
+    const r = await sb.auth.signInWithPassword({ email, password: pw }); if (r.error) throw r.error; };
   api.logout = () => sb.auth.signOut();
   api.me = async () => { const u = (await sb.auth.getUser()).data.user; if (!u) return null;
-    const r = await sb.from('noclock_members').select('name,role').eq('user_id', u.id).maybeSingle(); return r.data ? { ...r.data, id: u.id } : null; };
+    const r = await sb.from('noclock_members').select('user_id,name,role').eq('user_id', u.id).maybeSingle(); return r.data ? { ...r.data, id: u.id } : null; };
   api.loadAll = async () => {
-    const [t, d, s, m] = await Promise.all([
+    const [t, d, s, m, r, n, sh] = await Promise.all([
       sb.from('noclock_tasks').select('*').order('sort').order('id'),
       sb.from('noclock_decisions').select('*').order('sort').order('id'),
       sb.from('noclock_settings').select('*'),
-      sb.from('noclock_members').select('name,role').order('created_at')]);
+      sb.from('noclock_members').select('user_id,name,role').order('created_at'),
+      sb.from('noclock_rooms').select('*'),
+      sb.from('noclock_notes').select('*').order('pinned', { ascending: false }).order('updated_at', { ascending: false }),
+      sb.from('noclock_shifts').select('*').order('id')]);
     S.tasks = chk(t); S.decisions = chk(d); S.members = chk(m) || [];
-    const od = (chk(s) || []).find(x => x.key === 'open_date'); if (od && od.value) S.openDate = od.value;
+    S.rooms = r.error ? [] : r.data; S.notes = n.error ? [] : n.data; S.shifts = sh.error ? [] : sh.data;
+    const st = chk(s) || [];
+    const od = st.find(x => x.key === 'open_date'); if (od && od.value) S.openDate = od.value;
+    const du = st.find(x => x.key === 'duties'); if (du && du.value) { try { S.duties = JSON.parse(du.value); } catch (e) {} }
   };
-  api.save = async (table, id, patch) => { patch.updated_at = new Date().toISOString(); patch.updated_by = S.me.name;
+  api.save = async (table, id, patch) => { patch.updated_at = new Date().toISOString(); if (!['noclock_notes'].includes(table)) patch.updated_by = S.me.name;
     return chk(await sb.from(table).update(patch).eq('id', id).select().single()); };
-  api.add = async (table, row) => { row.updated_by = S.me.name; return chk(await sb.from(table).insert(row).select().single()); };
+  api.add = async (table, row) => { if (table !== 'noclock_notes') row.updated_by = S.me.name; return chk(await sb.from(table).insert(row).select().single()); };
   api.del = async (table, id) => chk(await sb.from(table).delete().eq('id', id));
-  api.setOpen = async v => chk(await sb.from('noclock_settings').upsert({ key: 'open_date', value: v, updated_at: new Date().toISOString(), updated_by: S.me.name }));
+  api.setSetting = async (key, value) => chk(await sb.from('noclock_settings').upsert({ key, value, updated_at: new Date().toISOString(), updated_by: S.me.name }));
+  api.saveRoom = async (user_id, patch) => chk(await sb.from('noclock_rooms').upsert({ user_id, ...patch, updated_at: new Date().toISOString() }).select().single());
   api.admin = async (action, payload = {}) => {
     const { data, error } = await sb.functions.invoke('noclock-admin', { body: { action, domain: CFG.LOGIN_DOMAIN || 'noclock.local', ...payload } });
     if (error) { let msg = error.message; try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (e) {} throw new Error(msg); }
-    if (data && data.error) throw new Error(data.error);
-    return data;
-  };
+    if (data && data.error) throw new Error(data.error); return data; };
   api.changePassword = async pw => { const r = await sb.auth.updateUser({ password: pw }); if (r.error) throw r.error; };
-  api.live = () => { let t = null; const again = () => { clearTimeout(t); t = setTimeout(async () => { try { await api.loadAll(); render(); } catch (e) {} }, 400); };
-    sb.channel('noclock').on('postgres_changes', { event: '*', schema: 'public', table: 'noclock_tasks' }, again)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'noclock_decisions' }, again)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'noclock_settings' }, again)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'noclock_members' }, async () => { const m = await api.me(); if (!m) { await api.logout(); location.reload(); return; } S.me = m; setHeader(); again(); }).subscribe();
+  api.live = () => { let t = null; const again = () => { clearTimeout(t); t = setTimeout(async () => { try { await api.loadAll(); if (!$('.veil')) render(); } catch (e) {} }, 500); };
+    const ch = sb.channel('noclock');
+    ['noclock_tasks', 'noclock_decisions', 'noclock_settings', 'noclock_rooms', 'noclock_notes', 'noclock_shifts'].forEach(tb => ch.on('postgres_changes', { event: '*', schema: 'public', table: tb }, again));
+    ch.on('postgres_changes', { event: '*', schema: 'public', table: 'noclock_members' }, async () => { const m = await api.me(); if (!m) { await api.logout(); location.reload(); return; } S.me = m; setHeader(); again(); });
+    ch.subscribe();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); }); };
 } else {
-  const KEY = 'noclock_demo';
-  const sample = () => ({ openDate: '2029-04-01', tasks: [
-    { id: 1, sort: 1, phase: PHASES[0], title: '共有フォルダと議事録の置き場を作る', status: '完了', start_days: 852, due_days: 830, owner: '代表者', category: '人・組織', detail: 'Googleドライブなどに「計画書」「見積」「契約」「レシピ」「議事録」のフォルダを作る', cost: '0円', note: '', memo: '' },
-    { id: 2, sort: 2, phase: PHASES[0], title: '出資額と毎月の積立額を決める', status: '進行中', start_days: 852, due_days: 820, owner: '全員', category: 'お金', detail: '自己資金1,000万円をメンバーごとに割り振り、毎月の積立額を決める', cost: '0円', note: '公庫は「コツコツ貯めた実績」を見る', memo: '次の会議で決める' },
-    { id: 3, sort: 3, phase: PHASES[0], title: '食品衛生責任者の資格を取る', status: '未着手', start_days: 852, due_days: 700, owner: '代表者・チーフ', category: '手続き・許可', detail: '東京都食品衛生協会の養成講習会（1日）を受ける', cost: '約1.2万円／人', note: '', memo: '' },
-    { id: 4, sort: 4, phase: PHASES[1], title: '飲食店で働いて現場を覚える', status: '未着手', start_days: 730, due_days: 365, owner: '全員', category: '人・組織', detail: '繁盛しているカフェ・バーで週2〜3回働く', cost: '', note: '', memo: '' },
-    { id: 5, sort: 5, phase: PHASES[2], title: '東京都の創業助成事業に申請する', status: '未着手', start_days: 410, due_days: 355, owner: '代表者', category: 'お金', detail: '申請期間は例年春と秋', cost: '0円', note: '交付決定前の契約は対象外', memo: '' },
-    { id: 6, sort: 6, phase: PHASES[4], title: '保健所に営業許可を申請する', status: '未着手', start_days: 30, due_days: 20, owner: '代表者', category: '手続き・許可', detail: '工事が終わる10日ほど前までに申請', cost: '約1.8万円', note: '', memo: '' }],
+  const KEY = 'noclock_demo2';
+  const sample = () => ({ openDate: '2029-04-01', duties: DEFAULT_DUTIES.slice(),
+    members: [{ user_id: 'u1', name: 'ごめ', role: 'owner', login_id: 'kurogome' }, { user_id: 'u2', name: 'チーフ（例）', role: 'admin', login_id: 'chief' }, { user_id: 'u3', name: 'SNS担当（例）', role: 'editor', login_id: 'sns' }],
+    rooms: [{ user_id: 'u1', headline: 'キャラメルで満たす時間をつくる', color: '#9b5524', duties: ['経営・企画', 'ホール', 'SNS'] },
+      { user_id: 'u2', headline: '数字と仕入はまかせて', color: '#2d67ad', duties: ['経営・企画', 'ホール', '仕入'] },
+      { user_id: 'u3', headline: '', color: '#c4466d', duties: ['SNS', '物販'] }],
+    notes: [{ id: 1, user_id: 'u1', title: '次の会議で話すこと', body: '・出資額の割り振り\n・法人か個人か\n・物件の第二候補', color: '#fbecd5', pinned: true, shared: true, updated_at: new Date().toISOString() },
+      { id: 2, user_id: 'u1', title: '自分用メモ', body: 'キャラメルの焦がし温度は178℃が好み', color: '#fffdf9', pinned: false, shared: false, updated_at: new Date().toISOString() }],
+    tasks: [
+    { id: 1, sort: 1, phase: PHASES[0], title: '共有フォルダと議事録の置き場を作る', status: '完了', start_days: 852, due_days: 830, owner: '代表者', category: '人・チーム', sub: 'メンバー・体制', assignees: ['u1'], detail: 'Googleドライブなどにフォルダを作る', cost: '0円', note: '', memo: '' },
+    { id: 2, sort: 2, phase: PHASES[0], title: '出資額と毎月の積立額を決める', status: '進行中', start_days: 852, due_days: 820, owner: '全員', category: 'お金', sub: '資金・融資', assignees: ['u1', 'u2'], detail: '自己資金1,000万円をメンバーごとに割り振る', cost: '0円', note: '', memo: '次の会議で決める' },
+    { id: 3, sort: 3, phase: PHASES[0], title: '食品衛生責任者の資格を取る', status: '未着手', start_days: 852, due_days: 700, owner: '代表者・チーフ', category: '手続き・許可', sub: '保健所・衛生', assignees: [], detail: '養成講習会（1日）を受ける', cost: '約1.2万円／人', note: '', memo: '' },
+    { id: 4, sort: 4, phase: PHASES[1], title: '飲食店で働いて現場を覚える', status: '未着手', start_days: 730, due_days: 365, owner: '全員', category: '人・チーム', sub: '修業・研修', assignees: [], detail: '繁盛店で週2〜3回働く', cost: '', note: '', memo: '' },
+    { id: 5, sort: 5, phase: PHASES[1], title: 'キャラメルの基本レシピを数値で決める', status: '未着手', start_days: 700, due_days: 450, owner: '代表者・キッチン担当', category: '商品', sub: 'メニュー開発', assignees: ['u1'], detail: '焦がし具合・乳・塩を数値化', cost: '', note: '', memo: '' },
+    { id: 6, sort: 6, phase: PHASES[2], title: '東京都の創業助成事業に申請する', status: '未着手', start_days: 410, due_days: 355, owner: '代表者', category: 'お金', sub: '補助金・助成', assignees: [], detail: '申請期間は例年春と秋', cost: '0円', note: '交付決定前の契約は対象外', memo: '' },
+    { id: 7, sort: 7, phase: PHASES[3], title: '公庫の融資を申し込む', status: '未着手', start_days: 185, due_days: 150, owner: '代表者', category: 'お金', sub: '資金・融資', assignees: [], detail: '', cost: '', note: '', memo: '' },
+    { id: 8, sort: 8, phase: PHASES[3], title: '賃貸契約を結ぶ', status: '未着手', start_days: 150, due_days: 140, owner: '代表者', category: '物件・店づくり', sub: '物件探し・契約', assignees: [], detail: '', cost: '', note: '', memo: '' },
+    { id: 9, sort: 9, phase: PHASES[4], title: '内装工事', status: '未着手', start_days: 60, due_days: 15, owner: '内装業者', category: '物件・店づくり', sub: '設計・工事', assignees: [], detail: '', cost: '', note: '', memo: '' },
+    { id: 10, sort: 10, phase: PHASES[4], title: 'Googleマップ・グルメサイトに店を登録する', status: '未着手', start_days: 45, due_days: 14, owner: 'SNS担当', category: '集客・ブランド', sub: 'SNS・Web', assignees: ['u3'], detail: '', cost: '', note: '', memo: '' },
+    { id: 11, sort: 11, phase: PHASES[5], title: 'グランドオープン', status: '未着手', start_days: 0, due_days: 0, owner: '全員', category: '運営', sub: '振り返り', assignees: [], detail: '', cost: '', note: '', memo: '' }],
     decisions: [
-    { id: 1, sort: 1, category: '人・組織', title: '法人にするか個人事業にするか', status: '未定', due_days: 700, decider: '全員', current_plan: '法人が有力', options: '株式会社／合同会社／個人事業', point: '税理士の無料相談で比べる', result: '' },
+    { id: 1, sort: 1, category: '人・組織', title: '法人にするか個人事業にするか', status: '未定', due_days: 700, decider: '全員', current_plan: '法人が有力', options: '株式会社／合同会社／個人事業', point: '', result: '' },
     { id: 2, sort: 2, category: 'お金', title: '自己資金の総額', status: '決定', due_days: 240, decider: '全員', current_plan: '1,000万円', options: '', point: '', result: '1,000万円に決定' },
     { id: 3, sort: 3, category: '営業', title: '定休日', status: '検討中', due_days: 90, decider: '全員', current_plan: '週1日休み', options: '無休／週1日休み', point: '', result: '' }] });
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || sample(); } catch (e) { return sample(); } };
-  const store = () => { try { localStorage.setItem(KEY, JSON.stringify({ openDate: S.openDate, tasks: S.tasks, decisions: S.decisions })); } catch (e) {} };
-  const T = { noclock_tasks: 'tasks', noclock_decisions: 'decisions' };
+  let D = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || sample(); } catch (e) { return sample(); } })();
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+  const T = { noclock_tasks: 'tasks', noclock_decisions: 'decisions', noclock_notes: 'notes', noclock_shifts: 'shifts' };
+  if (!D.shifts) D.shifts = [];
   api.session = async () => true; api.login = async () => {}; api.logout = async () => {};
-  const MKEY = 'noclock_demo_members';
-  const loadM = () => { try { return JSON.parse(localStorage.getItem(MKEY)) || null; } catch (e) { return null; } };
-  let DM = loadM() || [
-    { user_id: 'u1', name: 'お試し', role: 'owner', login_id: 'gome', last_sign_in_at: new Date().toISOString() },
-    { user_id: 'u2', name: 'チーフ（例）', role: 'admin', login_id: 'chief', last_sign_in_at: null },
-    { user_id: 'u3', name: 'SNS担当（例）', role: 'editor', login_id: 'sns', last_sign_in_at: null }];
-  const storeM = () => { try { localStorage.setItem(MKEY, JSON.stringify(DM)); } catch (e) {} };
-  api.me = async () => { const m = DM.find(x => x.user_id === 'u1'); return { name: m.name, role: m.role, id: 'u1' }; };
+  api.me = async () => { const m = D.members[0]; return { ...m, id: m.user_id }; };
+  api.loadAll = async () => { S.tasks = D.tasks; S.decisions = D.decisions; S.openDate = D.openDate; S.members = D.members; S.rooms = D.rooms; S.notes = D.notes.filter(n => n.user_id === 'u1' || n.shared); S.duties = D.duties; S.shifts = D.shifts; };
+  api.save = async (table, id, patch) => { const r = D[T[table]].find(x => x.id === id); Object.assign(r, patch, { updated_at: new Date().toISOString() }, table !== 'noclock_notes' ? { updated_by: S.me.name } : {}); store(); return r; };
+  api.add = async (table, row) => { const arr = D[T[table]]; row.id = Math.max(0, ...arr.map(x => x.id)) + 1; row.updated_at = new Date().toISOString(); if (table === 'noclock_notes') row.user_id = 'u1'; else row.updated_by = S.me.name; arr.push(row); store(); return row; };
+  api.del = async (table, id) => { D[T[table]] = D[T[table]].filter(x => x.id !== id); store(); await api.loadAll(); };
+  api.setSetting = async (key, value) => { if (key === 'open_date') D.openDate = value; if (key === 'duties') D.duties = JSON.parse(value); store(); };
+  api.saveRoom = async (user_id, patch) => { let r = D.rooms.find(x => x.user_id === user_id); if (!r) { r = { user_id }; D.rooms.push(r); } Object.assign(r, patch); store(); return r; };
   api.admin = async (action, p = {}) => {
-    if (action === 'list') return { members: DM };
-    if (action === 'create') { if (DM.some(m => m.login_id === p.login_id)) throw new Error('そのログインIDはもう使われています'); DM.push({ user_id: 'u' + Date.now(), name: p.name, role: p.role, login_id: p.login_id, last_sign_in_at: null }); }
-    if (action === 'update') { const m = DM.find(x => x.user_id === p.user_id); if (p.user_id === 'u1' && p.role && p.role !== 'owner') throw new Error('自分のオーナー権限は外せません'); Object.assign(m, p.name ? { name: p.name } : {}, p.role ? { role: p.role } : {}); }
-    if (action === 'delete') { if (p.user_id === 'u1') throw new Error('自分のアカウントは削除できません'); DM = DM.filter(x => x.user_id !== p.user_id); }
-    storeM(); return { ok: true };
-  };
+    if (action === 'list') return { members: D.members.map(m => ({ ...m, last_sign_in_at: m.user_id === 'u1' ? new Date().toISOString() : null })) };
+    if (action === 'create') { if (D.members.some(m => m.login_id === p.login_id)) throw new Error('そのログインIDはもう使われています'); D.members.push({ user_id: 'u' + Date.now(), name: p.name, role: p.role, login_id: p.login_id }); }
+    if (action === 'update') { const m = D.members.find(x => x.user_id === p.user_id); if (p.user_id === 'u1' && p.role && p.role !== 'owner') throw new Error('自分のオーナー権限は外せません'); if (p.name) m.name = p.name; if (p.role) m.role = p.role; }
+    if (action === 'delete') { if (p.user_id === 'u1') throw new Error('自分のアカウントは削除できません'); D.members = D.members.filter(x => x.user_id !== p.user_id); }
+    store(); return { ok: true }; };
   api.changePassword = async () => {};
-  api.loadAll = async () => { const d = load(); S.tasks = d.tasks; S.decisions = d.decisions; S.openDate = d.openDate; S.members = DM.map(m => ({ name: m.name, role: m.role })); };
-  api.save = async (table, id, patch) => { const r = S[T[table]].find(x => x.id === id); Object.assign(r, patch, { updated_at: new Date().toISOString(), updated_by: S.me.name }); store(); return r; };
-  api.add = async (table, row) => { const arr = S[T[table]]; row.id = Math.max(0, ...arr.map(x => x.id)) + 1; row.updated_by = S.me.name; row.updated_at = new Date().toISOString(); arr.push(row); store(); return row; };
-  api.del = async (table, id) => { S[T[table]] = S[T[table]].filter(x => x.id !== id); store(); };
-  api.setOpen = async v => { S.openDate = v; store(); };
   api.live = () => {};
-  api.resetDemo = () => { try { localStorage.removeItem(KEY); localStorage.removeItem(MKEY); } catch (e) {} };
+  api.resetDemo = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
 }
 
 /* ---------- 共通 ---------- */
 let toastT;
-const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 2200); };
-const fail = e => { console.error(e); toast('保存できませんでした。通信を確認してください'); };
-const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
-const owners = () => [...new Set(S.tasks.flatMap(t => (t.owner || '').split(/[・,、]/).map(s => s.trim()).filter(Boolean)))];
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 2300); };
+const fail = e => { console.error(e); toast('保存できませんでした：' + (e.message || '通信を確認してください')); };
+const saveF = () => { try { localStorage.setItem('noclock_f2', JSON.stringify({ ...S.f, q: '' })); } catch (e) {} };
+const catTag = t => { const c = catOf(t.category); return `<span class="tag" style="--cc:${c.c};--cb:${c.b}">${esc(t.sub || c.k)}</span>`; };
+const assignees = t => (t.assignees || []).filter(id => mem(id));
+const avs = t => { const a = assignees(t); return a.length ? `<span class="avs">${a.map(id => avatar(id, 'sm')).join('')}</span>` : ''; };
+const ringSvg = (p, color) => { const r = 22, c = 2 * Math.PI * r; return `<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="28" cy="28" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c * p / 100} ${c}" transform="rotate(-90 28 28)"/><text x="28" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${p}%</text></svg>`; };
 
-function go(v) { S.view = v; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); render(); window.scrollTo(0, 0); }
+function go(v, opts = {}) { S.view = v; if (v !== 'rooms') S.roomId = null; if (opts.room !== undefined) S.roomId = opts.room;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); render(); window.scrollTo(0, 0); }
 
 function render() {
   const v = S.view;
-  $('#fab').classList.toggle('hidden', !((v === 'tasks' || v === 'decisions') && can.edit()));
-  $('#view').innerHTML = v === 'home' ? home() : v === 'tasks' ? tasksView() : v === 'decisions' ? decView() : settingsView();
+  $('#fab').classList.toggle('hidden', !(((v === 'tasks' || v === 'decisions') && can.edit()) || (v === 'rooms' && S.roomId === S.me.id)));
+  $('#view').innerHTML = v === 'home' ? home() : v === 'schedule' ? schedule() : v === 'tasks' ? tasksView() : v === 'decisions' ? decView() : v === 'rooms' ? (S.roomId ? roomView(S.roomId) : roomsView()) : settingsView();
   bind();
+  if (v === 'schedule' && S.sch === 'gantt') { const w = $('.gwrap'), tl = $('.gtoday'); if (w && tl) w.scrollLeft = Math.max(0, tl.offsetLeft - 160); }
 }
 
 /* ---------- ホーム ---------- */
+function currentPhase() {
+  const t = today(); let best = null;
+  for (const p of PHASES) { const ts = S.tasks.filter(x => x.phase === p); if (!ts.length) continue;
+    const st = Math.min(...ts.map(x => +fromDays(x.start_days) || Infinity)); if (st <= t) best = p; }
+  return best || PHASES[0];
+}
 function home() {
-  const od = parse(S.openDate), left = Math.round((od - today()) / DAY);
+  const od = parse(S.openDate), left = Math.max(0, Math.round((od - today()) / DAY));
   const done = S.tasks.filter(isDone).length, all = S.tasks.length;
   const dd = S.decisions.filter(d => d.status === '決定').length, dall = S.decisions.length;
   const open = S.tasks.filter(t => !isDone(t)).map(t => ({ t, d: fromDays(t.due_days) })).filter(x => x.d).sort((a, b) => a.d - b.d);
   const over = open.filter(x => x.d < today());
   const soon = open.filter(x => x.d >= today() && (x.d - today()) / DAY <= 30);
+  const mine = open.filter(x => (x.t.assignees || []).includes(S.me.id)).slice(0, 5);
   const now = open.filter(x => fromDays(x.t.start_days) <= today() && x.d >= today()).slice(0, 6);
-  const decs = S.decisions.filter(d => d.status !== '決定').map(d => ({ d, x: fromDays(d.due_days) })).sort((a, b) => a.x - b.x).slice(0, 5);
-  const li = (x, kind) => `<li data-${kind}="${kind === 'task' ? x.t.id : x.d.id}"><span>${esc(kind === 'task' ? x.t.title : x.d.title)}</span><span class="d ${dueClass(kind === 'task' ? x.d : x.x, false)}">${fmt(kind === 'task' ? x.d : x.x)}</span></li>`;
-  const phases = PHASES.map(p => { const ts = S.tasks.filter(t => t.phase === p), dn = ts.filter(isDone).length;
-    const st = ts.map(t => fromDays(t.start_days)).filter(Boolean), du = ts.map(t => fromDays(t.due_days)).filter(Boolean);
-    const range = st.length ? `${fmt(new Date(Math.min(...st))).replace(/\(.\)/, '')} 〜 ${fmt(new Date(Math.max(...du))).replace(/\(.\)/, '')}` : '';
-    return `<button class="ph" data-phase="${esc(p)}"><span class="n">${esc(p)}</span><span class="p">${dn} / ${ts.length}</span><span class="bar"><i style="width:${pct(dn, ts.length)}%"></i></span><span class="r">${range}</span></button>`; }).join('');
+  const decs = S.decisions.filter(d => d.status !== '決定').map(d => ({ d, x: fromDays(d.due_days) })).sort((a, b) => a.x - b.x).slice(0, 4);
+  const cp = currentPhase(), cpt = S.tasks.filter(t => t.phase === cp), cpd = cpt.filter(isDone).length;
+  const li = x => { const c = catOf(x.t.category); return `<li data-task="${x.t.id}" style="--cc:${c.c}"><span class="dot"></span><span>${esc(x.t.title)}</span><span class="d due ${dueClass(x.d, false)}">${fmtS(x.d)}</span></li>`; };
+  const cats = CATS.map(c => { const ts = S.tasks.filter(t => t.category === c.k), dn = ts.filter(isDone).length;
+    return `<button class="cat" data-gocat="${esc(c.k)}"><span class="hd"><span class="ic" style="background:${c.b}">${icon(c.ic, c.c)}</span>${esc(c.k)}</span>
+      <span class="p">${dn} / ${ts.length} 完了</span><span class="bar"><i style="width:${pct(dn, ts.length)}%;background:${c.c}"></i></span></button>`; }).join('');
   return `
-  <div class="hero"><div><div class="k">開業まで</div><div class="big">${left >= 0 ? left : 0}<small>日</small></div></div>
-    <div class="d">開業予定日<b>${fmt(od)}</b></div></div>
-  <div class="stats">
-    <div class="stat"><div class="k">ToDo 完了</div><div class="v">${pct(done, all)}%<small>${done}/${all}</small></div><div class="bar"><i style="width:${pct(done, all)}%"></i></div></div>
-    <div class="stat"><div class="k">決めること 決定</div><div class="v">${pct(dd, dall)}%<small>${dd}/${dall}</small></div><div class="bar"><i style="width:${pct(dd, dall)}%"></i></div></div>
+  <div class="hero"><div class="k">OPENING IN</div><div class="big">${left}<small>日</small></div>
+    <div class="od">開業予定日　${fmt(od)}</div>
+    <div class="phase">いまのフェーズ<b>${esc(cp)}</b>${cpd} / ${cpt.length} 完了</div></div>
+  ${over.length ? `<button class="alert r" data-goover="1">期限切れが ${over.length} 件あります　›</button>` : ''}
+  <div class="rings">
+    <div class="ring">${ringSvg(pct(done, all), '#c8782e')}<div><div class="k">ToDo</div><div class="v">${done}<small> / ${all}</small></div></div></div>
+    <div class="ring">${ringSvg(pct(dd, dall), '#2f7d52')}<div><div class="k">決めること</div><div class="v">${dd}<small> / ${dall}</small></div></div></div>
   </div>
-  ${over.length ? `<h2 class="sec">期限切れ<span class="c">${over.length}件</span></h2><ul class="mini">${over.slice(0, 8).map(x => li(x, 'task')).join('')}</ul>` : ''}
+  ${mine.length ? `<h2 class="sec">自分の担当<span class="c">期限の近い順</span><button class="more" data-gomine="1">すべて</button></h2><ul class="mini">${mine.map(li).join('')}</ul>` : ''}
   <h2 class="sec">30日以内が期限<span class="c">${soon.length}件</span></h2>
-  ${soon.length ? `<ul class="mini">${soon.slice(0, 8).map(x => li(x, 'task')).join('')}</ul>` : '<div class="empty">30日以内に期限が来るものはありません</div>'}
-  <h2 class="sec">いま取り組む時期のもの<span class="c">着手日を過ぎて未完了</span></h2>
-  ${now.length ? `<ul class="mini">${now.map(x => li(x, 'task')).join('')}</ul>` : '<div class="empty">ありません</div>'}
-  <h2 class="sec">期限が近い「決めること」</h2>
-  ${decs.length ? `<ul class="mini">${decs.map(x => li(x, 'dec')).join('')}</ul>` : '<div class="empty">すべて決定済みです</div>'}
-  <h2 class="sec">フェーズごとの進み具合</h2><div class="phases">${phases}</div>`;
+  ${soon.length ? `<ul class="mini">${soon.slice(0, 8).map(li).join('')}</ul>` : '<div class="empty">30日以内に期限が来るものはありません</div>'}
+  <h2 class="sec">いま取り組む時期<span class="c">着手日を過ぎて未完了</span></h2>
+  ${now.length ? `<ul class="mini">${now.map(li).join('')}</ul>` : '<div class="empty">ありません</div>'}
+  <h2 class="sec">期限が近い「決めること」<button class="more" data-v2="decisions">すべて</button></h2>
+  ${decs.length ? `<ul class="mini">${decs.map(x => `<li data-dec="${x.d.id}" style="--cc:var(--caramel)"><span class="dot"></span><span>${esc(x.d.title)}</span><span class="d due ${dueClass(x.x, false)}">${fmtS(x.x)}</span></li>`).join('')}</ul>` : '<div class="empty">すべて決定済みです</div>'}
+  <h2 class="sec">分類ごとの進み具合</h2><div class="cats">${cats}</div>`;
+}
+
+/* ---------- 予定 ---------- */
+function schedule() {
+  const sw = `<div class="segm" id="schSeg"><button data-s="gantt" class="${S.sch === 'gantt' ? 'on' : ''}">ガントチャート</button><button data-s="month" class="${S.sch === 'month' ? 'on' : ''}">月ごと</button><button data-s="shift" class="${S.sch === 'shift' ? 'on' : ''}">シフト</button></div>`;
+  return `<h1 class="pg">スケジュール<small>${S.sch === 'shift' ? 'シフトを試しに組んで、人員体制を考える' : `開業 ${fmt(parse(S.openDate))} までの流れ`}</small></h1>${sw}<div style="height:12px"></div>${S.sch === 'gantt' ? gantt() : S.sch === 'shift' ? shiftView() : months()}`;
+}
+function gantt() {
+  const t0 = today(), od = parse(S.openDate);
+  const starts = S.tasks.map(t => fromDays(t.start_days)).filter(Boolean), dues = S.tasks.map(t => fromDays(t.due_days)).filter(Boolean);
+  if (!starts.length) return '<div class="empty">ToDoがありません</div>';
+  let a = new Date(Math.min(t0, ...starts)); a = new Date(a.getFullYear(), a.getMonth(), 1);
+  let z = new Date(Math.min(Math.max(...dues), od.getTime() + 200 * DAY)); z = new Date(z.getFullYear(), z.getMonth() + 1, 1);
+  const MW = 46, months = (z.getFullYear() - a.getFullYear()) * 12 + z.getMonth() - a.getMonth(), W = months * MW;
+  const x = d => { const m = (d.getFullYear() - a.getFullYear()) * 12 + d.getMonth() - a.getMonth(); const dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return Math.max(0, Math.min(W, (m + (d.getDate() - 1) / dim) * MW)); };
+  let head = '';
+  for (let i = 0; i < months; i++) { const d = new Date(a.getFullYear(), a.getMonth() + i, 1); head += `<span class="gm ${d.getMonth() === 0 ? 'y' : ''}" style="left:${i * MW}px">${d.getMonth() === 0 || i === 0 ? `${d.getFullYear()}<br>` : '<br>'}${d.getMonth() + 1}月</span>`; }
+  const ms = MILESTONES.map(k => S.tasks.find(t => t.title === k)).filter(Boolean);
+  const msRow = ms.map(t => { const d = fromDays(t.due_days); return `<span class="gms" data-task="${t.id}" style="left:${x(d) - 7}px" title="${esc(t.title)}"></span>`; }).join('');
+  let rows = '';
+  PHASES.forEach((p, i) => {
+    const ts = S.tasks.filter(t => t.phase === p); if (!ts.length) return;
+    const s = new Date(Math.min(...ts.map(t => +fromDays(t.start_days) || Infinity))), e = new Date(Math.max(...ts.map(t => +fromDays(t.due_days) || 0)));
+    const dn = ts.filter(isDone).length, col = ['#e3b26b', '#d39a52', '#c8782e', '#9b5524', '#6b3a18', '#3b2314'][i];
+    const open = S.openPh[p];
+    rows += `<div class="grow"><div class="glab" data-ph="${esc(p)}">${open ? '▾' : '▸'} ${esc(p)}</div><div class="gtrack" style="width:${W}px">
+      <span class="gbar" data-ph="${esc(p)}" style="left:${x(s)}px;width:${Math.max(6, x(e) - x(s))}px;--cc:${col};--cb:color-mix(in srgb, ${col} 25%, transparent)"><i style="width:${pct(dn, ts.length)}%"></i></span></div></div>`;
+    if (open) ts.slice().sort((a1, b1) => (b1.start_days ?? 0) - (a1.start_days ?? 0)).forEach(t => {
+      const s1 = fromDays(t.start_days) || fromDays(t.due_days), e1 = fromDays(t.due_days) || s1, c = catOf(t.category);
+      rows += `<div class="grow"><div class="glab task" data-task="${t.id}">${esc(t.title)}</div><div class="gtrack" style="width:${W}px">
+        <span class="gbar thin" data-task="${t.id}" style="left:${x(s1)}px;width:${Math.max(5, x(e1) - x(s1))}px;--cc:${c.c};--cb:${c.b}"><i style="width:${isDone(t) ? 100 : t.status === '進行中' ? 50 : 0}%"></i></span></div></div>`; });
+  });
+  return `<div class="gwrap"><div class="gin" style="width:${W + 118}px">
+    <div class="grow ghead" style="min-height:44px"><div class="glab">フェーズ<br><span style="font-weight:500;color:var(--sub);font-size:11px">押すと中身</span></div><div class="gtrack" style="width:${W}px">${head}</div></div>
+    <div class="grow"><div class="glab">主な節目</div><div class="gtrack" style="width:${W}px">${msRow}</div></div>
+    ${rows}
+    ${t0 >= a && t0 <= z ? `<span class="gtoday" style="left:${118 + x(t0)}px"><b>今日</b></span>` : ''}
+    ${od <= z ? `<span class="gopen" style="left:${118 + x(od)}px"></span>` : ''}
+  </div></div>
+  <div class="legend"><span><i style="background:var(--red);width:3px"></i>今日</span><span><i style="background:var(--caramel);width:3px"></i>開業日</span><span><i style="background:var(--brand);transform:rotate(45deg);width:10px;height:10px"></i>主な節目</span><span>濃い部分＝完了した割合</span></div>
+  <h2 class="sec">主な節目</h2><ul class="mini">${ms.map(t => { const d = fromDays(t.due_days); return `<li data-task="${t.id}" style="--cc:var(--brand)"><span class="dot"></span><span>${esc(t.title)}</span><span class="d due ${dueClass(d, isDone(t))}">${fmt(d)}</span></li>`; }).join('')}</ul>`;
+}
+function months() {
+  const t0 = today(); let html = '';
+  const od = parse(S.openDate);
+  const end = new Date(od.getFullYear(), od.getMonth() + 4, 1);
+  const overdue = S.tasks.filter(t => !isDone(t) && fromDays(t.due_days) && fromDays(t.due_days) < new Date(t0.getFullYear(), t0.getMonth(), 1));
+  if (overdue.length) html += monthCard('先月までの期限切れ', overdue, false, true);
+  for (let d = new Date(t0.getFullYear(), t0.getMonth(), 1); d < end; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+    const n = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+    const due = S.tasks.filter(t => { const x = fromDays(t.due_days); return x && x >= d && x < n; });
+    const st = S.tasks.filter(t => { const x = fromDays(t.start_days); return x && x >= d && x < n; });
+    if (!due.length && !st.length) continue;
+    html += monthCard(ym(d), due, d.getMonth() === t0.getMonth() && d.getFullYear() === t0.getFullYear(), false, st);
+  }
+  return html || '<div class="empty">予定はありません</div>';
+}
+function monthCard(title, due, isNow, isOver, st = []) {
+  due = due.slice().sort((a, b) => fromDays(a.due_days) - fromDays(b.due_days));
+  const left = due.filter(t => !isDone(t)).length;
+  return `<div class="month"><div class="mh"><b>${esc(title)}</b><span>期限 ${due.length}件${left !== due.length ? `（残り${left}）` : ''}</span>${isNow ? '<span class="now">今月</span>' : ''}</div>
+    ${due.map(t => { const d = fromDays(t.due_days); return `<div class="mrow2 ${isDone(t) ? 'done' : ''}" data-task="${t.id}"><div class="dd num">${d.getDate()}<small>${isOver ? `${d.getMonth() + 1}月` : WD[d.getDay()]}</small></div>
+      <div class="t">${esc(t.title)}<br>${catTag(t)} ${avs(t)}</div><span class="pill s-${esc(t.status)}">${esc(t.status)}</span></div>`; }).join('')}
+    ${st.length ? `<div class="msm">この月に始めるもの：${st.slice(0, 6).map(t => esc(t.title)).join('、')}${st.length > 6 ? ` ほか${st.length - 6}件` : ''}</div>` : ''}</div>`;
+}
+
+
+/* ---------- シフト（お試し） ---------- */
+const hm = h => { const H = Math.floor(h), M = Math.round((h - H) * 60); return `${H}:${String(M).padStart(2, '0')}`; };
+const workH = (s, e) => { const span = e - s; return span - (span > 8 ? 1 : span > 6 ? 0.75 : 0); };
+const TPL = [['早番', 8, 17], ['中番', 11, 20], ['遅番', 15, 24], ['昼', 10, 16], ['夜', 18, 24]];
+function newPlanData() {
+  const people = S.members.slice(0, 6).map(m => ({ key: 'm_' + m.user_id, name: m.name, color: mcolor(m.user_id) }));
+  while (people.length < 6) people.push({ key: 'p' + Math.random().toString(36).slice(2, 8), name: `スタッフ${'ABCDEFGHIJ'[people.length]}`, color: PALETTE[people.length % PALETTE.length] });
+  return { hours: DAYS.map((d, i) => i < 5 ? [8, 24] : [10, 24]), closed: [], people, shifts: {},
+    need: [{ from: 8, to: 11, n: 2 }, { from: 11, to: 14, n: 3 }, { from: 14, to: 17, n: 2 }, { from: 17, to: 21, n: 3 }, { from: 21, to: 24, n: 2 }] };
+}
+const plan = () => S.shifts.find(p => p.id === S.shiftId) || S.shifts[0];
+const shiftOf = (d, key, day) => (d.shifts[key] || {})[day] || null;
+function needAt(d, t) { const n = d.need.find(x => t >= x.from && t < x.to); return n ? n.n : 0; }
+function coverage(d, day) {
+  if (d.closed.includes(day)) return [];
+  const [a, b] = d.hours[day], out = [];
+  for (let t = a; t < b; t += 0.5) { const c = d.people.filter(p => { const s = shiftOf(d, p.key, day); return s && s[0] <= t && t < s[1]; }).length; out.push({ t, c, n: needAt(d, t) }); }
+  return out;
+}
+const weekHours = (d, key) => DAYS.reduce((a, _, i) => { const s = shiftOf(d, key, i); return a + (s && !d.closed.includes(i) ? workH(s[0], s[1]) : 0); }, 0);
+async function savePlan(p) {
+  try { const saved = await api.save('noclock_shifts', p.id, { name: p.name, data: p.data }); Object.assign(p, saved); } catch (e) { fail(e); }
+}
+function shiftView() {
+  const ro = !can.edit();
+  if (!S.shifts.length) return `<div class="card" style="text-align:center"><h4>シフト案がまだありません</h4>
+    <div class="note">お店の営業時間と、メンバー（足りない分は仮のスタッフ）を入れた「6人案」から始められます。</div>
+    ${ro ? '<div class="lock">シフト案を作れるのは編集者以上です</div>' : '<button class="btn wide" id="planNew">シフト案を作る</button>'}</div>`;
+  const p = plan(); S.shiftId = p.id; const d = p.data, day = S.shiftDay;
+  const A = Math.min(...d.hours.map(h => h[0])), B = Math.max(...d.hours.map(h => h[1])), span = B - A, X = h => (h - A) / span * 100;
+  const cov = coverage(d, day), shortH = cov.filter(c => c.c < c.n).length / 2;
+  const weekShort = DAYS.reduce((a, _, i) => a + coverage(d, i).filter(c => c.c < c.n).length / 2, 0);
+  const totalH = d.people.reduce((a, pp) => a + weekHours(d, pp.key), 0);
+  const overP = d.people.filter(pp => weekHours(d, pp.key) > 40).length;
+  const closed = d.closed.includes(day), [oa, ob] = d.hours[day];
+  const ticks = []; for (let h = Math.ceil(A / 2) * 2; h <= B; h += 2) ticks.push(h);
+  const offs = closed ? `<span class="off" style="left:0;right:0"></span>` : `${oa > A ? `<span class="off" style="left:0;width:${X(oa)}%"></span>` : ''}${ob < B ? `<span class="off" style="left:${X(ob)}%;right:0"></span>` : ''}`;
+  const grid = ticks.map(h => `<span class="gl" style="left:${X(h)}%"></span>`).join('');
+  let rows = d.people.map(pp => { const s = shiftOf(d, pp.key, day), wh = s ? workH(s[0], s[1]) : 0;
+    return `<div class="tlr" data-pk="${esc(pp.key)}"><div class="lb"><span class="av sm" style="background:${esc(pp.color)}">${esc(initial(pp.name))}</span><span class="nmx">${esc(pp.name)}</span></div>
+      <div class="tk">${offs}${grid}${s && !closed ? `<span class="sb" style="--pc:${esc(pp.color)};left:${X(s[0])}%;width:${X(s[1]) - X(s[0])}%">${hm(s[0])}–${hm(s[1])}</span>` : `<span class="rest">${closed ? '定休日' : '休み'}</span>`}</div>
+      <div class="hr">${wh ? wh + 'h' : ''}</div></div>`; }).join('');
+  const covRow = closed ? '' : `<div class="tlr"><div class="lb" style="cursor:default">人数<br><span style="font-weight:500;font-size:10.5px;color:var(--sub)">いる/必要</span></div><div class="tk">${cov.map(c => `<span class="cov ${c.c < c.n ? 'short' : c.c > c.n + 1 ? 'over' : 'ok'}" style="left:${X(c.t)}%;width:${X(c.t + 0.5) - X(c.t)}%">${c.t % 1 === 0 ? c.c : ''}</span>`).join('')}</div><div class="hr">${shortH ? `<b style="color:var(--red)">-${shortH}h</b>` : ''}</div></div>`;
+  const week = `<div class="card scroll" style="padding:4px 0"><table class="wk"><tr><th style="text-align:left;padding-left:10px">週の表</th>${DAYS.map((x, i) => `<th>${x}${d.closed.includes(i) ? '<br>休' : ''}</th>`).join('')}<th>週</th></tr>
+    ${d.people.map(pp => `<tr><td class="n">${esc(pp.name)}</td>${DAYS.map((_, i) => { const s = shiftOf(d, pp.key, i); return `<td class="c" data-cell="${esc(pp.key)}|${i}">${s && !d.closed.includes(i) ? `${hm(s[0]).replace(':00', '')}<span>〜${hm(s[1]).replace(':00', '')}</span>` : '<span>—</span>'}</td>`; }).join('')}<td class="${weekHours(d, pp.key) > 40 ? 'warn' : ''}">${weekHours(d, pp.key)}h</td></tr>`).join('')}
+    <tr><td class="n" style="color:var(--sub)">不足</td>${DAYS.map((_, i) => { const sh = coverage(d, i).filter(c => c.c < c.n).length / 2; return `<td class="${sh ? 'warn' : ''}">${d.closed.includes(i) ? '' : sh ? `-${sh}h` : '○'}</td>`; }).join('')}<td></td></tr></table></div>`;
+  return `<div class="sbar"><select id="planSel">${S.shifts.map(x => `<option value="${x.id}" ${x.id === p.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+      ${ro ? '' : '<button class="btn ghost sm" id="planEdit">設定</button><button class="btn ghost sm" id="planNew">＋案</button>'}</div>
+    <div class="kpis"><div class="kpi"><div class="k">人数</div><div class="v">${d.people.length}<small>人</small></div></div>
+      <div class="kpi ${weekShort ? 'bad' : ''}"><div class="k">週の人手不足</div><div class="v">${weekShort}<small>時間</small></div></div>
+      <div class="kpi ${overP ? 'bad' : ''}"><div class="k">40h超の人</div><div class="v">${overP}<small>人</small></div></div></div>
+    <div class="days">${DAYS.map((x, i) => { const sh = coverage(d, i).some(c => c.c < c.n); return `<button data-day="${i}" class="${i === day ? 'on' : ''}">${x}<small>${d.closed.includes(i) ? '定休' : `${d.hours[i][0]}–${d.hours[i][1]}`}</small>${sh ? '<i class="x"></i>' : ''}</button>`; }).join('')}</div>
+    <div class="tl"><div class="tlr head"><div class="lb" style="font-size:11px;color:var(--sub);cursor:default">${DAYS[day]}曜日</div><div class="tk">${ticks.map(h => `<span class="tick" style="left:${X(h)}%">${h}</span>`).join('')}</div><div></div></div>
+      ${rows}${covRow}</div>
+    <div class="legend"><span><i style="background:var(--greenbg);border:1px solid var(--green)"></i>足りている</span><span><i style="background:var(--redbg);border:1px solid var(--red)"></i>足りない</span><span><i style="background:var(--bluebg);border:1px solid var(--blue)"></i>多め</span><span>${ro ? '' : '人の行を押すと時間を変えられます'}</span></div>
+    ${ro ? '' : '<button class="btn ghost wide" id="addPerson">＋ 人を足す</button>'}
+    <h2 class="sec">1週間の表<span class="c">休憩は6時間超で45分、8時間超で1時間を引いて計算</span></h2>${week}
+    <div class="note">週40時間（法定労働時間）を超える人は赤で表示します。必要人数と営業時間は「設定」で変えられます。</div>`;
+}
+function personSheet(key, day) {
+  const p = plan(), d = p.data, pp = d.people.find(x => x.key === key); if (!pp) return;
+  const ro = !can.edit(), cur = shiftOf(d, key, day), [oa, ob] = d.hours[day];
+  const opts = (v) => { let o = ''; for (let h = 5; h <= 24; h += 0.5) o += `<option value="${h}" ${h === v ? 'selected' : ''}>${hm(h)}</option>`; return o; };
+  openSheet(`<h3>${esc(pp.name)}　${DAYS[day]}曜日</h3>
+    <div class="note" style="margin-top:0">この日の営業：${d.closed.includes(day) ? '定休日' : `${hm(oa)}〜${hm(ob)}`}</div>
+    <label class="toggle"><span>この日は休み</span><input type="checkbox" id="p_rest" ${cur ? '' : 'checked'}></label>
+    <div id="p_time" class="${cur ? '' : 'hidden'}">
+      <div class="field"><span>よく使う形</span><div class="tpl">${TPL.map(([n, a, b]) => `<button type="button" class="chip" data-tpl="${a}|${b}">${n} ${a}–${b}</button>`).join('')}<button type="button" class="chip" data-tpl="${oa}|${ob}">通し ${oa}–${ob}</button></div></div>
+      <div class="row2"><label class="field"><span>入り</span><select id="p_s">${opts(cur ? cur[0] : oa)}</select></label><label class="field"><span>上がり</span><select id="p_e">${opts(cur ? cur[1] : Math.min(ob, oa + 8))}</select></label></div>
+      <div class="note" id="p_h"></div></div>
+    <div class="field"><span>この内容をほかの曜日にもコピー</span>${multi('copy', DAYS.map((x, i) => [String(i), x]).filter(([i]) => +i !== day), [])}</div>
+    <label class="field"><span>名前</span><input id="p_name" value="${esc(pp.name)}"></label>
+    ${ro ? '<div class="lock">閲覧のみの権限なので、編集はできません</div>' : ''}
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button>${ro ? '' : '<button class="btn" id="save">保存</button>'}</div>
+    ${ro ? '' : '<div class="actions"><button class="btn danger" id="del">この人をシフト案から外す</button></div>'}`, () => {
+    bindMulti(); if (ro) lockSheet();
+    const upd = () => { const a = +$('#p_s').value, b = +$('#p_e').value; $('#p_h').textContent = b > a ? `${b - a}時間（休憩を引いた労働 ${workH(a, b)}時間）` : '上がりは入りより後にしてください'; };
+    upd(); $('#p_s').onchange = upd; $('#p_e').onchange = upd;
+    $('#p_rest').onchange = e => $('#p_time').classList.toggle('hidden', e.target.checked);
+    document.querySelectorAll('[data-tpl]').forEach(b => b.onclick = () => { const [a, c] = b.dataset.tpl.split('|'); $('#p_s').value = a; $('#p_e').value = c; upd(); });
+    $('#cancel').onclick = closeSheet;
+    if ($('#save')) $('#save').onclick = async () => {
+      const rest = $('#p_rest').checked, a = +$('#p_s').value, b = +$('#p_e').value;
+      if (!rest && b <= a) { toast('上がりは入りより後にしてください'); return; }
+      d.shifts[key] = d.shifts[key] || {};
+      [day, ...multiVal('copy').map(Number)].forEach(i => { d.shifts[key][i] = rest ? null : [a, b]; });
+      pp.name = $('#p_name').value.trim() || pp.name;
+      closeSheet(); render(); await savePlan(p);
+    };
+    if ($('#del')) twoStepDelete($('#del'), async () => { d.people = d.people.filter(x => x.key !== key); delete d.shifts[key]; closeSheet(); render(); await savePlan(p); });
+  });
+}
+function planSheet(isNew) {
+  const p = isNew ? null : plan(), d = p ? JSON.parse(JSON.stringify(p.data)) : newPlanData();
+  const hopt = (v, from = 5) => { let o = ''; for (let h = from; h <= 24; h++) o += `<option value="${h}" ${h === v ? 'selected' : ''}>${h}:00</option>`; return o; };
+  const needHtml = () => d.need.map((n, i) => `<div class="needrow"><select data-nf="${i}">${hopt(n.from)}</select><span>〜</span><select data-nt="${i}">${hopt(n.to)}</select><span>に</span><select data-nn="${i}">${[0, 1, 2, 3, 4, 5, 6].map(k => `<option ${k === n.n ? 'selected' : ''}>${k}</option>`).join('')}</select><button type="button" class="btn ghost sm" data-nrm="${i}">×</button></div>`).join('');
+  openSheet(`<h3>${isNew ? '新しいシフト案' : 'シフト案の設定'}</h3>
+    <label class="field"><span>案の名前</span><input id="pl_name" value="${esc(p ? p.name : `${d.people.length}人案`)}"></label>
+    ${isNew && S.shifts.length ? `<label class="toggle"><span>今の案「${esc(plan().name)}」をコピーして作る</span><input type="checkbox" id="pl_copy"></label>` : ''}
+    <div class="field"><span>営業時間（曜日ごと）</span>${DAYS.map((x, i) => `<div class="needrow" style="grid-template-columns:28px 1fr auto 1fr auto"><b>${x}</b><select data-ha="${i}">${hopt(d.hours[i][0])}</select><span>〜</span><select data-hb="${i}">${hopt(d.hours[i][1])}</select><label style="font-size:13px;white-space:nowrap"><input type="checkbox" data-cl="${i}" ${d.closed.includes(i) ? 'checked' : ''}> 定休</label></div>`).join('')}</div>
+    <div class="field"><span>時間帯ごとの必要人数</span><div id="needs">${needHtml()}</div><button type="button" class="btn ghost sm" id="needAdd" style="margin-top:8px">＋ 時間帯を足す</button></div>
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button><button class="btn" id="save">${isNew ? '作る' : '保存'}</button></div>
+    ${!isNew && can.del() ? '<div class="actions"><button class="btn danger" id="del">この案を削除</button></div>' : ''}`, () => {
+    const readNeeds = () => { d.need = d.need.map((n, i) => ({ from: +$(`[data-nf="${i}"]`).value, to: +$(`[data-nt="${i}"]`).value, n: +$(`[data-nn="${i}"]`).value })); };
+    const drawNeeds = () => { $('#needs').innerHTML = needHtml(); $('#needs').querySelectorAll('[data-nrm]').forEach(b => b.onclick = () => { readNeeds(); d.need.splice(+b.dataset.nrm, 1); drawNeeds(); }); };
+    drawNeeds();
+    $('#needAdd').onclick = () => { readNeeds(); const last = d.need[d.need.length - 1]; d.need.push({ from: last ? last.to : 8, to: 24, n: 2 }); drawNeeds(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => {
+      readNeeds();
+      d.hours = DAYS.map((_, i) => [+$(`[data-ha="${i}"]`).value, +$(`[data-hb="${i}"]`).value]);
+      d.closed = DAYS.map((_, i) => i).filter(i => $(`[data-cl="${i}"]`).checked);
+      if (d.hours.some(([a, b]) => b <= a)) { toast('閉店は開店より後にしてください'); return; }
+      const name = $('#pl_name').value.trim() || 'シフト案';
+      try {
+        if (isNew) { const base = $('#pl_copy') && $('#pl_copy').checked ? JSON.parse(JSON.stringify(plan().data)) : d;
+          if (base !== d) { base.hours = d.hours; base.closed = d.closed; base.need = d.need; }
+          const row = await api.add('noclock_shifts', { name, data: base }); S.shifts.push(row); S.shiftId = row.id; }
+        else { p.name = name; p.data = d; await savePlan(p); }
+        closeSheet(); render(); toast('保存しました');
+      } catch (e) { fail(e); }
+    };
+    if ($('#del')) twoStepDelete($('#del'), async () => { await api.del('noclock_shifts', p.id); S.shifts = S.shifts.filter(x => x.id !== p.id); S.shiftId = null; closeSheet(); render(); toast('削除しました'); });
+  });
 }
 
 /* ---------- ToDo ---------- */
 function tasksView() {
   const f = S.f, q = f.q.trim();
   let list = S.tasks.filter(t =>
-    (!f.phase || t.phase === f.phase) && (!f.cat || t.category === f.cat) &&
-    (!f.owner || (t.owner || '').includes(f.owner)) &&
+    (!f.phase || t.phase === f.phase) && (!f.cat || t.category === f.cat) && (!f.sub || t.sub === f.sub) &&
+    (!f.mine || (t.assignees || []).includes(S.me.id)) &&
     (f.status === 'all' || (f.status === 'open' ? !isDone(t) : f.status === 'done' ? isDone(t) : t.status === f.status)) &&
-    (!q || [t.title, t.detail, t.memo, t.note].join(' ').includes(q)));
-  list.sort((a, b) => PHASES.indexOf(a.phase) - PHASES.indexOf(b.phase) || (b.due_days ?? -9e9) - (a.due_days ?? -9e9) || a.sort - b.sort);
-  const opt = (arr, cur, label) => `<option value="">${label}</option>` + arr.map(x => `<option ${x === cur ? 'selected' : ''}>${esc(x)}</option>`).join('');
-  let html = `<input class="search" id="q" placeholder="さがす（やること・メモ）" value="${esc(f.q)}">
-  <div class="filters">
-    <select id="fs">${[['open', '未完了'], ['all', 'すべて'], ['進行中', '進行中'], ['done', '完了・不要']].map(([v, l]) => `<option value="${v}" ${f.status === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
-    <select id="fp">${opt(PHASES, f.phase, 'フェーズ：すべて')}</select>
-    <select id="fc">${opt(CATS, f.cat, '分類：すべて')}</select>
-    <select id="fo">${opt(owners(), f.owner, '担当：すべて')}</select>
+    (!q || [t.title, t.detail, t.memo, t.note, t.owner].join(' ').includes(q)));
+  const dueOf = t => fromDays(t.due_days) || new Date(8.64e15);
+  list.sort((a, b) => dueOf(a) - dueOf(b) || a.sort - b.sort);
+  const gk = { phase: t => t.phase, cat: t => `${t.category || '未分類'}`, month: t => fromDays(t.due_days) ? ym(fromDays(t.due_days)) : '期限なし',
+    person: t => { const a = assignees(t); return a.length ? a.map(id => mem(id).name).join('・') : '担当メンバー未定'; } }[f.group] || (t => t.phase);
+  if (f.group === 'phase') list.sort((a, b) => PHASES.indexOf(a.phase) - PHASES.indexOf(b.phase) || dueOf(a) - dueOf(b));
+  if (f.group === 'cat') list.sort((a, b) => CATS.findIndex(c => c.k === a.category) - CATS.findIndex(c => c.k === b.category) || (catOf(a.category).subs.indexOf(a.sub) - catOf(b.category).subs.indexOf(b.sub)) || dueOf(a) - dueOf(b));
+  const cs = f.cat ? catOf(f.cat) : null;
+  let html = `<div class="toolbar">
+    <input class="search" id="q" placeholder="さがす（やること・メモ・担当）" value="${esc(f.q)}">
+    <div class="chips"><button class="chip ${!f.cat ? 'on' : ''}" data-cat="">すべて</button>${CATS.map(c => `<button class="chip ${f.cat === c.k ? 'on' : ''}" data-cat="${esc(c.k)}" style="--cc:${c.c}">${icon(c.ic, f.cat === c.k ? '#fff' : c.c)}${esc(c.k)}</button>`).join('')}</div>
+    ${cs ? `<div class="chips"><button class="chip subc ${!f.sub ? 'on' : ''}" data-sub="" style="--cc:${cs.c};--cb:${cs.b}">${esc(cs.k)}のすべて</button>${cs.subs.map(s => `<button class="chip subc ${f.sub === s ? 'on' : ''}" data-sub="${esc(s)}" style="--cc:${cs.c};--cb:${cs.b}">${esc(s)}</button>`).join('')}</div>` : ''}
+    <div class="row"><div class="segm" id="stSeg">${[['open', '未完了'], ['all', 'すべて'], ['done', '完了']].map(([v, l]) => `<button data-st="${v}" class="${f.status === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <button class="chip ${f.mine ? 'on' : ''}" id="mineBtn" style="min-height:36px">自分の担当</button></div>
+    <div class="row"><select id="fp"><option value="">フェーズ：すべて</option>${PHASES.map(p => `<option ${p === f.phase ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+      <select id="fg">${[['phase', '並べ方：フェーズ'], ['cat', '並べ方：分類'], ['month', '並べ方：期限の月'], ['person', '並べ方：担当メンバー']].map(([v, l]) => `<option value="${v}" ${f.group === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   </div><div class="count">${list.length}件</div>`;
   if (!list.length) return html + '<div class="empty">該当するものはありません</div>';
-  let cur = '';
-  for (const t of list) {
-    if (t.phase !== cur) { cur = t.phase; html += `<div class="group">${esc(cur)}</div>`; }
-    const d = fromDays(t.due_days), done = isDone(t);
-    html += `<div class="item ${done ? 'done' : ''}">
-      <div class="ttl" data-task="${t.id}">${esc(t.title)}</div>
-      ${can.edit() ? `<button class="pill s-${esc(t.status)}" data-cycle="${t.id}">${esc(t.status)}</button>` : `<span class="pill s-${esc(t.status)}" data-task="${t.id}">${esc(t.status)}</span>`}
-      <div class="meta" data-task="${t.id}"><span class="due ${dueClass(d, done)}">期限 ${fmt(d)}</span><span>${esc(t.owner || '担当未定')}</span><span>${esc(t.category || '')}</span></div>
-      ${t.memo ? `<div class="memo" data-task="${t.id}">${esc(t.memo)}</div>` : ''}
-    </div>`;
+  const groups = new Map(); list.forEach(t => { const k = gk(t); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); });
+  for (const [k, ts] of groups) {
+    const c = f.group === 'cat' ? catOf(k) : null;
+    html += `<div class="group">${c ? `<span class="ic" style="background:${c.b}">${icon(c.ic, c.c)}</span>` : ''}${esc(k)}<span class="n">${ts.length}件</span></div><div class="list">`;
+    for (const t of ts) {
+      const d = fromDays(t.due_days), done = isDone(t), cc = catOf(t.category);
+      html += `<div class="item ${done ? 'done' : ''}" style="--cc:${cc.c}">
+        <div class="ttl" data-task="${t.id}">${esc(t.title)}</div>
+        ${can.edit() ? `<button class="pill s-${esc(t.status)}" data-cycle="${t.id}">${esc(t.status)}</button>` : `<span class="pill s-${esc(t.status)}" data-task="${t.id}">${esc(t.status)}</span>`}
+        <div class="meta" data-task="${t.id}"><span class="due ${dueClass(d, done)}">${d ? fmt(d) : '期限なし'}</span>${catTag(t)}${avs(t) || (t.owner ? `<span>${esc(t.owner)}</span>` : '')}</div>
+        ${t.memo ? `<div class="memo" data-task="${t.id}">${esc(t.memo)}</div>` : ''}</div>`;
+    }
+    html += '</div>';
   }
   return html;
 }
@@ -374,166 +787,142 @@ function decView() {
     (f.status === 'all' || (f.status === 'open' ? d.status !== '決定' : d.status === f.status)) &&
     (!q || [d.title, d.current_plan, d.result, d.options].join(' ').includes(q)));
   list.sort((a, b) => (b.due_days ?? -9e9) - (a.due_days ?? -9e9) || a.sort - b.sort);
-  let html = `<input class="search" id="dq" placeholder="さがす" value="${esc(f.q)}">
-  <div class="filters">
-    <select id="dfs">${[['open', '決定以外'], ['all', 'すべて'], ...DST.map(s => [s, s])].map(([v, l]) => `<option value="${v}" ${f.status === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
-    <select id="dfc"><option value="">分類：すべて</option>${DCATS.map(c => `<option ${c === f.cat ? 'selected' : ''}>${c}</option>`).join('')}</select>
-  </div><div class="count">${list.length}件（期限の近い順）</div>`;
-  if (!list.length) return html + '<div class="empty">該当するものはありません</div>';
+  const cnt = s => S.decisions.filter(d => d.status === s).length;
+  let html = `<h1 class="pg">決めること<small>${cnt('決定')} / ${S.decisions.length} 件が決定</small></h1>
+  <div class="toolbar"><input class="search" id="dq" placeholder="さがす" value="${esc(f.q)}">
+    <div class="chips">${[['open', '決定以外'], ['all', 'すべて'], ...DST.map(s => [s, `${s} ${cnt(s)}`])].map(([v, l]) => `<button class="chip ${f.status === v ? 'on' : ''}" data-dst="${esc(v)}">${esc(l)}</button>`).join('')}</div>
+    <div class="row"><select id="dfc"><option value="">分類：すべて</option>${DCATS.map(c => `<option ${c === f.cat ? 'selected' : ''}>${c}</option>`).join('')}</select></div></div>
+  <div class="count">${list.length}件（期限の近い順）</div><div class="list">`;
+  if (!list.length) return html + '</div><div class="empty">該当するものはありません</div>';
   for (const d of list) {
-    const x = fromDays(d.due_days), fin = d.status === '決定';
-    html += `<div class="item">
-      <div class="ttl" data-dec="${d.id}">${esc(d.title)}</div>
-      <span class="pill s-${esc(d.status)}" data-dec="${d.id}">${esc(d.status)}</span>
-      <div class="meta" data-dec="${d.id}"><span class="due ${dueClass(x, fin)}">期限 ${fmt(x)}</span><span>${esc(d.decider || '')}</span><span>${esc(d.category || '')}</span></div>
-      ${(fin ? d.result || d.current_plan : d.current_plan) ? `<div class="memo" data-dec="${d.id}">${fin ? '決定：' : '今の案：'}${esc(fin ? d.result || d.current_plan : d.current_plan)}</div>` : ''}
-    </div>`;
+    const x = fromDays(d.due_days), fin = d.status === '決定', txt = fin ? (d.result || d.current_plan) : d.current_plan;
+    html += `<div class="item" style="--cc:${fin ? 'var(--green)' : 'var(--caramel)'}">
+      <div class="ttl" data-dec="${d.id}">${esc(d.title)}</div><span class="pill s-${esc(d.status)}" data-dec="${d.id}">${esc(d.status)}</span>
+      <div class="meta" data-dec="${d.id}"><span class="due ${dueClass(x, fin)}">${fmt(x)}</span><span class="tag">${esc(d.category || '')}</span><span>${esc(d.decider || '')}</span></div>
+      ${txt ? `<div class="memo" data-dec="${d.id}">${fin ? '決定：' : '今の案：'}${esc(txt)}</div>` : ''}</div>`;
   }
-  return html;
+  return html + '</div>';
+}
+
+/* ---------- 部屋 ---------- */
+function roomsView() {
+  const order = [...S.members].sort((a, b) => (b.user_id === S.me.id) - (a.user_id === S.me.id));
+  const duties = S.duties.map(du => { const who = S.members.filter(m => dutiesOf(m.user_id).includes(du));
+    return `<div class="duty"><span class="badge">${esc(du)}</span>${who.length ? `<span class="who">${who.map(m => `<span class="p">${avatar(m.user_id, 'sm')}${esc(m.name)}</span>`).join('')}</span>` : '<span class="none">まだいません</span>'}</div>`; }).join('');
+  const cards = order.map(m => { const r = room(m.user_id), open = S.tasks.filter(t => !isDone(t) && (t.assignees || []).includes(m.user_id)).length;
+    const nn = S.notes.filter(n => n.user_id === m.user_id).length;
+    return `<button class="room" data-room="${esc(m.user_id)}" style="--rc:${esc(mcolor(m.user_id))}"><div class="top"></div><div class="bd">${avatar(m.user_id, 'lg')}
+      <div class="n">${esc(m.name)}${m.user_id === S.me.id ? '<span class="tag">自分</span>' : ''}<span class="role r-${esc(m.role)}" style="margin-left:auto">${esc(ROLES[m.role] || '')}</span></div>
+      <div class="h">${esc(r.headline || '')}</div>
+      <div class="bs">${dutiesOf(m.user_id).map(d => `<span class="badge o">${esc(d)}</span>`).join('') || '<span class="note" style="margin:0">担当はまだありません</span>'}</div>
+      <div class="st"><span>担当ToDo <b>${open}</b></span><span>${m.user_id === S.me.id ? 'メモ' : '公開メモ'} <b>${nn}</b></span></div></div></button>`; }).join('');
+  return `<h1 class="pg">メンバーの部屋<small>担当ごとのメンバーと、各自のメモ・担当ToDo</small></h1>
+    <h2 class="sec" style="margin-top:8px">担当一覧${can.settings() ? '<button class="more" id="editDuties">種類を編集</button>' : ''}</h2><div class="duties">${duties}</div>
+    <h2 class="sec">部屋</h2><div class="rooms">${cards}</div>`;
+}
+function roomView(id) {
+  const m = mem(id); if (!m) { S.roomId = null; return roomsView(); }
+  const r = room(id), self = id === S.me.id, canDuty = self || can.settings();
+  const ts = S.tasks.filter(t => !isDone(t) && (t.assignees || []).includes(id)).sort((a, b) => (fromDays(a.due_days) || 0) - (fromDays(b.due_days) || 0));
+  const notes = S.notes.filter(n => n.user_id === id).sort((a, b) => (b.pinned - a.pinned) || (new Date(b.updated_at) - new Date(a.updated_at)));
+  return `<div class="rhead" style="--rc:${esc(mcolor(id))}"><button class="back" id="backRooms">‹ 部屋一覧</button>${canDuty ? `<button class="edit" id="editRoom">${self ? '部屋を編集' : '担当を編集'}</button>` : ''}
+    <div class="who">${avatar(id, 'lg')}<div><div class="n">${esc(m.name)}</div><div class="h">${esc(r.headline || (self ? 'ひとことを書いてみましょう' : ''))}</div></div></div>
+    <div class="bs">${dutiesOf(id).map(d => `<span class="badge">${esc(d)}</span>`).join('') || '<span style="opacity:.8;font-size:13px">担当はまだありません</span>'}</div></div>
+  <h2 class="sec">担当しているToDo<span class="c">未完了 ${ts.length}件</span></h2>
+  ${ts.length ? `<ul class="mini">${ts.slice(0, 30).map(t => { const d = fromDays(t.due_days), c = catOf(t.category); return `<li data-task="${t.id}" style="--cc:${c.c}"><span class="dot"></span><span>${esc(t.title)}</span><span class="d due ${dueClass(d, false)}">${fmtS(d)}</span></li>`; }).join('')}</ul>`
+    : `<div class="empty">担当しているToDoはありません${can.edit() ? '<br>ToDoの詳細で「担当メンバー」を選ぶとここに出ます' : ''}</div>`}
+  <h2 class="sec">${self ? 'メモ' : '公開メモ'}<span class="c">${self ? '自分だけ／みんなに公開を選べます' : `${esc(m.name)}さんが公開しているメモ`}</span></h2>
+  <div class="notes">${self ? '<button class="addnote" id="addNote">＋ メモを書く</button>' : ''}${notes.map(n => `<button class="note-c" data-note="${n.id}" style="--nc:${esc(n.color || '#fffdf9')}">
+    <span class="tt">${n.pinned ? '<span class="tag" style="margin-right:4px">固定</span>' : ''}${esc(n.title || '（無題）')}</span><span class="bd">${esc(n.body || '')}</span>
+    <span class="ft">${n.shared ? 'みんなに公開' : '自分だけ'}・${new Date(n.updated_at).toLocaleDateString('ja-JP', { month: 'numeric', day: 'numeric' })}</span></button>`).join('')}</div>
+  ${!self && !notes.length ? '<div class="empty">公開しているメモはありません</div>' : ''}`;
 }
 
 /* ---------- 設定 ---------- */
 function settingsView() {
-  const mem = S.members.map(m => `<li>${esc(m.name)}<span class="role r-${esc(m.role)}" style="float:right">${esc(ROLES[m.role] || m.role)}</span></li>`).join('');
-  return `
+  return `<h1 class="pg">設定</h1>
   <div class="card"><h4>開業予定日</h4>
     <div class="note" style="margin-top:0">変えると、すべての期限・着手日がこの日から逆算して動きます（全員に反映）。</div>
     <label class="field"><input type="date" id="od" value="${esc(S.openDate)}" ${can.settings() ? '' : 'disabled'}></label>
     ${can.settings() ? '<button class="btn wide" id="odSave">開業予定日を保存</button>' : '<div class="lock">開業予定日を変えられるのはオーナーと管理者です</div>'}</div>
-  ${can.owner() ? `<div class="card"><h4>メンバー管理<span style="font-weight:500;color:var(--sub);font-size:12px">（オーナーだけに表示）</span></h4>
+  ${can.owner() ? `<div class="card"><h4>メンバー管理</h4>
     <div id="mlist"><div class="note" style="margin-top:0">読み込み中...</div></div>
     <button class="btn wide" id="madd">メンバーを追加</button>
-    <div class="note">${Object.keys(ROLES).map(k => `<b>${ROLES[k]}</b>：${ROLE_NOTE[k]}`).join('<br>')}</div></div>`
-  : `<div class="card"><h4>メンバー</h4><ul class="members">${mem}</ul></div>`}
+    <div class="note">${Object.keys(ROLES).map(k => `<b>${ROLES[k]}</b>：${ROLE_NOTE[k]}`).join('<br>')}</div></div>` : ''}
   <div class="card"><h4>自分のパスワードを変える</h4>
     <label class="field"><span>新しいパスワード（8文字以上）</span><input type="password" id="mypw" autocomplete="new-password"></label>
     <label class="field"><span>もう一度</span><input type="password" id="mypw2" autocomplete="new-password"></label>
     <button class="btn ghost wide" id="mypwSave">パスワードを変更</button></div>
-  <div class="card"><h4>バックアップ</h4>
-    <div class="note" style="margin-top:0">ToDoと決めることをCSVファイルで書き出します。</div>
-    <div class="actions"><button class="btn ghost" id="csvT">ToDoを書き出す</button><button class="btn ghost" id="csvD">決めることを書き出す</button></div></div>
-  <div class="card"><h4>ログイン中</h4><div>${esc(S.me.name)}　<span class="role r-${esc(S.me.role)}">${esc(ROLES[S.me.role] || '')}</span></div>
-    ${DEMO ? '<div class="note">お試しモードです。</div><button class="btn danger wide" id="reset">お試しデータを最初に戻す</button>' : '<button class="btn ghost wide" id="logout">ログアウト</button>'}</div>`;
+  <div class="card"><h4>バックアップ</h4><div class="note" style="margin-top:0">ToDoと決めることをCSVファイルで書き出します。</div>
+    <div class="actions"><button class="btn ghost" id="csvT">ToDo</button><button class="btn ghost" id="csvD">決めること</button></div></div>
+  <div class="card"><h4>ログイン中</h4><div style="display:flex;align-items:center;gap:10px">${avatar(S.me.id)}${esc(S.me.name)}<span class="role r-${esc(S.me.role)}">${esc(ROLES[S.me.role] || '')}</span></div>
+    ${DEMO ? '<button class="btn danger wide" id="reset">お試しデータを最初に戻す</button>' : '<button class="btn ghost wide" id="logout">ログアウト</button>'}</div>`;
 }
+const csv = rows => '﻿' + rows.map(r => r.map(v => { v = String(v ?? ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\n');
+const download = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
 
-/* ---------- メンバー管理（オーナー） ---------- */
-let MEMBERS = [];
-async function loadMembers() {
-  const box = $('#mlist'); if (!box) return;
-  try { MEMBERS = (await api.admin('list')).members || []; }
-  catch (e) { box.innerHTML = `<div class="err">${esc(e.message)}</div><div class="note">Edge Function「noclock-admin」が作られているか確認してください。</div>`; return; }
-  const last = d => d ? new Date(d).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'まだログインしていません';
-  box.innerHTML = MEMBERS.map(m => `<div class="mrow" data-member="${esc(m.user_id)}"><span class="nm">${esc(m.name)}${m.user_id === S.me.id ? '（自分）' : ''}</span>
-    <span class="role r-${esc(m.role)}">${esc(ROLES[m.role] || m.role)}</span><span class="sub">ID：${esc(m.login_id)}　最終ログイン：${esc(last(m.last_sign_in_at))}</span></div>`).join('') || '<div class="note">メンバーがいません</div>';
-  box.querySelectorAll('[data-member]').forEach(el => el.addEventListener('click', () => memberSheet(el.dataset.member)));
-}
-const genPw = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789'; const a = new Uint32Array(10); crypto.getRandomValues(a); return Array.from(a, x => c[x % c.length]).join(''); };
-const roleSeg = cur => seg('role', Object.values(ROLES), ROLES[cur]);
-const roleKey = label => Object.keys(ROLES).find(k => ROLES[k] === label);
-function memberSheet(id) {
-  const m = id ? MEMBERS.find(x => x.user_id === id) : null;
-  const self = m && m.user_id === S.me.id;
-  openSheet(`
-    <h3>${m ? 'メンバーの設定' : 'メンバーを追加'}</h3>
-    <label class="field"><span>名前（アプリに表示）</span><input id="m_name" value="${esc(m ? m.name : '')}"></label>
-    ${m ? `<div class="field"><span>ログインID</span><div>${esc(m.login_id)}</div></div>`
-        : `<label class="field"><span>ログインID（半角英数字。例：taro）</span><input id="m_id" autocapitalize="off" autocorrect="off" spellcheck="false"></label>`}
-    <div class="field"><span>権限</span>${self ? `<div><span class="role r-owner">オーナー</span>（自分の権限は変えられません）</div>` : roleSeg(m ? m.role : 'editor')}</div>
-    ${m ? '' : `<label class="field"><span>最初のパスワード（8文字以上）</span><div class="pwrow"><input id="m_pw" value="${genPw()}"><button type="button" class="btn ghost" id="m_gen">作り直す</button></div></label>
-      <div class="note">IDとパスワードを本人に伝えてください。本人はログイン後に「設定」から自分でパスワードを変えられます。</div>`}
-    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button><button class="btn" id="save">${m ? '保存' : '追加する'}</button></div>
-    ${m && !self ? `<div class="card" style="margin-top:18px"><h4>パスワードを再設定</h4><div class="pwrow"><input id="m_newpw" value="${genPw()}"><button class="btn ghost" id="m_reset">再設定</button></div>
-      <div class="note">新しいパスワードを本人に伝えてください。</div></div>
-      <div class="actions"><button class="btn danger" id="del">このアカウントを削除</button></div>` : ''}`, () => {
-    bindSeg();
-    $('#cancel').onclick = closeSheet;
-    if ($('#m_gen')) $('#m_gen').onclick = () => { $('#m_pw').value = genPw(); };
-    $('#save').onclick = async () => {
-      const name = $('#m_name').value.trim(); const role = self ? 'owner' : roleKey(segVal('role'));
-      if (!name) { toast('名前を入れてください'); return; }
-      const b = $('#save'); b.disabled = true;
-      try {
-        if (m) await api.admin('update', { user_id: m.user_id, name, role });
-        else await api.admin('create', { login_id: $('#m_id').value.trim(), name, role, password: $('#m_pw').value });
-        closeSheet(); toast(m ? '保存しました' : '追加しました'); await api.loadAll(); render();
-      } catch (e) { toast(e.message); b.disabled = false; }
-    };
-    if ($('#m_reset')) $('#m_reset').onclick = async () => {
-      try { await api.admin('reset_password', { user_id: m.user_id, password: $('#m_newpw').value }); toast('パスワードを再設定しました'); } catch (e) { toast(e.message); }
-    };
-    if ($('#del')) $('#del').onclick = async () => {
-      const b = $('#del'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'もう一度押すと削除します（元に戻せません）'; return; }
-      try { await api.admin('delete', { user_id: m.user_id }); closeSheet(); toast('削除しました'); await api.loadAll(); render(); } catch (e) { toast(e.message); }
-    };
-  });
-}
-
-function csv(rows) { return '﻿' + rows.map(r => r.map(v => { v = String(v ?? ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\n'); }
-function download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
-
-/* ---------- 詳細シート ---------- */
+/* ---------- シート ---------- */
 function closeSheet() { $('#sheetHost').innerHTML = ''; document.body.style.overflow = ''; }
 function openSheet(html, onReady) {
-  $('#sheetHost').innerHTML = `<div class="veil" id="veil"><div class="sheet" role="dialog">${html}</div></div>`;
+  $('#sheetHost').innerHTML = `<div class="veil" id="veil"><div class="sheet" role="dialog"><div class="grab"></div>${html}</div></div>`;
   document.body.style.overflow = 'hidden';
   $('#veil').addEventListener('click', e => { if (e.target.id === 'veil') closeSheet(); });
   onReady && onReady();
 }
-const seg = (name, arr, cur) => `<div class="seg" data-seg="${name}">${arr.map(s => `<button type="button" class="${s === cur ? 'on s-' + s : ''}" data-val="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
-const bindSeg = () => document.querySelectorAll('[data-seg]').forEach(g => g.addEventListener('click', e => {
+const seg = (name, arr, cur, cls = '') => `<div class="seg ${cls}" data-seg="${name}">${arr.map(s => `<button type="button" class="${s === cur ? 'on s-' + s : ''}" data-val="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+const bindSeg = () => document.querySelectorAll('[data-seg]:not([data-multi])').forEach(g => g.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(x => x.className = ''); b.className = 'on s-' + b.dataset.val; g.dataset.cur = b.dataset.val; }));
 const segVal = n => { const g = document.querySelector(`[data-seg="${n}"]`); return g.dataset.cur || (g.querySelector('.on') || {}).dataset?.val; };
+const multi = (name, items, sel) => `<div class="seg pick" data-seg="${name}" data-multi="1">${items.map(([v, l]) => `<button type="button" class="${sel.includes(v) ? 'on' : ''}" data-val="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+const bindMulti = () => document.querySelectorAll('[data-multi]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.classList.toggle('on'); }));
+const multiVal = n => [...document.querySelectorAll(`[data-seg="${n}"] button.on`)].map(b => b.dataset.val);
 const sel = (id, arr, cur) => `<select id="${id}">${arr.map(x => `<option ${x === cur ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
-const who = r => r.updated_by ? `<div class="who">最終更新：${esc(r.updated_by)}　${r.updated_at ? new Date(r.updated_at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}</div>` : '';
-
+const wholine = r => r.updated_by ? `<div class="wholine">最終更新：${esc(r.updated_by)}　${r.updated_at ? new Date(r.updated_at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}</div>` : '';
 function lockSheet() { document.querySelectorAll('.sheet input, .sheet select, .sheet textarea').forEach(el => el.disabled = true); document.querySelectorAll('.sheet .seg').forEach(el => el.classList.add('ro')); }
+function twoStepDelete(btn, fn) { btn.onclick = async () => { if (btn.dataset.sure !== '1') { btn.dataset.sure = '1'; btn.textContent = 'もう一度押すと削除します'; return; } try { await fn(); } catch (e) { fail(e); } }; }
+
 function taskSheet(id) {
-  const t = id ? S.tasks.find(x => x.id === id) : { phase: S.f.phase || PHASES[0], status: '未着手', category: CATS[0], owner: '', title: '', detail: '', cost: '', note: '', memo: '', start_days: null, due_days: null };
+  const t = id ? S.tasks.find(x => x.id === id) : { phase: S.f.phase || PHASES[0], status: '未着手', category: S.f.cat || CATS[0].k, sub: S.f.sub || '', owner: '', title: '', detail: '', cost: '', note: '', memo: '', start_days: null, due_days: null, assignees: S.f.mine ? [S.me.id] : [] };
   if (!t) return;
-  const sd = fromDays(t.start_days), dd = fromDays(t.due_days);
-  const ro = !can.edit();
+  const sd = fromDays(t.start_days), dd = fromDays(t.due_days), ro = !can.edit();
+  const subOpts = k => (catOf(k).subs.length ? catOf(k).subs : ['—']).map(s => `<option ${s === t.sub ? 'selected' : ''}>${esc(s)}</option>`).join('');
   openSheet(`
     <h3>${id ? 'ToDoの詳細' : 'ToDoを追加'}</h3>
     <label class="field"><span>やること</span><input id="e_title" value="${esc(t.title)}"></label>
     <div class="field"><span>状態</span>${seg('st', TST, t.status)}</div>
     <div class="row2"><label class="field"><span>着手</span><input type="date" id="e_start" value="${sd ? iso(sd) : ''}"></label>
       <label class="field"><span>期限</span><input type="date" id="e_due" value="${dd ? iso(dd) : ''}"></label></div>
-    <label class="field"><span>担当</span><input id="e_owner" value="${esc(t.owner)}" placeholder="例：代表者・チーフ"></label>
-    <div class="row2"><label class="field"><span>フェーズ</span>${sel('e_phase', PHASES, t.phase)}</label>
-      <label class="field"><span>分類</span>${sel('e_cat', CATS, t.category)}</label></div>
+    <div class="field"><span>担当メンバー（複数選べます）</span>${S.members.length ? multi('asg', S.members.map(m => [m.user_id, m.name]), t.assignees || []) : '<div class="note">メンバーがいません</div>'}</div>
+    <label class="field"><span>担当（役割・メモ）</span><input id="e_owner" value="${esc(t.owner)}" placeholder="例：代表者・チーフ"></label>
+    <div class="row2"><label class="field"><span>分類</span>${sel('e_cat', CATS.map(c => c.k), t.category)}</label>
+      <label class="field"><span>小分類</span><select id="e_sub">${subOpts(t.category)}</select></label></div>
+    <label class="field"><span>フェーズ</span>${sel('e_phase', PHASES, t.phase)}</label>
     <label class="field"><span>メモ・決まったこと</span><textarea id="e_memo" placeholder="進み具合や決まったことを書いておく">${esc(t.memo)}</textarea></label>
     <label class="field"><span>具体的にやること・ポイント</span><textarea id="e_detail">${esc(t.detail)}</textarea></label>
     <label class="field"><span>費用の目安</span><input id="e_cost" value="${esc(t.cost)}"></label>
     <label class="field"><span>一般的な目安・注意</span><textarea id="e_note">${esc(t.note)}</textarea></label>
     ${ro ? '<div class="lock">閲覧のみの権限なので、編集はできません</div>' : ''}
     <div class="actions"><button class="btn ghost" id="cancel">閉じる</button>${ro ? '' : '<button class="btn" id="save">保存</button>'}</div>
-    ${id && can.del() ? `<div class="actions"><button class="btn danger" id="del">このToDoを削除</button></div>` : ''}${id ? who(t) : ''}`, () => {
-    bindSeg(); if (ro) lockSheet();
+    ${id && can.del() ? `<div class="actions"><button class="btn danger" id="del">このToDoを削除</button></div>` : ''}${id ? wholine(t) : ''}`, () => {
+    bindSeg(); bindMulti(); if (ro) lockSheet();
+    $('#e_cat').onchange = e => { $('#e_sub').innerHTML = subOpts(e.target.value); };
     $('#cancel').onclick = closeSheet;
     if ($('#save')) $('#save').onclick = async () => {
       const row = { title: $('#e_title').value.trim(), status: segVal('st'), start_days: toDays($('#e_start').value), due_days: toDays($('#e_due').value),
-        owner: $('#e_owner').value.trim(), phase: $('#e_phase').value, category: $('#e_cat').value, memo: $('#e_memo').value,
-        detail: $('#e_detail').value, cost: $('#e_cost').value, note: $('#e_note').value };
+        owner: $('#e_owner').value.trim(), phase: $('#e_phase').value, category: $('#e_cat').value, sub: $('#e_sub').value === '—' ? null : $('#e_sub').value,
+        assignees: S.members.length ? multiVal('asg') : (t.assignees || []), memo: $('#e_memo').value, detail: $('#e_detail').value, cost: $('#e_cost').value, note: $('#e_note').value };
       if (!row.title) { toast('やることを入力してください'); return; }
-      try {
-        if (id) Object.assign(t, await api.save('noclock_tasks', id, row));
-        else { row.sort = 9000 + S.tasks.length; S.tasks.push(await api.add('noclock_tasks', row)); }
-        closeSheet(); render(); toast('保存しました');
-      } catch (e) { fail(e); }
+      try { if (id) Object.assign(t, await api.save('noclock_tasks', id, row)); else { row.sort = 9000 + S.tasks.length; S.tasks.push(await api.add('noclock_tasks', row)); }
+        closeSheet(); render(); toast('保存しました'); } catch (e) { fail(e); }
     };
-    if ($('#del')) $('#del').onclick = async () => {
-      const b = $('#del');
-      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'もう一度押すと削除します'; return; }
-      try { await api.del('noclock_tasks', id); S.tasks = S.tasks.filter(x => x.id !== id); closeSheet(); render(); toast('削除しました'); } catch (e) { fail(e); }
-    };
+    if ($('#del')) twoStepDelete($('#del'), async () => { await api.del('noclock_tasks', id); S.tasks = S.tasks.filter(x => x.id !== id); closeSheet(); render(); toast('削除しました'); });
   });
 }
 
 function decSheet(id) {
   const d = id ? S.decisions.find(x => x.id === id) : { category: S.df.cat || DCATS[0], status: '未定', title: '', decider: '', current_plan: '', options: '', point: '', result: '', due_days: null };
   if (!d) return;
-  const x = fromDays(d.due_days);
-  const ro = !can.edit();
+  const x = fromDays(d.due_days), ro = !can.edit();
   openSheet(`
     <h3>${id ? '決めることの詳細' : '決めることを追加'}</h3>
     <label class="field"><span>決めること</span><input id="g_title" value="${esc(d.title)}"></label>
@@ -547,78 +936,191 @@ function decSheet(id) {
     <label class="field"><span>判断のポイント・目安</span><textarea id="g_point">${esc(d.point)}</textarea></label>
     ${ro ? '<div class="lock">閲覧のみの権限なので、編集はできません</div>' : ''}
     <div class="actions"><button class="btn ghost" id="cancel">閉じる</button>${ro ? '' : '<button class="btn" id="save">保存</button>'}</div>
-    ${id && can.del() ? `<div class="actions"><button class="btn danger" id="del">この項目を削除</button></div>` : ''}${id ? who(d) : ''}`, () => {
+    ${id && can.del() ? `<div class="actions"><button class="btn danger" id="del">この項目を削除</button></div>` : ''}${id ? wholine(d) : ''}`, () => {
     bindSeg(); if (ro) lockSheet();
     $('#cancel').onclick = closeSheet;
     if ($('#save')) $('#save').onclick = async () => {
       const row = { title: $('#g_title').value.trim(), status: segVal('dst'), due_days: toDays($('#g_due').value), category: $('#g_cat').value,
         decider: $('#g_decider').value.trim(), result: $('#g_result').value, current_plan: $('#g_plan').value, options: $('#g_opt').value, point: $('#g_point').value };
       if (!row.title) { toast('決めることを入力してください'); return; }
-      try {
-        if (id) Object.assign(d, await api.save('noclock_decisions', id, row));
-        else { row.sort = 9000 + S.decisions.length; S.decisions.push(await api.add('noclock_decisions', row)); }
-        closeSheet(); render(); toast('保存しました');
-      } catch (e) { fail(e); }
+      try { if (id) Object.assign(d, await api.save('noclock_decisions', id, row)); else { row.sort = 9000 + S.decisions.length; S.decisions.push(await api.add('noclock_decisions', row)); }
+        closeSheet(); render(); toast('保存しました'); } catch (e) { fail(e); }
     };
-    if ($('#del')) $('#del').onclick = async () => {
-      const b = $('#del');
-      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'もう一度押すと削除します'; return; }
-      try { await api.del('noclock_decisions', id); S.decisions = S.decisions.filter(x => x.id !== id); closeSheet(); render(); toast('削除しました'); } catch (e) { fail(e); }
+    if ($('#del')) twoStepDelete($('#del'), async () => { await api.del('noclock_decisions', id); S.decisions = S.decisions.filter(x => x.id !== id); closeSheet(); render(); toast('削除しました'); });
+  });
+}
+
+function noteSheet(id) {
+  const n = id ? S.notes.find(x => x.id === id) : { title: '', body: '', color: NOTE_COLORS[0], pinned: false, shared: false, user_id: S.me.id };
+  if (!n) return;
+  const mine = n.user_id === S.me.id; let color = n.color || NOTE_COLORS[0];
+  openSheet(`
+    <h3>${id ? (mine ? 'メモを編集' : `${esc(mem(n.user_id)?.name || '')}さんのメモ`) : 'メモを書く'}</h3>
+    <label class="field"><span>タイトル</span><input id="n_title" value="${esc(n.title)}" placeholder="例：次の会議で話すこと"></label>
+    <label class="field"><span>中身</span><textarea id="n_body" style="min-height:200px">${esc(n.body)}</textarea></label>
+    ${mine ? `<div class="field"><span>色</span><div class="colors">${NOTE_COLORS.map(c => `<button type="button" class="${c === color ? 'on' : ''}" data-c="${c}" style="--c:${c};border-color:${c === color ? 'var(--ink)' : 'var(--line)'}"></button>`).join('')}</div></div>
+    <label class="toggle"><span>みんなに公開する<br><span class="note" style="margin:0">オフだと自分だけが見られます</span></span><input type="checkbox" id="n_shared" ${n.shared ? 'checked' : ''}></label>
+    <label class="toggle"><span>上に固定する</span><input type="checkbox" id="n_pin" ${n.pinned ? 'checked' : ''}></label>` : ''}
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button>${mine ? '<button class="btn" id="save">保存</button>' : ''}</div>
+    ${id && mine ? '<div class="actions"><button class="btn danger" id="del">このメモを削除</button></div>' : ''}`, () => {
+    if (!mine) lockSheet();
+    document.querySelectorAll('.colors button').forEach(b => b.onclick = () => { color = b.dataset.c; document.querySelectorAll('.colors button').forEach(x => { x.classList.toggle('on', x === b); x.style.borderColor = x === b ? 'var(--ink)' : 'var(--line)'; }); });
+    $('#cancel').onclick = closeSheet;
+    if ($('#save')) $('#save').onclick = async () => {
+      const row = { title: $('#n_title').value.trim(), body: $('#n_body').value, color, shared: $('#n_shared').checked, pinned: $('#n_pin').checked };
+      if (!row.title && !row.body.trim()) { toast('タイトルか中身を書いてください'); return; }
+      try { if (id) Object.assign(n, await api.save('noclock_notes', id, row)); else S.notes.unshift(await api.add('noclock_notes', row)); closeSheet(); render(); toast('保存しました'); } catch (e) { fail(e); }
     };
+    if ($('#del')) twoStepDelete($('#del'), async () => { await api.del('noclock_notes', id); S.notes = S.notes.filter(x => x.id !== id); closeSheet(); render(); toast('削除しました'); });
+  });
+}
+
+function roomSheet(id) {
+  const self = id === S.me.id, r = room(id); let color = mcolor(id);
+  openSheet(`
+    <h3>${self ? '部屋を編集' : `${esc(mem(id)?.name || '')}さんの担当`}</h3>
+    ${self ? `<label class="field"><span>ひとこと</span><input id="r_head" value="${esc(r.headline || '')}" placeholder="例：キャラメルで満たす時間をつくる"></label>
+    <div class="field"><span>部屋の色</span><div class="colors">${PALETTE.map(c => `<button type="button" class="${c === color ? 'on' : ''}" data-c="${c}" style="--c:${c}"></button>`).join('')}</div></div>` : ''}
+    <div class="field"><span>担当（複数選べます）</span>${multi('duty', S.duties.map(d => [d, d]), dutiesOf(id))}</div>
+    ${!can.settings() ? '' : '<div class="note">担当の種類は「部屋」タブの「種類を編集」で増やせます。</div>'}
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button><button class="btn" id="save">保存</button></div>`, () => {
+    bindMulti();
+    document.querySelectorAll('.colors button').forEach(b => b.onclick = () => { color = b.dataset.c; document.querySelectorAll('.colors button').forEach(x => x.classList.toggle('on', x === b)); });
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => {
+      const patch = { duties: multiVal('duty') }; if (self) { patch.headline = $('#r_head').value.trim(); patch.color = color; }
+      try { const saved = await api.saveRoom(id, patch); const i = S.rooms.findIndex(x => x.user_id === id); if (i >= 0) S.rooms[i] = { ...S.rooms[i], ...saved }; else S.rooms.push(saved);
+        closeSheet(); render(); setHeader(); toast('保存しました'); } catch (e) { fail(e); }
+    };
+  });
+}
+
+function dutiesSheet() {
+  let list = S.duties.slice();
+  const draw = () => $('#dlist').innerHTML = list.map((d, i) => `<span class="badge">${esc(d)}<button type="button" data-rm="${i}" aria-label="削除">×</button></span>`).join('') || '<span class="note">まだありません</span>';
+  openSheet(`<h3>担当の種類</h3><div class="note" style="margin-top:0">メンバーに付けられる担当の名前です。消しても、すでに付いている担当はそのまま残ります。</div>
+    <div class="dutyedit" id="dlist" style="margin-top:12px"></div>
+    <div class="pwrow" style="margin-top:14px"><input id="dnew" class="search" placeholder="例：イベント" style="margin:0"><button class="btn sm" id="dadd" style="min-height:46px">追加</button></div>
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button><button class="btn" id="save">保存</button></div>`, () => {
+    draw();
+    $('#dlist').onclick = e => { const b = e.target.closest('[data-rm]'); if (b) { list.splice(+b.dataset.rm, 1); draw(); } };
+    $('#dadd').onclick = () => { const v = $('#dnew').value.trim(); if (v && !list.includes(v)) { list.push(v); $('#dnew').value = ''; draw(); } };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { try { await api.setSetting('duties', JSON.stringify(list)); S.duties = list; closeSheet(); render(); toast('保存しました'); } catch (e) { fail(e); } };
+  });
+}
+
+/* ---------- メンバー管理（オーナー） ---------- */
+let MEMBERS = [];
+async function loadMembers() {
+  const box = $('#mlist'); if (!box) return;
+  try { MEMBERS = (await api.admin('list')).members || []; }
+  catch (e) { box.innerHTML = `<div class="err">${esc(e.message)}</div><div class="note">Edge Function「noclock-admin」を確認してください。</div>`; return; }
+  const last = d => d ? new Date(d).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'まだログインしていません';
+  box.innerHTML = MEMBERS.map(m => `<div class="mrow" data-member="${esc(m.user_id)}">${avatar(m.user_id)}<span class="nm">${esc(m.name)}${m.user_id === S.me.id ? '（自分）' : ''}</span>
+    <span class="role r-${esc(m.role)}">${esc(ROLES[m.role] || m.role)}</span><span class="sub">ID：${esc(m.login_id)}　最終ログイン：${esc(last(m.last_sign_in_at))}</span></div>`).join('') || '<div class="note">メンバーがいません</div>';
+  box.querySelectorAll('[data-member]').forEach(el => el.addEventListener('click', () => memberSheet(el.dataset.member)));
+}
+const genPw = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789'; const a = new Uint32Array(10); crypto.getRandomValues(a); return Array.from(a, x => c[x % c.length]).join(''); };
+const roleKey = label => Object.keys(ROLES).find(k => ROLES[k] === label);
+function memberSheet(id) {
+  const m = id ? MEMBERS.find(x => x.user_id === id) : null, self = m && m.user_id === S.me.id;
+  openSheet(`
+    <h3>${m ? 'メンバーの設定' : 'メンバーを追加'}</h3>
+    <label class="field"><span>名前（アプリに表示）</span><input id="m_name" value="${esc(m ? m.name : '')}"></label>
+    ${m ? `<div class="field"><span>ログインID</span><div>${esc(m.login_id)}</div></div>` : `<label class="field"><span>ログインID（半角英数字。例：taro）</span><input id="m_id" autocapitalize="off" autocorrect="off" spellcheck="false"></label>`}
+    <div class="field"><span>権限</span>${self ? '<div><span class="role r-owner">オーナー</span>（自分の権限は変えられません）</div>' : seg('role', Object.values(ROLES), ROLES[m ? m.role : 'editor'])}</div>
+    ${m ? '' : `<label class="field"><span>最初のパスワード（8文字以上）</span><div class="pwrow"><input id="m_pw" value="${genPw()}"><button type="button" class="btn ghost sm" id="m_gen" style="min-height:46px">作り直す</button></div></label>
+      <div class="note">IDとパスワードを本人に伝えてください。担当は、追加したあとに「部屋」から付けられます。</div>`}
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button><button class="btn" id="save">${m ? '保存' : '追加する'}</button></div>
+    ${m && !self ? `<div class="card" style="margin-top:18px"><h4>パスワードを再設定</h4><div class="pwrow"><input id="m_newpw" value="${genPw()}"><button class="btn ghost sm" id="m_reset" style="min-height:46px">再設定</button></div>
+      <div class="note">新しいパスワードを本人に伝えてください。</div></div><div class="actions"><button class="btn danger" id="del">このアカウントを削除</button></div>` : ''}`, () => {
+    bindSeg();
+    $('#cancel').onclick = closeSheet;
+    if ($('#m_gen')) $('#m_gen').onclick = () => { $('#m_pw').value = genPw(); };
+    $('#save').onclick = async () => {
+      const name = $('#m_name').value.trim(), role = self ? 'owner' : roleKey(segVal('role'));
+      if (!name) { toast('名前を入れてください'); return; }
+      const b = $('#save'); b.disabled = true;
+      try { if (m) await api.admin('update', { user_id: m.user_id, name, role }); else await api.admin('create', { login_id: $('#m_id').value.trim(), name, role, password: $('#m_pw').value });
+        closeSheet(); toast(m ? '保存しました' : '追加しました'); await api.loadAll(); render(); } catch (e) { toast(e.message); b.disabled = false; }
+    };
+    if ($('#m_reset')) $('#m_reset').onclick = async () => { try { await api.admin('reset_password', { user_id: m.user_id, password: $('#m_newpw').value }); toast('パスワードを再設定しました'); } catch (e) { toast(e.message); } };
+    if ($('#del')) { const b = $('#del'); b.onclick = async () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'もう一度押すと削除します（元に戻せません）'; return; }
+      try { await api.admin('delete', { user_id: m.user_id }); closeSheet(); toast('削除しました'); await api.loadAll(); render(); } catch (e) { toast(e.message); } }; }
   });
 }
 
 /* ---------- イベント ---------- */
-function saveF() { try { localStorage.setItem('noclock_f', JSON.stringify({ ...S.f, q: '' })); } catch (e) {} }
 function bind() {
-  document.querySelectorAll('[data-task]').forEach(el => el.addEventListener('click', () => taskSheet(+el.dataset.task)));
-  document.querySelectorAll('[data-dec]').forEach(el => el.addEventListener('click', () => decSheet(+el.dataset.dec)));
-  document.querySelectorAll('[data-phase]').forEach(el => el.addEventListener('click', () => { S.f.phase = el.dataset.phase; S.f.status = 'open'; saveF(); go('tasks'); }));
-  document.querySelectorAll('[data-cycle]').forEach(el => el.addEventListener('click', async e => {
+  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); };
+  const all = (sel, fn) => document.querySelectorAll(sel).forEach(el => el.addEventListener('click', e => fn(el, e)));
+  all('[data-task]', el => taskSheet(+el.dataset.task));
+  all('[data-dec]', el => decSheet(+el.dataset.dec));
+  all('[data-note]', el => noteSheet(+el.dataset.note));
+  all('[data-room]', el => go('rooms', { room: el.dataset.room }));
+  all('[data-gocat]', el => { Object.assign(S.f, { cat: el.dataset.gocat, sub: '', status: 'open', mine: false, phase: '' }); saveF(); go('tasks'); });
+  all('[data-goover]', () => { S.sch = 'month'; go('schedule'); });
+  all('[data-gomine]', () => { Object.assign(S.f, { mine: true, cat: '', sub: '', status: 'open', phase: '' }); saveF(); go('tasks'); });
+  all('[data-v2]', el => go(el.dataset.v2));
+  all('[data-cycle]', async (el, e) => {
     e.stopPropagation(); if (!can.edit()) return; const t = S.tasks.find(x => x.id === +el.dataset.cycle);
     const next = { '未着手': '進行中', '進行中': '完了', '完了': '未着手', '不要': '未着手' }[t.status] || '進行中';
     const prev = t.status; t.status = next; render();
-    try { await api.save('noclock_tasks', t.id, { status: next }); toast(`「${next}」にしました`); } catch (err) { t.status = prev; render(); fail(err); }
-  }));
-  const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
-  on('#q', 'input', e => { S.f.q = e.target.value; const p = e.target.selectionStart; render(); const q = $('#q'); q.focus(); q.setSelectionRange(p, p); });
-  on('#fs', 'change', e => { S.f.status = e.target.value; saveF(); render(); });
+    try { await api.save('noclock_tasks', t.id, { status: next }); toast(`「${next}」にしました`); } catch (err) { t.status = prev; render(); fail(err); } });
+  all('[data-cat]', el => { S.f.cat = el.dataset.cat; S.f.sub = ''; saveF(); render(); });
+  all('[data-sub]', el => { S.f.sub = el.dataset.sub; saveF(); render(); });
+  all('#stSeg button', el => { S.f.status = el.dataset.st; saveF(); render(); });
+  all('#schSeg button', el => { S.sch = el.dataset.s; try { localStorage.setItem('noclock_sch', S.sch); } catch (e) {} render(); });
+  all('[data-ph]', el => { const p = el.dataset.ph; S.openPh[p] = !S.openPh[p]; const sl = $('.gwrap')?.scrollLeft; render(); if ($('.gwrap') && sl != null) $('.gwrap').scrollLeft = sl; });
+  all('[data-dst]', el => { S.df.status = el.dataset.dst; render(); });
+  all('[data-day]', el => { S.shiftDay = +el.dataset.day; render(); });
+  all('[data-pk]', el => personSheet(el.dataset.pk, S.shiftDay));
+  all('[data-cell]', el => { const [k, i] = el.dataset.cell.split('|'); S.shiftDay = +i; render(); personSheet(k, +i); });
+  on('#planSel', 'change', e => { S.shiftId = +e.target.value; render(); });
+  on('#planNew', 'click', () => planSheet(true));
+  on('#planEdit', 'click', () => planSheet(false));
+  on('#addPerson', 'click', async () => { const p = plan(), d = p.data, n = d.people.length;
+    const unused = S.members.find(m => !d.people.some(x => x.key === 'm_' + m.user_id));
+    d.people.push(unused ? { key: 'm_' + unused.user_id, name: unused.name, color: mcolor(unused.user_id) } : { key: 'p' + Math.random().toString(36).slice(2, 8), name: `スタッフ${'ABCDEFGHIJKLMNOP'[n] || n + 1}`, color: PALETTE[n % PALETTE.length] });
+    render(); await savePlan(p); toast('人を足しました'); });
+  on('#mineBtn', 'click', () => { S.f.mine = !S.f.mine; saveF(); render(); });
+  const keepFocus = (id, key, obj) => on(id, 'input', e => { obj[key] = e.target.value; const p = e.target.selectionStart; render(); const q = $(id); q.focus(); q.setSelectionRange(p, p); });
+  keepFocus('#q', 'q', S.f); keepFocus('#dq', 'q', S.df);
   on('#fp', 'change', e => { S.f.phase = e.target.value; saveF(); render(); });
-  on('#fc', 'change', e => { S.f.cat = e.target.value; saveF(); render(); });
-  on('#fo', 'change', e => { S.f.owner = e.target.value; saveF(); render(); });
-  on('#dq', 'input', e => { S.df.q = e.target.value; const p = e.target.selectionStart; render(); const q = $('#dq'); q.focus(); q.setSelectionRange(p, p); });
-  on('#dfs', 'change', e => { S.df.status = e.target.value; render(); });
+  on('#fg', 'change', e => { S.f.group = e.target.value; saveF(); render(); });
   on('#dfc', 'change', e => { S.df.cat = e.target.value; render(); });
-  on('#odSave', 'click', async () => { if (!can.settings()) return; const v = $('#od').value; if (!v) return; try { await api.setOpen(v); S.openDate = v; toast('開業予定日を保存しました'); render(); } catch (e) { fail(e); } });
+  on('#backRooms', 'click', () => go('rooms', { room: null }));
+  on('#editRoom', 'click', () => roomSheet(S.roomId));
+  on('#addNote', 'click', () => noteSheet(null));
+  on('#editDuties', 'click', dutiesSheet);
+  on('#odSave', 'click', async () => { if (!can.settings()) return; const v = $('#od').value; if (!v) return; try { await api.setSetting('open_date', v); S.openDate = v; toast('開業予定日を保存しました'); render(); } catch (e) { fail(e); } });
   on('#logout', 'click', async () => { await api.logout(); location.reload(); });
   on('#reset', 'click', () => { api.resetDemo && api.resetDemo(); location.reload(); });
   on('#madd', 'click', () => memberSheet(null));
-  on('#mypwSave', 'click', async () => {
-    const a = $('#mypw').value, b = $('#mypw2').value;
-    if (a.length < 8) { toast('8文字以上にしてください'); return; }
-    if (a !== b) { toast('2つのパスワードが違います'); return; }
-    try { await api.changePassword(a); $('#mypw').value = $('#mypw2').value = ''; toast('パスワードを変更しました'); } catch (e) { toast('変更できませんでした：' + e.message); }
-  });
-  if (S.view === 'settings' && can.owner()) loadMembers();
-  on('#csvT', 'click', () => download('N_oclock_ToDo.csv', csv([['フェーズ', 'やること', '状態', '着手', '期限', '担当', '分類', 'メモ', '具体的にやること', '費用の目安', '注意'],
-    ...S.tasks.map(t => [t.phase, t.title, t.status, iso(fromDays(t.start_days) || today()), iso(fromDays(t.due_days) || today()), t.owner, t.category, t.memo, t.detail, t.cost, t.note])])));
+  on('#mypwSave', 'click', async () => { const a = $('#mypw').value, b = $('#mypw2').value;
+    if (a.length < 8) { toast('8文字以上にしてください'); return; } if (a !== b) { toast('2つのパスワードが違います'); return; }
+    try { await api.changePassword(a); $('#mypw').value = $('#mypw2').value = ''; toast('パスワードを変更しました'); } catch (e) { toast('変更できませんでした：' + e.message); } });
+  on('#csvT', 'click', () => download('N_oclock_ToDo.csv', csv([['フェーズ', 'やること', '状態', '着手', '期限', '分類', '小分類', '担当メンバー', '担当（役割）', 'メモ', '具体的にやること', '費用の目安', '注意'],
+    ...S.tasks.map(t => [t.phase, t.title, t.status, fromDays(t.start_days) ? iso(fromDays(t.start_days)) : '', fromDays(t.due_days) ? iso(fromDays(t.due_days)) : '', t.category, t.sub, assignees(t).map(id => mem(id).name).join('・'), t.owner, t.memo, t.detail, t.cost, t.note])])));
   on('#csvD', 'click', () => download('N_oclock_決めること.csv', csv([['分類', '決めること', '状態', '期限', '決める人', '決定した内容', '今の案', '選択肢', '判断のポイント'],
-    ...S.decisions.map(d => [d.category, d.title, d.status, iso(fromDays(d.due_days) || today()), d.decider, d.result, d.current_plan, d.options, d.point])])));
+    ...S.decisions.map(d => [d.category, d.title, d.status, fromDays(d.due_days) ? iso(fromDays(d.due_days)) : '', d.decider, d.result, d.current_plan, d.options, d.point])])));
+  if (S.view === 'settings' && can.owner()) loadMembers();
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); });
-$('#fab').addEventListener('click', () => S.view === 'tasks' ? taskSheet(null) : decSheet(null));
+$('#meBtn').addEventListener('click', () => go('settings'));
+$('#fab').addEventListener('click', () => S.view === 'tasks' ? taskSheet(null) : S.view === 'decisions' ? decSheet(null) : noteSheet(null));
 
 /* ---------- 起動 ---------- */
+function setHeader() { $('#meName').innerHTML = `${esc(S.me.name)}<br>${esc(ROLES[S.me.role] || '')}`; const a = $('#meAv'); a.textContent = initial(S.me.name); a.style.background = mcolor(S.me.id); }
 async function enter() {
   S.me = await api.me();
-  if (!S.me) { await api.logout(); showLogin('このIDはメンバーに登録されていません。代表者に連絡してください'); return; }
+  if (!S.me) { await api.logout(); showLogin('このIDはメンバーに登録されていません。オーナーに連絡してください'); return; }
   await api.loadAll();
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
-  setHeader();
   $('#demoBar').classList.toggle('hidden', !DEMO);
-  go('home'); api.live();
+  setHeader(); go('home'); api.live();
 }
-function setHeader() { $('#meName').textContent = `${S.me.name}（${ROLES[S.me.role] || ''}）`; }
 function showLogin(msg) { $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#lerr').textContent = msg || ''; }
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault(); const b = $('#lbtn'); b.disabled = true; b.textContent = 'ログイン中...'; $('#lerr').textContent = '';
@@ -626,10 +1128,7 @@ $('#loginForm').addEventListener('submit', async e => {
   catch (err) { console.error(err); $('#lerr').textContent = /Invalid login/i.test(err.message || '') ? 'IDかパスワードが違います' : 'ログインできませんでした（' + (err.message || '通信エラー') + '）'; }
   finally { b.disabled = false; b.textContent = 'ログイン'; }
 });
-(async () => {
-  try { if (await api.session()) await enter(); else showLogin(); }
-  catch (e) { console.error(e); showLogin('読み込みに失敗しました。通信を確認してください'); }
-})();
+(async () => { try { if (await api.session()) await enter(); else showLogin(); } catch (e) { console.error(e); showLogin('読み込みに失敗しました。通信を確認してください'); } })();
 }
 </script>
 </body>
