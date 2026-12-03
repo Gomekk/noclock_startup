@@ -179,6 +179,38 @@ h2.sec .more{margin-left:auto;font-size:13px;color:var(--caramel);background:non
 .mrow2 .t .tag{margin-top:4px}
 .mrow2.done .t{text-decoration:line-through;opacity:.6}
 .msm{padding:8px 14px 12px;font-size:12.5px;color:var(--sub)}
+/* fx */
+#login{position:relative;overflow:hidden}
+#login .lbox{position:relative;z-index:2;backdrop-filter:blur(2px)}
+#fx3d{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.hero{min-height:236px}
+.hero .k,.hero .big,.hero .od,.hero .phase{position:relative;z-index:2}
+.hero .stage{position:absolute;right:-30px;top:-20px;width:68%;height:calc(100% + 40px);z-index:1}
+.hero .stage canvas{pointer-events:auto;touch-action:pan-y}
+.hero .big{background:linear-gradient(100deg,#fff4e2 0%,#ffd79a 35%,#fff4e2 55%,#f2b56b 80%,#fff4e2 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.hero .big small{-webkit-text-fill-color:#fbefdf}
+@keyframes shine{to{background-position:-220% 0}}
+.cssdrops{position:absolute;inset:0;z-index:1;pointer-events:none}
+.cssdrops i{position:absolute;width:26px;height:34px;background:radial-gradient(circle at 35% 35%,#ffe2b0,#d58a3a 45%,#8a4a17 90%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform:rotate(180deg);opacity:.9;animation:fall 5s ease-in infinite}
+.cssdrops i:nth-child(1){right:18%;top:-40px;animation-delay:0s}.cssdrops i:nth-child(2){right:36%;top:-40px;animation-delay:1.7s;transform:rotate(180deg) scale(.7)}.cssdrops i:nth-child(3){right:8%;top:-40px;animation-delay:3.1s;transform:rotate(180deg) scale(.55)}
+@keyframes fall{0%{translate:0 0;opacity:0}10%{opacity:.95}100%{translate:0 300px;opacity:0}}
+.has3d .cssdrops{display:none}
+#confetti{position:fixed;inset:0;z-index:50;pointer-events:none;width:100%;height:100%}
+main>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+main>*:nth-child(2){animation-delay:.04s}main>*:nth-child(3){animation-delay:.08s}main>*:nth-child(4){animation-delay:.12s}main>*:nth-child(5){animation-delay:.16s}main>*:nth-child(n+6){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.item,.cat,.room,.note-c,.ring,.mini li,.duty{transition:transform .15s ease,box-shadow .15s ease}
+.item:active,.cat:active,.room:active,.note-c:active,.mini li:active{transform:scale(.985)}
+@media (hover:hover){.cat:hover,.room:hover,.note-c:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(74,42,20,.14)}}
+.pill{transition:transform .15s}.pill:active{transform:scale(.92)}
+.ring svg circle:last-of-type{transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
+header.top{background:linear-gradient(90deg,#24140a,#3a2111 50%,#24140a);background-size:200% 100%;animation:hdr 12s ease-in-out infinite alternate}
+@keyframes hdr{to{background-position:100% 0}}
+nav.tabs button.on svg{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.fab{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){main>*,.hero .big,header.top,.fab,nav.tabs button.on svg,.cssdrops i{animation:none!important}}
 /* shift */
 .sbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sbar select{flex:1;min-width:140px;font-size:15px;padding:9px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:700}
@@ -291,7 +323,7 @@ h2.sec .more{margin-left:auto;font-size:13px;color:var(--caramel);background:non
 </head>
 <body>
 
-<section id="login" class="hidden">
+<section id="login" class="hidden"><div id="loginStage" style="position:absolute;inset:0"></div>
   <form class="lbox" id="loginForm" autocomplete="on">
     <div class="logo">N o'clock<small>開業準備 ・ メンバー専用</small></div>
     <label class="field"><span>ログインID</span><input id="lid" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
@@ -318,6 +350,7 @@ h2.sec .more{margin-left:auto;font-size:13px;color:var(--caramel);background:non
 </section>
 
 <div id="sheetHost"></div>
+<canvas id="confetti"></canvas>
 <div class="toast hidden" id="toast"></div>
 
 <script src="config.js"></script>
@@ -503,6 +536,8 @@ function render() {
   $('#fab').classList.toggle('hidden', !(((v === 'tasks' || v === 'decisions') && can.edit()) || (v === 'rooms' && S.roomId === S.me.id)));
   $('#view').innerHTML = v === 'home' ? home() : v === 'schedule' ? schedule() : v === 'tasks' ? tasksView() : v === 'decisions' ? decView() : v === 'rooms' ? (S.roomId ? roomView(S.roomId) : roomsView()) : settingsView();
   bind();
+  FX.attach(v === 'home' ? $('#heroStage') : null);
+  if (v === 'home') FX.countUp();
   if (v === 'schedule' && S.sch === 'gantt') { const w = $('.gwrap'), tl = $('.gtoday'); if (w && tl) w.scrollLeft = Math.max(0, tl.offsetLeft - 160); }
 }
 
@@ -529,7 +564,7 @@ function home() {
     return `<button class="cat" data-gocat="${esc(c.k)}"><span class="hd"><span class="ic" style="background:${c.b}">${icon(c.ic, c.c)}</span>${esc(c.k)}</span>
       <span class="p">${dn} / ${ts.length} 完了</span><span class="bar"><i style="width:${pct(dn, ts.length)}%;background:${c.c}"></i></span></button>`; }).join('');
   return `
-  <div class="hero"><div class="k">OPENING IN</div><div class="big">${left}<small>日</small></div>
+  <div class="hero"><div class="stage" id="heroStage"></div><div class="cssdrops"><i></i><i></i><i></i></div><div class="k">OPENING IN</div><div class="big"><span id="countUp" data-to="${left}">${left}</span><small>日</small></div>
     <div class="od">開業予定日　${fmt(od)}</div>
     <div class="phase">いまのフェーズ<b>${esc(cp)}</b>${cpd} / ${cpt.length} 完了</div></div>
   ${over.length ? `<button class="alert r" data-goover="1">期限切れが ${over.length} 件あります　›</button>` : ''}
@@ -912,6 +947,7 @@ function taskSheet(id) {
         owner: $('#e_owner').value.trim(), phase: $('#e_phase').value, category: $('#e_cat').value, sub: $('#e_sub').value === '—' ? null : $('#e_sub').value,
         assignees: S.members.length ? multiVal('asg') : (t.assignees || []), memo: $('#e_memo').value, detail: $('#e_detail').value, cost: $('#e_cost').value, note: $('#e_note').value };
       if (!row.title) { toast('やることを入力してください'); return; }
+      if (row.status === '完了' && t.status !== '完了') FX.confetti();
       try { if (id) Object.assign(t, await api.save('noclock_tasks', id, row)); else { row.sort = 9000 + S.tasks.length; S.tasks.push(await api.add('noclock_tasks', row)); }
         closeSheet(); render(); toast('保存しました'); } catch (e) { fail(e); }
     };
@@ -943,6 +979,7 @@ function decSheet(id) {
       const row = { title: $('#g_title').value.trim(), status: segVal('dst'), due_days: toDays($('#g_due').value), category: $('#g_cat').value,
         decider: $('#g_decider').value.trim(), result: $('#g_result').value, current_plan: $('#g_plan').value, options: $('#g_opt').value, point: $('#g_point').value };
       if (!row.title) { toast('決めることを入力してください'); return; }
+      if (row.status === '決定' && d.status !== '決定') FX.confetti();
       try { if (id) Object.assign(d, await api.save('noclock_decisions', id, row)); else { row.sort = 9000 + S.decisions.length; S.decisions.push(await api.add('noclock_decisions', row)); }
         closeSheet(); render(); toast('保存しました'); } catch (e) { fail(e); }
     };
@@ -1067,7 +1104,8 @@ function bind() {
     e.stopPropagation(); if (!can.edit()) return; const t = S.tasks.find(x => x.id === +el.dataset.cycle);
     const next = { '未着手': '進行中', '進行中': '完了', '完了': '未着手', '不要': '未着手' }[t.status] || '進行中';
     const prev = t.status; t.status = next; render();
-    try { await api.save('noclock_tasks', t.id, { status: next }); toast(`「${next}」にしました`); } catch (err) { t.status = prev; render(); fail(err); } });
+    if (next === '完了') FX.confetti(el);
+    try { await api.save('noclock_tasks', t.id, { status: next }); toast(next === '完了' ? 'おつかれさま！完了にしました' : `「${next}」にしました`); } catch (err) { t.status = prev; render(); fail(err); } });
   all('[data-cat]', el => { S.f.cat = el.dataset.cat; S.f.sub = ''; saveF(); render(); });
   all('[data-sub]', el => { S.f.sub = el.dataset.sub; saveF(); render(); });
   all('#stSeg button', el => { S.f.status = el.dataset.st; saveF(); render(); });
@@ -1111,17 +1149,132 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
 $('#meBtn').addEventListener('click', () => go('settings'));
 $('#fab').addEventListener('click', () => S.view === 'tasks' ? taskSheet(null) : S.view === 'decisions' ? decSheet(null) : noteSheet(null));
 
+
+/* ---------- 演出（Three.js・紙吹雪） ---------- */
+const FX = (() => {
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let T = null, renderer = null, scene, camera, root, drops = [], small = [], sparks, ring, hHand, mHand, host = null, mode = 'hero', raf = 0, visible = true, t0 = performance.now();
+  let tiltX = 0, tiltY = 0, tgtX = 0, tgtY = 0;
+  const load = () => new Promise(res => { if (window.THREE) return res(window.THREE);
+    const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; sc.async = true;
+    sc.onload = () => res(window.THREE || null); sc.onerror = () => res(null); document.head.appendChild(sc); });
+  function dropGeometry(seg) {
+    const pts = [];
+    for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI; pts.push(new T.Vector2(Math.max(0.0001, Math.sin(a) * Math.pow(Math.sin(a / 2), 1.3) * 0.82), Math.cos(a) * 1.05)); }
+    const g = new T.LatheGeometry(pts, seg || 48); g.computeVertexNormals(); return g;
+  }
+  function build() {
+    scene = new T.Scene();
+    camera = new T.PerspectiveCamera(35, 1, 0.1, 100); camera.position.set(0, 0, 9);
+    renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setClearColor(0x000000, 0);
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.domElement.id = 'fx3d';
+    scene.add(new T.HemisphereLight(0xfff1dc, 0x3b1d08, 0.9));
+    const key = new T.DirectionalLight(0xffe2b8, 1.4); key.position.set(-3, 5, 6); scene.add(key);
+    const rim = new T.PointLight(0xffb15a, 2.2, 30); rim.position.set(4, -2, 3); scene.add(rim);
+    const fill = new T.PointLight(0xffffff, 0.8, 30); fill.position.set(0, 3, -4); scene.add(fill);
+    root = new T.Group(); scene.add(root);
+    const caramel = new T.MeshPhysicalMaterial({ color: 0xc8742a, roughness: 0.16, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0x3a1500, emissiveIntensity: 0.25 });
+    const cream = new T.MeshPhysicalMaterial({ color: 0xf3d2a2, roughness: 0.25, clearcoat: 0.8, clearcoatRoughness: 0.2, emissive: 0x2a1300, emissiveIntensity: 0.15 });
+    const gold = new T.MeshStandardMaterial({ color: 0xf0c078, metalness: 0.55, roughness: 0.28, emissive: 0x6b3f0f, emissiveIntensity: 0.35 });
+    const dg = dropGeometry(56);
+    const big = new T.Mesh(dg, caramel); big.scale.setScalar(1.25); big.rotation.z = Math.PI; root.add(big); drops.push(big);
+    // 時計の輪（N o'clock）
+    ring = new T.Group();
+    ring.add(new T.Mesh(new T.TorusGeometry(2.05, 0.045, 16, 120), gold));
+    for (let i = 0; i < 12; i++) { const tick = new T.Mesh(new T.BoxGeometry(i % 3 ? 0.05 : 0.09, i % 3 ? 0.16 : 0.3, 0.05), gold); const a = i / 12 * Math.PI * 2; tick.position.set(Math.sin(a) * 1.78, Math.cos(a) * 1.78, 0); tick.rotation.z = -a; ring.add(tick); }
+    hHand = new T.Mesh(new T.BoxGeometry(0.07, 0.9, 0.04), gold); hHand.geometry.translate(0, 0.45, 0); hHand.position.z = 1.4; ring.add(hHand);
+    mHand = new T.Mesh(new T.BoxGeometry(0.045, 1.35, 0.04), gold); mHand.geometry.translate(0, 0.67, 0); mHand.position.z = 1.45; ring.add(mHand);
+    ring.rotation.x = 0.35; root.add(ring);
+    // 小さなしずく（落ちてくる）
+    for (let i = 0; i < 7; i++) { const m = new T.Mesh(dg, i % 3 ? caramel : cream); m.rotation.z = Math.PI; reset(m, true); root.add(m); small.push(m); }
+    // きらめき
+    const n = 160, pos = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { const r = 1.5 + Math.random() * 2.6, a = Math.random() * Math.PI * 2, y = (Math.random() - 0.5) * 4.2; pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = y; pos[i * 3 + 2] = Math.sin(a) * r * 0.6; }
+    const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pos, 3));
+    sparks = new T.Points(pg, new T.PointsMaterial({ color: 0xffd28a, size: 0.06, transparent: true, opacity: 0.9, depthWrite: false, blending: T.AdditiveBlending }));
+    root.add(sparks);
+    const onMove = e => { const p = e.touches ? e.touches[0] : e; if (!host) return; const r = host.getBoundingClientRect(); tgtY = ((p.clientX - r.left) / r.width - 0.5) * 0.9; tgtX = ((p.clientY - r.top) / r.height - 0.5) * 0.6; };
+    window.addEventListener('pointermove', onMove, { passive: true }); window.addEventListener('touchmove', onMove, { passive: true });
+    window.addEventListener('deviceorientation', e => { if (e.gamma == null) return; tgtY = Math.max(-0.5, Math.min(0.5, e.gamma / 60)); tgtX = Math.max(-0.4, Math.min(0.4, (e.beta - 45) / 90)); }, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); });
+    new ResizeObserver(size).observe(document.body);
+  }
+  function reset(m, first) {
+    const s = 0.16 + Math.random() * 0.22; m.scale.setScalar(s);
+    m.position.set((Math.random() - 0.5) * 4.4, first ? (Math.random() - 0.5) * 5 : 3.2 + Math.random() * 1.5, (Math.random() - 0.5) * 2.4);
+    m.userData.v = 0.008 + Math.random() * 0.014; m.userData.w = (Math.random() - 0.5) * 0.02;
+  }
+  function size() { if (!renderer || !host) return; const w = host.clientWidth || 1, h = host.clientHeight || 1;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.position.z = mode === 'login' ? 11 : 8.4; camera.updateProjectionMatrix(); root.position.x = mode === 'login' ? (w > 700 ? 3.2 : 0) : 0.1; root.position.y = mode === 'login' ? (w > 700 ? 0 : 2.4) : 0; }
+  function frame() {
+    const t = (performance.now() - t0) / 1000;
+    tiltX += (tgtX - tiltX) * 0.06; tiltY += (tgtY - tiltY) * 0.06;
+    root.rotation.x = tiltX; root.rotation.y = tiltY + Math.sin(t * 0.3) * 0.15;
+    const big = drops[0]; big.position.y = Math.sin(t * 1.4) * 0.12; big.rotation.y = t * 0.6;
+    const sq = 1 + Math.sin(t * 2.8) * 0.025; big.scale.set(1.25 * sq, 1.25 / sq, 1.25 * sq);
+    ring.rotation.z = Math.sin(t * 0.5) * 0.08;
+    mHand.rotation.z = -t * 0.9; hHand.rotation.z = -t * 0.075;
+    small.forEach(m => { m.position.y -= m.userData.v; m.userData.v *= 1.012; m.rotation.y += 0.03; m.position.x += m.userData.w; if (m.position.y < -3.6) reset(m); });
+    sparks.rotation.y = t * 0.08; sparks.material.opacity = 0.65 + Math.sin(t * 3) * 0.25;
+    renderer.render(scene, camera);
+  }
+  function loop() { cancelAnimationFrame(raf); if (!host || !visible || document.hidden || !T) return;
+    try { frame(); } catch (e) { console.warn('3D stop', e); T = null; renderer?.domElement.remove(); document.querySelectorAll('.has3d').forEach(x => x.classList.remove('has3d')); return; }
+    if (!reduce) raf = requestAnimationFrame(loop); }
+  let io = null;
+  async function attach(el, login) {
+    host = el; mode = login ? 'login' : 'hero';
+    if (!el) { cancelAnimationFrame(raf); return; }
+    if (!T) { T = await load(); if (!T) return; try { build(); } catch (e) { console.warn('3D off', e); T = null; return; } }
+    if (host !== el) return;
+    el.appendChild(renderer.domElement); el.closest('.hero')?.classList.add('has3d');
+    size();
+    if (io) io.disconnect();
+    io = new IntersectionObserver(es => { visible = es[0].isIntersecting; loop(); }); io.observe(el);
+    visible = true; loop();
+  }
+  function countUp() {
+    const el = $('#countUp'); if (!el || reduce) return; const to = +el.dataset.to, from = Math.max(0, to + 120), st = performance.now();
+    const step = now => { const k = Math.min(1, (now - st) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  function confetti(fromEl) {
+    if (reduce) return;
+    const c = $('#confetti'), ctx = c.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+    let ox = innerWidth / 2, oy = innerHeight * 0.45;
+    if (fromEl && fromEl.getBoundingClientRect) { const r = fromEl.getBoundingClientRect(); ox = r.left + r.width / 2; oy = r.top + r.height / 2; }
+    const cols = ['#c8782e', '#e3b26b', '#ffd79a', '#7a3e14', '#fbefdf', '#c4466d', '#2f7d52'];
+    const P = Array.from({ length: 90 }, () => { const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 7;
+      return { x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.4, s: 5 + Math.random() * 6, c: cols[Math.random() * cols.length | 0], drop: Math.random() < 0.3 }; });
+    const st = performance.now();
+    const step = now => { const k = (now - st) / 1400; ctx.clearRect(0, 0, innerWidth, innerHeight);
+      P.forEach(p => { p.vy += 0.32; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.globalAlpha = Math.max(0, 1 - k); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+        if (p.drop) { ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.bezierCurveTo(p.s * 0.8, 0, p.s * 0.6, p.s, 0, p.s); ctx.bezierCurveTo(-p.s * 0.6, p.s, -p.s * 0.8, 0, 0, -p.s); ctx.fill(); }
+        else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+        ctx.restore(); });
+      if (k < 1) requestAnimationFrame(step); else ctx.clearRect(0, 0, innerWidth, innerHeight); };
+    requestAnimationFrame(step);
+    if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
+  }
+  return { attach, countUp, confetti };
+})();
+
 /* ---------- 起動 ---------- */
 function setHeader() { $('#meName').innerHTML = `${esc(S.me.name)}<br>${esc(ROLES[S.me.role] || '')}`; const a = $('#meAv'); a.textContent = initial(S.me.name); a.style.background = mcolor(S.me.id); }
 async function enter() {
   S.me = await api.me();
   if (!S.me) { await api.logout(); showLogin('このIDはメンバーに登録されていません。オーナーに連絡してください'); return; }
   await api.loadAll();
-  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); FX.attach(null);
   $('#demoBar').classList.toggle('hidden', !DEMO);
   setHeader(); go('home'); api.live();
 }
-function showLogin(msg) { $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#lerr').textContent = msg || ''; }
+function showLogin(msg) { $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); FX.attach($('#loginStage'), true); $('#lerr').textContent = msg || ''; }
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault(); const b = $('#lbtn'); b.disabled = true; b.textContent = 'ログイン中...'; $('#lerr').textContent = '';
   try { await api.login($('#lid').value.trim(), $('#lpw').value); await enter(); }
