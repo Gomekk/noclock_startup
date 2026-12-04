@@ -232,7 +232,7 @@ body.has3d .cssdrops{display:none}
 body.has3d .card,body.has3d .item,body.has3d .mini,body.has3d .ring,body.has3d .cat,body.has3d .room,body.has3d .duty,body.has3d .month,body.has3d .tl,body.has3d .gwrap,body.has3d .kpi,body.has3d .search,body.has3d .chip:not(.on),body.has3d .row select,body.has3d .sbar select,body.has3d .days button:not(.on){background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-color:color-mix(in srgb,var(--line) 70%,transparent)}
 body.has3d .toolbar{background:transparent;border-bottom-color:transparent}
 body.has3d .glab{background:color-mix(in srgb,var(--card) 92%,transparent)}
-body.has3d .hero{background:linear-gradient(140deg,rgba(36,20,10,.94) 0%,rgba(80,44,18,.82) 48%,rgba(183,113,46,.28) 100%);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+body.has3d .hero{background:linear-gradient(140deg,rgba(36,20,10,.96) 0%,rgba(74,42,20,.92) 55%,rgba(150,95,45,.86) 100%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 body.has3d .hero:after{display:none}
 body.has3d .demo{position:relative;z-index:1}
 #app main,#app nav,#app header{position:relative;z-index:1}
@@ -563,6 +563,7 @@ if (!DEMO) {
   api.add = async (table, row) => { if (table !== 'noclock_notes') row.updated_by = S.me.name; return chk(await sb.from(table).insert(row).select().single()); };
   api.del = async (table, id) => chk(await sb.from(table).delete().eq('id', id));
   api.setSetting = async (key, value) => chk(await sb.from('noclock_settings').upsert({ key, value, updated_at: new Date().toISOString(), updated_by: S.me.name }));
+  api.setMyName = async name => { const r = await sb.rpc('noclock_set_my_name', { new_name: name }); if (r.error) throw r.error; };
   api.saveRoom = async (user_id, patch) => chk(await sb.from('noclock_rooms').upsert({ user_id, ...patch, updated_at: new Date().toISOString() }).select().single());
   api.admin = async (action, payload = {}) => {
     const { data, error } = await sb.functions.invoke('noclock-admin', { body: { action, domain: CFG.LOGIN_DOMAIN || 'noclock.local', ...payload } });
@@ -611,6 +612,7 @@ if (!DEMO) {
   api.add = async (table, row) => { const arr = D[T[table]]; row.id = Math.max(0, ...arr.map(x => x.id)) + 1; row.updated_at = new Date().toISOString(); if (table === 'noclock_notes') row.user_id = 'u1'; else row.updated_by = S.me.name; arr.push(row); store(); return row; };
   api.del = async (table, id) => { D[T[table]] = D[T[table]].filter(x => x.id !== id); store(); await api.loadAll(); };
   api.setSetting = async (key, value) => { if (key === 'open_date') D.openDate = value; if (key === 'duties') D.duties = JSON.parse(value); store(); };
+  api.setMyName = async name => { D.members[0].name = name; store(); };
   api.saveRoom = async (user_id, patch) => { let r = D.rooms.find(x => x.user_id === user_id); if (!r) { r = { user_id }; D.rooms.push(r); } Object.assign(r, patch); store(); return r; };
   api.admin = async (action, p = {}) => {
     if (action === 'list') return { members: D.members.map(m => ({ ...m, last_sign_in_at: m.user_id === 'u1' ? new Date().toISOString() : null })) };
@@ -679,7 +681,7 @@ function home() {
     return `<button class="cat" data-gocat="${esc(c.k)}"><span class="hd"><span class="ic" style="background:${c.b}">${icon(c.ic, c.c)}</span>${esc(c.k)}</span>
       <span class="p">${dn} / ${ts.length} 完了</span><span class="bar"><i style="width:${pct(dn, ts.length)}%;background:${c.c}"></i></span></button>`; }).join('');
   return `
-  <div class="hero"><div class="cssdrops"><i></i><i></i><i></i></div><div class="k">OPENING IN</div><div class="big"><span id="countUp" data-to="${left}">${left}</span><small>日</small></div>
+  <div class="hero"><div class="k">OPENING IN</div><div class="big"><span id="countUp" data-to="${left}">${left}</span><small>日</small></div>
     <div class="od">開業予定日　${fmt(od)}</div>
     <div class="phase">いまのフェーズ<b>${esc(cp)}</b>${cpd} / ${cpt.length} 完了</div></div>
   ${over.length ? `<button class="alert r" data-goover="1">期限切れが ${over.length} 件あります　›</button>` : ''}
@@ -982,7 +984,7 @@ function roomView(id) {
   const r = room(id), self = id === S.me.id, canDuty = self || can.settings();
   const ts = S.tasks.filter(t => !isDone(t) && (t.assignees || []).includes(id)).sort((a, b) => (fromDays(a.due_days) || 0) - (fromDays(b.due_days) || 0));
   const notes = S.notes.filter(n => n.user_id === id).sort((a, b) => (b.pinned - a.pinned) || (new Date(b.updated_at) - new Date(a.updated_at)));
-  return `<div class="rhead" style="--rc:${esc(mcolor(id))}"><button class="back" id="backRooms">‹ 部屋一覧</button>${canDuty ? `<button class="edit" id="editRoom">${self ? '部屋を編集' : '担当を編集'}</button>` : ''}
+  return `<div class="rhead" style="--rc:${esc(mcolor(id))}"><button class="back" id="backRooms">‹ 部屋一覧</button>${canDuty ? `<button class="edit" id="editRoom">${self ? '編集' : '担当を編集'}</button>` : ''}
     <div class="who">${avatar(id, 'lg')}<div><div class="n">${esc(m.name)}</div><div class="h">${esc(r.headline || (self ? 'ひとことを書いてみましょう' : ''))}</div></div></div>
     <div class="bs">${dutiesOf(id).map(d => `<span class="badge">${esc(d)}</span>`).join('') || '<span style="opacity:.8;font-size:13px">担当はまだありません</span>'}</div></div>
   <h2 class="sec">担当しているToDo<span class="c">未完了 ${ts.length}件</span><button class="more" data-memtasks="${esc(id)}">ToDoで見る</button></h2>
@@ -1006,7 +1008,7 @@ function settingsView() {
     <div id="mlist"><div class="note" style="margin-top:0">読み込み中...</div></div>
     <button class="btn wide" id="madd">メンバーを追加</button>
     <div class="note">${Object.keys(ROLES).map(k => `<b>${ROLES[k]}</b>：${ROLE_NOTE[k]}`).join('<br>')}</div></div>` : ''}
-  <div class="card"><h4>アカウントの写真・ひとこと・担当</h4><div style="display:flex;align-items:center;gap:12px">${avatar(S.me.id, 'lg')}<button class="btn ghost" id="myRoom" style="flex:1">写真を変える</button></div></div>
+  <div class="card"><h4>名前・写真・ひとこと・担当</h4><div style="display:flex;align-items:center;gap:12px">${avatar(S.me.id, 'lg')}<button class="btn ghost" id="myRoom" style="flex:1">編集</button></div></div>
   <div class="card"><h4>自分のパスワードを変える</h4>
     <label class="field"><span>新しいパスワード（8文字以上）</span><input type="password" id="mypw" autocomplete="new-password"></label>
     <label class="field"><span>もう一度</span><input type="password" id="mypw2" autocomplete="new-password"></label>
@@ -1145,10 +1147,11 @@ function squarePhoto(file, size) {
 function roomSheet(id) {
   const self = id === S.me.id, r = room(id); let color = mcolor(id);
   openSheet(`
-    <h3>${self ? '部屋を編集' : `${esc(mem(id)?.name || '')}さんの担当`}</h3>
+    <h3>${self ? '編集' : `${esc(mem(id)?.name || '')}さんの担当`}</h3>
     ${self ? `<div class="field"><span>アカウントの写真</span><div class="photo"><span id="r_prev">${avatar(id)}</span>
       <div><label class="btn ghost sm" style="cursor:pointer">写真を選ぶ<input type="file" id="r_file" accept="image/*" hidden></label>
       <button type="button" class="btn ghost sm" id="r_clear" style="margin-top:6px">写真を外す</button></div></div></div>
+    <label class="field"><span>名前（アプリに表示）</span><input id="r_name" value="${esc(mem(id)?.name || '')}" maxlength="20"></label>
     <label class="field"><span>ひとこと</span><input id="r_head" value="${esc(r.headline || '')}" placeholder="例：キャラメルで満たす時間をつくる"></label>
     <div class="field"><span>部屋の色</span><div class="colors">${PALETTE.map(c => `<button type="button" class="${c === color ? 'on' : ''}" data-c="${c}" style="--c:${c}"></button>`).join('')}</div></div>` : ''}
     <div class="field"><span>担当（複数選べます）</span>${multi('duty', S.duties.map(d => [d, d]), dutiesOf(id))}</div>
@@ -1164,6 +1167,8 @@ function roomSheet(id) {
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = async () => {
       const patch = { duties: multiVal('duty') }; if (self) { patch.headline = $('#r_head').value.trim(); patch.color = color; patch.avatar = photo; }
+      if (self) { const nm = $('#r_name').value.trim(); if (!nm) { toast('名前を入れてください'); return; }
+        if (nm !== mem(id)?.name) { try { await api.setMyName(nm); const mm = mem(id); if (mm) mm.name = nm; S.me.name = nm; } catch (e) { fail(e); return; } } }
       try { const saved = await api.saveRoom(id, patch); const i = S.rooms.findIndex(x => x.user_id === id); if (i >= 0) S.rooms[i] = { ...S.rooms[i], ...saved }; else S.rooms.push(saved);
         closeSheet(); render(); setHeader(); toast('保存しました'); } catch (e) { fail(e); }
     };
@@ -1322,135 +1327,77 @@ function celebrate(t) {
   for (const m of [10, 25, 50, 75, 90, 100]) if (before < m && p >= m) return party(`ToDo ${m}% 達成！`, `${dn} / ${all} 件が完了。開業にまた一歩近づきました`);
 }
 
-/* ---------- 演出（画面全体のThree.js・紙吹雪） ---------- */
+/* ---------- 演出（画面全体のThree.js背景・紙吹雪） ---------- */
 const FX = (() => {
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const darkQ = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+  // [地の色, 流れる色, 差し色] を落ち着いたトーンで
   const PAL = {
-    light: { home: ['#f9f1e6', '#efcf9f', '#c8782e'], schedule: ['#f1f3fa', '#cdd7f3', '#6d84d4'], tasks: ['#faf0e3', '#f0c58a', '#c96f22'],
-      decisions: ['#f0f6f0', '#c6e2cd', '#5f9f76'], rooms: ['#faf0f3', '#f1c8d4', '#c4466d'], settings: ['#f6efe7', '#dcc3a6', '#8a5a33'], login: ['#2a170b', '#6b3a18', '#e0a050'] },
-    dark: { home: ['#160f0a', '#3a2414', '#b7712e'], schedule: ['#0f1220', '#22305a', '#5f7fd6'], tasks: ['#170f08', '#40240e', '#c96f22'],
-      decisions: ['#0d1610', '#1e3a28', '#4f9a6c'], rooms: ['#190c11', '#43202d', '#c4466d'], settings: ['#140e09', '#33231a', '#9a6a3f'], login: ['#140b05', '#3e210d', '#d48a3c'] } };
-  let T = null, R = null, scene, cam, bgMat, hero, heroDrop, ring, floaters = [], burst = [], dust, raf = 0, ok = false, view = 'home';
-  let cur = null, tgt = null, squish = 0, tiltX = 0, tiltY = 0, tx = 0, ty = 0, H = 3, W = 2, t0 = performance.now(), dropGeo, smallGeo, caramel, cream;
+    light: { home: ['#f6efe5', '#e4cdab', '#b9824e'], schedule: ['#f1f3f8', '#d3dbee', '#7787bd'], tasks: ['#f7eee2', '#e8cba3', '#bb7d43'],
+      decisions: ['#f0f5f0', '#cfe0d2', '#76a084'], rooms: ['#f8eff1', '#ebd0d7', '#b4707f'], settings: ['#f4eee7', '#dccbb6', '#97765a'], login: ['#1d130c', '#3a2618', '#b98a5a'] },
+    dark: { home: ['#14100c', '#30231a', '#a2733f'], schedule: ['#101218', '#1f2433', '#5d6d9c'], tasks: ['#15100b', '#2e2116', '#9a6c42'],
+      decisions: ['#0f1410', '#1d2a20', '#5f8a6c'], rooms: ['#161012', '#2e1f24', '#956373'], settings: ['#13100d', '#2a221b', '#86684d'], login: ['#100a06', '#2a1a0e', '#a8763f'] } };
+  let T = null, R = null, scene, cam, bgMat, dust, raf = 0, ok = false, view = 'home', tgt = null, tx = 0, ty = 0, sx = 0, sy = 0, t0 = performance.now();
   const load = () => new Promise(res => { if (window.THREE) return res(window.THREE);
     const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; sc.async = true;
     sc.onload = () => res(window.THREE || null); sc.onerror = () => res(null); document.head.appendChild(sc); });
   const pal = v => (PAL[darkQ && darkQ.matches ? 'dark' : 'light'][v] || PAL.light.home).map(h => new T.Color(h));
-  function dropGeometry(seg) {
-    const pts = [];
-    for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI; pts.push(new T.Vector2(Math.max(0.0001, Math.sin(a) * Math.pow(Math.sin(a / 2), 1.35) * 0.8), Math.cos(a) * 1.05)); }
-    const g = new T.LatheGeometry(pts, seg); g.computeVertexNormals(); return g;
-  }
   const FRAG = `
     precision highp float;
-    uniform float uTime; uniform vec2 uRes; uniform vec3 uA; uniform vec3 uB; uniform vec3 uC; uniform float uScroll;
+    uniform float uTime; uniform vec2 uRes; uniform vec3 uA; uniform vec3 uB; uniform vec3 uC; uniform float uScroll; uniform vec2 uTilt;
     varying vec2 vUv;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
       return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y); }
-    float fbm(vec2 p){ float v = 0.0; float a = 0.5; for (int i = 0; i < 5; i++){ v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }
+    float fbm(vec2 p){ float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++){ v += a * noise(p); p *= 2.0; a *= 0.5; } return v; }
     void main(){
-      vec2 p = (vUv - 0.5) * vec2(uRes.x / uRes.y, 1.0) * 2.4; p.y -= uScroll;
-      float t = uTime * 0.035;
-      vec2 q = vec2(fbm(p + t), fbm(p + vec2(5.2, 1.3) - t));
-      vec2 r = vec2(fbm(p + 3.0 * q + vec2(1.7, 9.2) + t * 1.4), fbm(p + 3.0 * q + vec2(8.3, 2.8) - t));
-      float f = fbm(p + 3.0 * r);
-      vec3 col = mix(uA, uB, smoothstep(0.25, 0.85, f));
-      col = mix(col, uC, smoothstep(0.62, 1.05, f * length(r) * 1.25) * 0.75);
-      float ribbon = smoothstep(0.47, 0.5, f) - smoothstep(0.5, 0.54, f);
-      col += ribbon * 0.22 * vec3(1.0, 0.92, 0.78);
-      float vig = smoothstep(1.25, 0.35, length(vUv - 0.5));
-      col *= mix(0.92, 1.0, vig);
+      vec2 p = (vUv - 0.5) * vec2(uRes.x / uRes.y, 1.0) * 1.35 + uTilt * 0.15; p.y -= uScroll;
+      float t = uTime * 0.018;
+      vec2 q = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(5.2, 1.3) - t));
+      vec2 r = vec2(fbm(p + 2.2 * q + vec2(1.7, 9.2) + t), fbm(p + 2.2 * q + vec2(8.3, 2.8) - t * 0.8));
+      float f = fbm(p + 2.2 * r);
+      vec3 col = mix(uA, uB, smoothstep(0.22, 0.72, f));
+      col = mix(col, uC, smoothstep(0.5, 0.9, f * (0.6 + length(r) * 0.6)) * 0.6);
+      // 絹のようなやわらかい光の帯
+      float silk = sin((p.x * 0.8 + p.y * 1.6 + r.x * 2.2) * 3.0 + uTime * 0.12) * 0.5 + 0.5;
+      col += pow(silk, 5.0) * 0.07 * vec3(1.0, 0.96, 0.88);
+      // 上から差す光と、まわりのごく弱い影
+      col += (1.0 - vUv.y) * -0.015 + vUv.y * 0.02;
+      col *= mix(0.94, 1.0, smoothstep(1.1, 0.25, length(vUv - vec2(0.5, 0.55))));
+      // 細かい粒子感（フィルムのような質感）
+      col += (hash(vUv * uRes + fract(uTime) * 37.0) - 0.5) * 0.018;
       gl_FragColor = vec4(col, 1.0);
     }`;
   function build() {
-    R = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
+    R = new T.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'low-power' });
     R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     R.domElement.id = 'bg3d'; document.body.prepend(R.domElement);
     scene = new T.Scene(); cam = new T.PerspectiveCamera(35, 1, 0.1, 100); cam.position.set(0, 0, 10);
-    cur = pal('home'); tgt = pal('home');
-    bgMat = new T.ShaderMaterial({ uniforms: { uTime: { value: 0 }, uRes: { value: new T.Vector2(1, 1) }, uA: { value: cur[0].clone() }, uB: { value: cur[1].clone() }, uC: { value: cur[2].clone() }, uScroll: { value: 0 } },
+    const c0 = pal(view); tgt = c0;
+    bgMat = new T.ShaderMaterial({ uniforms: { uTime: { value: 0 }, uRes: { value: new T.Vector2(1, 1) }, uA: { value: c0[0].clone() }, uB: { value: c0[1].clone() }, uC: { value: c0[2].clone() }, uScroll: { value: 0 }, uTilt: { value: new T.Vector2(0, 0) } },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FRAG, depthWrite: false, depthTest: false });
     const bg = new T.Mesh(new T.PlaneGeometry(2, 2), bgMat); bg.frustumCulled = false; bg.renderOrder = -1; scene.add(bg);
-    scene.add(new T.HemisphereLight(0xfff3e0, 0x4a2410, 1.0));
-    const key = new T.DirectionalLight(0xfff0dc, 1.3); key.position.set(-4, 6, 8); scene.add(key);
-    const rim = new T.PointLight(0xffb866, 1.8, 40); rim.position.set(5, -3, 4); scene.add(rim);
-    caramel = new T.MeshPhysicalMaterial({ color: 0xc8742a, roughness: 0.14, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.06, emissive: 0x3a1500, emissiveIntensity: 0.22 });
-    cream = new T.MeshPhysicalMaterial({ color: 0xf2cf98, roughness: 0.22, clearcoat: 0.9, clearcoatRoughness: 0.15, emissive: 0x2a1300, emissiveIntensity: 0.12 });
-    const gold = new T.MeshStandardMaterial({ color: 0xf0c078, metalness: 0.55, roughness: 0.28, emissive: 0x6b3f0f, emissiveIntensity: 0.4 });
-    dropGeo = dropGeometry(64); smallGeo = dropGeometry(24);
-    // ヒーロー：大きなしずく＋止まった時計（10時10分）
-    hero = new T.Group(); scene.add(hero);
-    heroDrop = new T.Mesh(dropGeo, caramel); heroDrop.scale.setScalar(1.15); hero.add(heroDrop);
-    ring = new T.Group(); hero.add(ring);
-    ring.add(new T.Mesh(new T.TorusGeometry(1.95, 0.045, 16, 140), gold));
-    for (let i = 0; i < 12; i++) { const tk = new T.Mesh(new T.BoxGeometry(i % 3 ? 0.05 : 0.09, i % 3 ? 0.15 : 0.28, 0.05), gold); const a = i / 12 * Math.PI * 2; tk.position.set(Math.sin(a) * 1.7, Math.cos(a) * 1.7, 0); tk.rotation.z = -a; ring.add(tk); }
-    const hh = new T.Mesh(new T.BoxGeometry(0.07, 0.85, 0.04), gold); hh.geometry.translate(0, 0.42, 0); hh.position.z = 1.3; hh.rotation.z = -Math.PI * 2 * (10 + 10 / 60) / 12; ring.add(hh);
-    const mh = new T.Mesh(new T.BoxGeometry(0.045, 1.3, 0.04), gold); mh.geometry.translate(0, 0.65, 0); mh.position.z = 1.35; mh.rotation.z = -Math.PI * 2 * 10 / 60; ring.add(mh);
-    ring.position.z = -0.5;
-    // 画面全体にただようしずく
-    for (let i = 0; i < 9; i++) { const m = new T.Mesh(smallGeo, i % 3 === 2 ? cream : caramel); place(m, true); scene.add(m); floaters.push(m); }
-    // 金の粒
-    const n = 260, pos = new Float32Array(n * 3), sp = new Float32Array(n);
-    for (let i = 0; i < n; i++) { pos[i * 3] = (Math.random() - 0.5) * 12; pos[i * 3 + 1] = (Math.random() - 0.5) * 16; pos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1; sp[i] = 0.002 + Math.random() * 0.006; }
+    // ごく控えめな光の粒
+    const n = 90, pos = new Float32Array(n * 3), sp = new Float32Array(n);
+    for (let i = 0; i < n; i++) { pos[i * 3] = (Math.random() - 0.5) * 12; pos[i * 3 + 1] = (Math.random() - 0.5) * 16; pos[i * 3 + 2] = (Math.random() - 0.5) * 4 - 2; sp[i] = 0.0012 + Math.random() * 0.0028; }
     const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pos, 3)); pg.userData = { sp };
-    dust = new T.Points(pg, new T.PointsMaterial({ color: 0xe0a24e, size: 0.05, transparent: true, opacity: 0.75, depthWrite: false }));
+    dust = new T.Points(pg, new T.PointsMaterial({ color: 0xd9b37c, size: 0.035, transparent: true, opacity: 0.35, depthWrite: false }));
     scene.add(dust);
-    const move = (x, y) => { tx = (x / innerWidth - 0.5) * 0.5; ty = (y / innerHeight - 0.5) * 0.4; };
-    addEventListener('pointermove', e => move(e.clientX, e.clientY), { passive: true });
-    addEventListener('deviceorientation', e => { if (e.gamma == null) return; tx = Math.max(-0.4, Math.min(0.4, e.gamma / 70)); ty = Math.max(-0.3, Math.min(0.3, (e.beta - 45) / 100)); }, { passive: true });
+    addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - 0.5); ty = (e.clientY / innerHeight - 0.5); }, { passive: true });
+    addEventListener('deviceorientation', e => { if (e.gamma == null) return; tx = Math.max(-0.5, Math.min(0.5, e.gamma / 60)); ty = Math.max(-0.5, Math.min(0.5, (e.beta - 45) / 90)); }, { passive: true });
     addEventListener('resize', size); size();
-    const ray = new T.Raycaster(), v2 = new T.Vector2();
-    document.addEventListener('pointerdown', e => {
-      if (e.target.closest('button,a,input,select,textarea,label,.item,.cat,.room,.note-c,.mini,.duty,.card,.sheet,.tl,.gwrap,.month,nav,header')) return;
-      v2.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(v2, cam);
-      const hit = ray.intersectObjects([heroDrop, ...floaters]); if (!hit.length) return;
-      const o = hit[0].object; splash(o.getWorldPosition(new T.Vector3()), o === heroDrop ? 16 : 8);
-      if (o === heroDrop) squish = 1; else place(o);
-      if (navigator.vibrate) try { navigator.vibrate(12); } catch (er) {}
-    }, { passive: true });
     if (darkQ && darkQ.addEventListener) darkQ.addEventListener('change', () => theme(view));
   }
-  function place(m, first) {
-    const s = 0.12 + Math.random() * 0.2; m.scale.setScalar(s); m.userData.s = s;
-    m.position.set((Math.random() - 0.5) * W * 2, first ? (Math.random() - 0.5) * H * 2 : -H - 1 - Math.random() * 2, -3 + Math.random() * 3.6);
-    m.userData.v = 0.003 + Math.random() * 0.006; m.userData.ph = Math.random() * 6; m.userData.rs = (Math.random() - 0.5) * 0.01;
-  }
-  function splash(p, n) {
-    for (let i = 0; i < n; i++) { const m = new T.Mesh(smallGeo, Math.random() < 0.3 ? cream : caramel); m.scale.setScalar(0.06 + Math.random() * 0.08); m.position.copy(p);
-      const a = Math.random() * Math.PI * 2; m.userData = { vx: Math.cos(a) * (0.04 + Math.random() * 0.06), vy: 0.05 + Math.random() * 0.09, vz: Math.sin(a) * 0.05, life: 1 };
-      scene.add(m); burst.push(m); }
-  }
-  function size() { if (!R) return; R.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
-    H = Math.tan(T.MathUtils.degToRad(cam.fov / 2)) * cam.position.z; W = H * cam.aspect; bgMat.uniforms.uRes.value.set(innerWidth, innerHeight); if (reduce) frame(); }
-  function heroTarget() {
-    const k = Math.min(1, W * 0.62 / 2.1);
-    if (view === 'home') { const el = document.querySelector('.hero'); let y = H * 0.5;
-      if (el) { const r = el.getBoundingClientRect(); y = H - ((r.top + r.height * 0.48 + scrollY) / innerHeight) * 2 * H; }
-      return { x: W - 2.0 * k - 0.15, y, s: k, ring: 1 }; }
-    if (view === 'login') return { x: W > 3 ? W * 0.45 : 0, y: W > 3 ? 0 : H * 0.48, s: Math.min(1.1, W * 0.7 / 2.1), ring: 1 };
-    return { x: -W * 0.72, y: -H * 0.62, s: 0.55 * Math.min(1, W * 0.62 / 2.1), ring: 0 };
-  }
+  function size() { if (!R) return; R.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); bgMat.uniforms.uRes.value.set(innerWidth, innerHeight); if (reduce) frame(); }
   function frame() {
-    const t = (performance.now() - t0) / 1000;
-    bgMat.uniforms.uTime.value = t; bgMat.uniforms.uScroll.value = scrollY / innerHeight * 0.35;
-    ['uA', 'uB', 'uC'].forEach((k, i) => bgMat.uniforms[k].value.lerp(tgt[i], 0.04));
-    tiltX += (ty - tiltX) * 0.05; tiltY += (tx - tiltY) * 0.05;
-    cam.position.x = tiltY * 1.2; cam.position.y = -tiltX * 1.2; cam.lookAt(0, 0, 0);
-    const ht = heroTarget(), sy = view === 'home' ? scrollY / innerHeight * 2 * H : 0;
-    hero.position.x += (ht.x - hero.position.x) * 0.07; hero.position.y += (ht.y + sy - hero.position.y) * 0.12;
-    const hs = hero.scale.x + (ht.s - hero.scale.x) * 0.07; hero.scale.setScalar(hs);
-    const rs = ring.scale.x + (Math.max(0.001, ht.ring) - ring.scale.x) * 0.08; ring.scale.setScalar(rs);
-    squish *= 0.9; const q = 1 + Math.sin(t * 2.6) * 0.025 + Math.sin(t * 22) * squish * 0.2;
-    heroDrop.scale.set(1.15 * q, 1.15 / q, 1.15 * q); heroDrop.rotation.y = t * 0.5; heroDrop.position.y = Math.sin(t * 1.3) * 0.1;
-    floaters.forEach(m => { const u = m.userData; m.position.y += u.v; m.position.x += Math.sin(t * 0.6 + u.ph) * 0.003; m.rotation.y += 0.01; m.rotation.z = Math.sin(t + u.ph) * 0.15;
-      if (m.position.y > H + 1.5) place(m); });
-    const pa = dust.geometry.attributes.position, sp = dust.geometry.userData.sp;
-    for (let i = 0; i < sp.length; i++) { let y = pa.getY(i) + sp[i]; if (y > 8) y = -8; pa.setY(i, y); }
-    pa.needsUpdate = true; dust.material.opacity = 0.55 + Math.sin(t * 2) * 0.2;
-    burst = burst.filter(m => { const u = m.userData; m.position.x += u.vx; m.position.y += u.vy; m.position.z += u.vz; u.vy -= 0.006; u.life -= 0.02; m.scale.multiplyScalar(0.985);
-      if (u.life <= 0) { scene.remove(m); return false; } return true; });
+    const t = (performance.now() - t0) / 1000, u = bgMat.uniforms;
+    u.uTime.value = t; u.uScroll.value = scrollY / innerHeight * 0.18;
+    sx += (tx - sx) * 0.03; sy += (ty - sy) * 0.03; u.uTilt.value.set(sx, -sy);
+    ['uA', 'uB', 'uC'].forEach((k, i) => u[k].value.lerp(tgt[i], 0.03));
+    cam.position.x = sx * 0.6; cam.position.y = -sy * 0.6; cam.lookAt(0, 0, 0);
+    const pa = dust.geometry.attributes.position, spd = dust.geometry.userData.sp;
+    for (let i = 0; i < spd.length; i++) { let y = pa.getY(i) + spd[i]; if (y > 8) y = -8; pa.setY(i, y); }
+    pa.needsUpdate = true; dust.material.opacity = 0.28 + Math.sin(t * 0.8) * 0.08;
     R.render(scene, cam);
   }
   function loop() { cancelAnimationFrame(raf); if (!ok || document.hidden) return;
