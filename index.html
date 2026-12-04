@@ -421,7 +421,7 @@ nav.tabs button.on svg{color:#fff;stroke:#fff}
 .mrow .sub{grid-column:2/-1;font-size:12px;color:var(--sub)}
 .role{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
 .r-owner{background:#4a2a14;color:#fbefdf}.r-admin{background:var(--bluebg);color:var(--blue)}.r-editor{background:var(--greenbg);color:var(--green)}.r-viewer{background:var(--graybg);color:var(--gray)}
-.pwrow{display:flex;gap:8px;align-items:center}.pwrow input{flex:1}
+.pwrow{display:flex;gap:8px;align-items:center}.pwrow input{flex:1;font-size:16px;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-width:0}
 .dutyedit{display:flex;flex-wrap:wrap;gap:8px}
 .dutyedit .badge{gap:6px;padding-right:6px}
 .dutyedit .badge button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;padding:0}
@@ -619,8 +619,9 @@ if (!DEMO) {
   api.setMyName = async name => { D.members[0].name = name; store(); };
   api.saveRoom = async (user_id, patch) => { let r = D.rooms.find(x => x.user_id === user_id); if (!r) { r = { user_id }; D.rooms.push(r); } Object.assign(r, patch); store(); return r; };
   api.admin = async (action, p = {}) => {
-    if (action === 'list') return { members: D.members.map(m => ({ ...m, last_sign_in_at: m.user_id === 'u1' ? new Date().toISOString() : null })) };
-    if (action === 'create') { if (D.members.some(m => m.login_id === p.login_id)) throw new Error('そのログインIDはもう使われています'); D.members.push({ user_id: 'u' + Date.now(), name: p.name, role: p.role, login_id: p.login_id }); }
+    if (action === 'list') return { members: D.members.map(m => ({ ...m, initial_password: m.pw || null, last_sign_in_at: m.user_id === 'u1' ? new Date().toISOString() : null })) };
+    if (action === 'create') { if (D.members.some(m => m.login_id === p.login_id)) throw new Error('そのログインIDはもう使われています'); D.members.push({ user_id: 'u' + Date.now(), name: p.name, role: p.role, login_id: p.login_id, pw: p.password }); }
+    if (action === 'reset_password') { const m = D.members.find(x => x.user_id === p.user_id); if (!p.useInitial && m) m.pw = p.password; }
     if (action === 'update') { const m = D.members.find(x => x.user_id === p.user_id); if (p.user_id === 'u1' && p.role && p.role !== 'owner') throw new Error('自分のオーナー権限は外せません'); if (p.name) m.name = p.name; if (p.role) m.role = p.role; }
     if (action === 'delete') { if (p.user_id === 'u1') throw new Error('自分のアカウントは削除できません'); D.members = D.members.filter(x => x.user_id !== p.user_id); }
     store(); return { ok: true }; };
@@ -1217,10 +1218,15 @@ function memberSheet(id) {
     ${m ? `<div class="field"><span>ログインID</span><div>${esc(m.login_id)}</div></div>` : `<label class="field"><span>ログインID（半角英数字。例：taro）</span><input id="m_id" autocapitalize="off" autocorrect="off" spellcheck="false"></label>`}
     <div class="field"><span>権限</span>${self ? '<div><span class="role r-owner">オーナー</span>（自分の権限は変えられません）</div>' : seg('role', Object.values(ROLES), ROLES[m ? m.role : 'editor'])}</div>
     ${m ? '' : `<label class="field"><span>最初のパスワード（8文字以上）</span><div class="pwrow"><input id="m_pw" value="${genPw()}"><button type="button" class="btn ghost sm" id="m_gen" style="min-height:46px">作り直す</button></div></label>
-      <div class="note">IDとパスワードを本人に伝えてください。担当は、追加したあとに「部屋」から付けられます。</div>`}
+      <div class="note">このパスワードがこの人の初期パスワードとして記録され、あとから「メンバー管理」でいつでも確認できます。担当は、追加したあとに「部屋」から付けられます。</div>`}
     <div class="actions"><button class="btn ghost" id="cancel">閉じる</button><button class="btn" id="save">${m ? '保存' : '追加する'}</button></div>
-    ${m && !self ? `<div class="card" style="margin-top:18px"><h4>パスワードを再設定</h4><div class="pwrow"><input id="m_newpw" value="${genPw()}"><button class="btn ghost sm" id="m_reset" style="min-height:46px">再設定</button></div>
-      <div class="note">新しいパスワードを本人に伝えてください。</div></div><div class="actions"><button class="btn danger" id="del">このアカウントを削除</button></div>` : ''}`, () => {
+    ${m && !self ? `<div class="card" style="margin-top:18px"><h4>初期パスワード</h4>
+      ${m.initial_password ? `<div class="pwrow"><input id="m_init" value="${esc(m.initial_password)}" readonly><button class="btn ghost sm" id="m_copy" style="min-height:46px">コピー</button></div>
+      <div class="note">この人の初期パスワードです。何度開いても変わりません。本人が忘れた時は「初期パスワードに戻す」で、このパスワードでログインできるように戻せます。</div>
+      <button class="btn ghost wide" id="m_back">初期パスワードに戻す</button>` : '<div class="note" style="margin-top:0">初期パスワードがまだ記録されていません。下で決めると、それがこの人の初期パスワードになります。</div>'}
+      <h4 style="margin-top:16px">初期パスワードを決め直す</h4><div class="pwrow"><input id="m_newpw" placeholder="8文字以上"><button type="button" class="btn ghost sm" id="m_gen2" style="min-height:46px">自動で作る</button></div>
+      <button class="btn ghost wide" id="m_reset" style="margin-top:10px">このパスワードに変更する</button></div>
+      <div class="actions"><button class="btn danger" id="del">このアカウントを削除</button></div>` : ''}`, () => {
     bindSeg();
     $('#cancel').onclick = closeSheet;
     if ($('#m_gen')) $('#m_gen').onclick = () => { $('#m_pw').value = genPw(); };
@@ -1231,7 +1237,11 @@ function memberSheet(id) {
       try { if (m) await api.admin('update', { user_id: m.user_id, name, role }); else await api.admin('create', { login_id: $('#m_id').value.trim(), name, role, password: $('#m_pw').value });
         closeSheet(); toast(m ? '保存しました' : '追加しました'); await api.loadAll(); render(); } catch (e) { toast(e.message); b.disabled = false; }
     };
-    if ($('#m_reset')) $('#m_reset').onclick = async () => { try { await api.admin('reset_password', { user_id: m.user_id, password: $('#m_newpw').value }); toast('パスワードを再設定しました'); } catch (e) { toast(e.message); } };
+    if ($('#m_gen2')) $('#m_gen2').onclick = () => { $('#m_newpw').value = genPw(); };
+    if ($('#m_copy')) $('#m_copy').onclick = async () => { try { await navigator.clipboard.writeText($('#m_init').value); toast('コピーしました'); } catch (e) { $('#m_init').select(); toast('長押しでコピーしてください'); } };
+    if ($('#m_back')) $('#m_back').onclick = async () => { try { await api.admin('reset_password', { user_id: m.user_id, useInitial: true }); toast('初期パスワードに戻しました'); } catch (e) { toast(e.message); } };
+    if ($('#m_reset')) $('#m_reset').onclick = async () => { const pw = $('#m_newpw').value.trim(); if (pw.length < 8) { toast('8文字以上にしてください'); return; }
+      try { await api.admin('reset_password', { user_id: m.user_id, password: pw }); m.initial_password = pw; toast('変更しました。これが新しい初期パスワードです'); closeSheet(); memberSheet(m.user_id); } catch (e) { toast(e.message); } };
     if ($('#del')) { const b = $('#del'); b.onclick = async () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'もう一度押すと削除します（元に戻せません）'; return; }
       try { await api.admin('delete', { user_id: m.user_id }); closeSheet(); toast('削除しました'); await api.loadAll(); render(); } catch (e) { toast(e.message); } }; }
   });
