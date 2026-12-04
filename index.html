@@ -329,6 +329,10 @@ nav.tabs button.on svg{color:#fff;stroke:#fff}
 .kpi.bad .v{color:var(--red)}
 .tpl{display:flex;flex-wrap:wrap;gap:6px}
 .needrow{display:grid;grid-template-columns:1fr auto 1fr auto 70px auto;gap:6px;align-items:center;margin-top:8px}
+.cltog{border:0;border-radius:999px;min-height:40px;font-size:13px;font-weight:700;background:var(--greenbg);color:var(--green);padding:0 6px;white-space:nowrap}
+.cltog.off{background:var(--redbg);color:var(--red)}
+.hrrow.isclosed select{opacity:.35}
+.hrrow.isclosed b{color:var(--red)}
 .needrow select{font-size:15px;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
 /* doors */
 .doors{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 12px;margin:0 -16px;scroll-padding-left:16px;scrollbar-width:none}
@@ -865,19 +869,21 @@ function planSheet(isNew) {
   openSheet(`<h3>${isNew ? '新しいシフト案' : 'シフト案の設定'}</h3>
     <label class="field"><span>案の名前</span><input id="pl_name" value="${esc(p ? p.name : `${d.people.length}人案`)}"></label>
     ${isNew && S.shifts.length ? `<label class="toggle"><span>今の案「${esc(plan().name)}」をコピーして作る</span><input type="checkbox" id="pl_copy"></label>` : ''}
-    <div class="field"><span>営業時間（曜日ごと）</span>${DAYS.map((x, i) => `<div class="needrow" style="grid-template-columns:28px 1fr auto 1fr auto"><b>${x}</b><select data-ha="${i}">${hopt(d.hours[i][0])}</select><span>〜</span><select data-hb="${i}">${hopt(d.hours[i][1])}</select><label style="font-size:13px;white-space:nowrap"><input type="checkbox" data-cl="${i}" ${d.closed.includes(i) ? 'checked' : ''}> 定休</label></div>`).join('')}</div>
+    <div class="field"><span>営業時間（曜日ごと）<em style="font-style:normal;font-weight:500;margin-left:6px">右のボタンで「営業日／定休日」を切り替え</em></span>${DAYS.map((x, i) => { const cl = d.closed.includes(i); return `<div class="needrow hrrow ${cl ? 'isclosed' : ''}" data-hrow="${i}" style="grid-template-columns:24px minmax(0,1fr) auto minmax(0,1fr) 68px"><b>${x}</b><select data-ha="${i}" ${cl ? 'disabled' : ''}>${hopt(d.hours[i][0])}</select><span>〜</span><select data-hb="${i}" ${cl ? 'disabled' : ''}>${hopt(d.hours[i][1])}</select><button type="button" class="cltog ${cl ? 'off' : ''}" data-cl="${i}" data-closed="${cl ? 1 : 0}">${cl ? '定休日' : '営業日'}</button></div>`; }).join('')}</div>
     <div class="field"><span>時間帯ごとの必要人数</span><div id="needs">${needHtml()}</div><button type="button" class="btn ghost sm" id="needAdd" style="margin-top:8px">＋ 時間帯を足す</button></div>
     <div class="actions"><button class="btn ghost" id="cancel">閉じる</button><button class="btn" id="save">${isNew ? '作る' : '保存'}</button></div>
     ${!isNew && can.del() ? '<div class="actions"><button class="btn danger" id="del">この案を削除</button></div>' : ''}`, () => {
     const readNeeds = () => { d.need = d.need.map((n, i) => ({ from: +$(`[data-nf="${i}"]`).value, to: +$(`[data-nt="${i}"]`).value, n: +$(`[data-nn="${i}"]`).value })); };
     const drawNeeds = () => { $('#needs').innerHTML = needHtml(); $('#needs').querySelectorAll('[data-nrm]').forEach(b => b.onclick = () => { readNeeds(); d.need.splice(+b.dataset.nrm, 1); drawNeeds(); }); };
     drawNeeds();
+    document.querySelectorAll('.cltog').forEach(b => b.onclick = () => { const on = b.dataset.closed !== '1'; b.dataset.closed = on ? '1' : '0'; b.textContent = on ? '定休日' : '営業日'; b.classList.toggle('off', on);
+      const row = b.closest('.hrrow'); row.classList.toggle('isclosed', on); row.querySelectorAll('select').forEach(x => x.disabled = on); });
     $('#needAdd').onclick = () => { readNeeds(); const last = d.need[d.need.length - 1]; d.need.push({ from: last ? last.to : 8, to: 24, n: 2 }); drawNeeds(); };
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = async () => {
       readNeeds();
       d.hours = DAYS.map((_, i) => [+$(`[data-ha="${i}"]`).value, +$(`[data-hb="${i}"]`).value]);
-      d.closed = DAYS.map((_, i) => i).filter(i => $(`[data-cl="${i}"]`).checked);
+      d.closed = DAYS.map((_, i) => i).filter(i => $(`[data-cl="${i}"]`).dataset.closed === '1');
       if (d.hours.some(([a, b]) => b <= a)) { toast('閉店は開店より後にしてください'); return; }
       const name = $('#pl_name').value.trim() || 'シフト案';
       try {
