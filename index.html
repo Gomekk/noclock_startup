@@ -331,30 +331,26 @@ nav.tabs button.on svg{color:#fff;stroke:#fff}
 .needrow{display:grid;grid-template-columns:1fr auto 1fr auto 70px auto;gap:6px;align-items:center;margin-top:8px}
 .needrow select{font-size:15px;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
 /* doors */
-.doors{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:6px 4px 14px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.doors{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 12px;margin:0 -16px;scroll-padding-left:16px;scrollbar-width:none}
 .doors::-webkit-scrollbar{display:none}
-.door{flex:0 0 156px;scroll-snap-align:start;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;color:inherit;text-align:center}
-.door .frame{position:relative;height:270px;border-radius:80px 80px 10px 10px;padding:8px 8px 0;background:linear-gradient(180deg,#3a2111,#24140a);box-shadow:0 18px 30px -14px rgba(36,20,10,.6),inset 0 2px 0 rgba(255,255,255,.12);perspective:700px}
-.door .inside{position:absolute;inset:8px 8px 0;border-radius:72px 72px 4px 4px;background:radial-gradient(80% 60% at 50% 40%,#fff3cf,#f2b763 45%,#7a3e14 100%);overflow:hidden}
-.door .lamp{position:absolute;left:50%;top:22%;width:60px;height:60px;margin-left:-30px;border-radius:50%;background:radial-gradient(circle,#fffbe8,rgba(255,240,200,0) 70%)}
-.door .leaf{position:absolute;inset:8px 8px 0;border-radius:72px 72px 4px 4px;background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 82%,#fff) 0%,var(--rc) 45%,color-mix(in srgb,var(--rc) 70%,#000) 100%);transform-origin:left center;transition:transform .55s cubic-bezier(.5,0,.2,1),box-shadow .55s;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),inset -10px 0 18px rgba(0,0,0,.18);display:block}
-.door .pn{position:absolute;left:16px;right:16px;border-radius:40px 40px 6px 6px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),inset 2px 3px 6px rgba(0,0,0,.18)}
-.door .p1{top:16px;height:92px}
-.door .p2{bottom:18px;height:70px;border-radius:6px}
-.door .knob{position:absolute;right:14px;top:56%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff4cf,#e0a84f 50%,#8a5a1c);box-shadow:0 2px 3px rgba(0,0,0,.35)}
-.door .plate{position:absolute;left:14px;right:14px;top:118px;background:rgba(255,250,240,.94);color:#2a1a0e;border-radius:12px;padding:8px 6px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
-.door .plate .av{width:38px;height:38px;font-size:15px;border:2px solid #fff;margin-top:-26px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
-.door .plate b{font-size:14px;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.door .plate small{font-size:10.5px;color:#8a6a50;font-weight:700}
-.door .mine{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(255,255,255,.9);color:var(--rc);font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.door.open .leaf{transform:rotateY(-78deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),18px 0 30px rgba(0,0,0,.35)}
-.door:active .leaf{transform:rotateY(-12deg)}
-@media (hover:hover){.door:hover .leaf{transform:rotateY(-14deg)}}
-.dmeta{display:flex;flex-direction:column;gap:6px;align-items:center}
-.dd2{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
-.dd2 i{font-style:normal;font-size:11px;font-weight:700;background:var(--soft);color:var(--brand);border-radius:999px;padding:2px 8px}
-.dd2 em{font-style:normal;font-size:11px;color:var(--sub)}
-.dn{font-size:12px;color:var(--sub)}.dn b{color:var(--ink);font-size:14px}
+.door{flex:0 0 calc((min(100vw, 820px) - 32px - 40px) / 6);max-width:96px;min-width:48px;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:6px;color:inherit;text-align:center}
+.door .frame{position:relative;aspect-ratio:5/12;border-radius:999px 999px 6px 6px;padding:3px 3px 0;background:linear-gradient(180deg,#3a2111,#24140a);box-shadow:0 10px 18px -10px rgba(36,20,10,.65),inset 0 1px 0 rgba(255,255,255,.12);perspective:400px}
+.door .inside{position:absolute;inset:3px 3px 0;border-radius:999px 999px 3px 3px;background:radial-gradient(80% 60% at 50% 40%,#fff3cf,#f2b763 45%,#7a3e14 100%);overflow:hidden}
+.door .lamp{position:absolute;left:50%;top:20%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle,#fffbe8,rgba(255,240,200,0) 70%)}
+.door .leaf{position:absolute;inset:3px 3px 0;border-radius:999px 999px 3px 3px;background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 82%,#fff) 0%,var(--rc) 45%,color-mix(in srgb,var(--rc) 70%,#000) 100%);transform-origin:left center;transition:transform .55s cubic-bezier(.5,0,.2,1),box-shadow .55s;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),inset -5px 0 10px rgba(0,0,0,.18);display:block}
+.door .pn{position:absolute;left:18%;right:18%;border-radius:999px 999px 3px 3px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22),inset 1px 2px 4px rgba(0,0,0,.18)}
+.door .p1{top:9%;height:30%}
+.door .p2{bottom:7%;height:24%;border-radius:3px}
+.door .knob{position:absolute;right:12%;top:54%;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff4cf,#e0a84f 50%,#8a5a1c);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.door .plate{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%)}
+.door .plate .av{width:28px;height:28px;font-size:12px;border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.door.open .leaf{transform:rotateY(-78deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),10px 0 18px rgba(0,0,0,.35)}
+.door:active .leaf{transform:rotateY(-14deg)}
+@media (hover:hover){.door:hover .leaf{transform:rotateY(-16deg)}}
+.dmeta{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.3}
+.dmeta b{font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmeta small{font-size:9.5px;color:var(--sub);white-space:nowrap}
+.dn{font-size:10px;color:var(--sub)}
 @media (prefers-reduced-motion: reduce){.door .leaf{transition:none}}
 /* rooms */
 .duties{display:flex;flex-direction:column;gap:8px}
@@ -971,15 +967,11 @@ function roomsView() {
   const order = [...S.members].sort((a, b) => (b.user_id === S.me.id) - (a.user_id === S.me.id));
   const duties = S.duties.map(du => { const who = S.members.filter(m => dutiesOf(m.user_id).includes(du));
     return `<div class="duty"><span class="badge">${esc(du)}</span>${who.length ? `<span class="who">${who.map(m => `<span class="p">${avatar(m.user_id, 'sm')}${esc(m.name)}</span>`).join('')}</span>` : '<span class="none">まだいません</span>'}</div>`; }).join('');
-  const cards = order.map(m => { const r = room(m.user_id), open = S.tasks.filter(t => !isDone(t) && (t.assignees || []).includes(m.user_id)).length;
-    const nn = S.notes.filter(n => n.user_id === m.user_id).length, ds = dutiesOf(m.user_id);
+  const cards = order.map(m => { const open = S.tasks.filter(t => !isDone(t) && (t.assignees || []).includes(m.user_id)).length;
     return `<button class="door" data-door="${esc(m.user_id)}" style="--rc:${esc(mcolor(m.user_id))}" aria-label="${esc(m.name)}の部屋">
       <span class="frame"><span class="inside"><span class="lamp"></span></span>
-        <span class="leaf"><span class="pn p1"></span><span class="pn p2"></span><span class="knob"></span>
-          <span class="plate">${avatar(m.user_id)}<b>${esc(m.name)}</b><small>${esc(ROLES[m.role] || '')}</small></span>
-          ${m.user_id === S.me.id ? '<span class="mine">自分の部屋</span>' : ''}</span></span>
-      <span class="dmeta"><span class="dd2">${ds.slice(0, 3).map(d => `<i>${esc(d)}</i>`).join('') || '<em>担当なし</em>'}${ds.length > 3 ? `<i>+${ds.length - 3}</i>` : ''}</span>
-        <span class="dn">ToDo <b>${open}</b>　メモ <b>${nn}</b></span></span></button>`; }).join('');
+        <span class="leaf"><span class="pn p1"></span><span class="pn p2"></span><span class="knob"></span><span class="plate">${avatar(m.user_id)}</span></span></span>
+      <span class="dmeta"><b>${esc(m.name)}</b><small>${m.user_id === S.me.id ? '<span style="color:var(--caramel);font-weight:700">自分</span>' : esc(ROLES[m.role] || '')}</small><span class="dn">ToDo ${open}</span></span></button>`; }).join('');
   const rt = S.roomTab || 'members';
   const sw = `<div class="segm" id="roomSeg"><button data-rt="members" class="${rt === 'members' ? 'on' : ''}">部屋・メンバー</button><button data-rt="shift" class="${rt === 'shift' ? 'on' : ''}">シフト（1週間お試し）</button></div><div style="height:12px"></div>`;
   if (rt === 'shift') return `${banner('b-room', 'room', 'メンバーの部屋', 'シフトを試しに組んで、人員体制を考える', S.members.length, '人のチーム', null)}${sw}${shiftView()}`;
