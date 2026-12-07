@@ -45,6 +45,8 @@ button{cursor:pointer}
 .field input,.field select,.field textarea{width:100%;font-size:16px;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);outline:none}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--caramel)}
 .field textarea{min-height:90px;resize:vertical;line-height:1.7}
+.field input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-height:49px;text-align:left;line-height:1.4}
+.field input[type=time]::-webkit-date-and-time-value{text-align:left}
 .field input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-height:49px;text-align:left;line-height:1.4}
 .field input[type=date]::-webkit-date-and-time-value{text-align:left}
 .field select{-webkit-appearance:none;appearance:none;min-height:49px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237d6a5b' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
@@ -78,7 +80,7 @@ header.top .t small{font:500 11px "Zen Kaku Gothic New";letter-spacing:.16em;opa
 .av.lg{width:56px;height:56px;font-size:22px}
 .demo{background:#f6d365;color:#3b2a00;font-size:12px;text-align:center;padding:5px 8px}
 main{padding:16px 16px calc(96px + var(--safe-b));max-width:820px;margin:0 auto}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--safe-b)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:var(--safe-b)}
 nav.tabs button{background:none;border:0;padding:9px 0 8px;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:500}
 nav.tabs svg{width:23px;height:23px}
 nav.tabs button.on{color:var(--caramel);font-weight:700}
@@ -94,7 +96,7 @@ h2.sec .more{margin-left:auto;font-size:13px;color:var(--caramel);background:non
 .hero{position:relative;overflow:hidden;background:linear-gradient(140deg,#2b190e 0%,#5b3216 55%,#b7712e 100%);color:#fbefdf;border-radius:22px;padding:20px 20px 18px}
 .hero:after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(227,178,107,.35),transparent 70%)}
 .hero .k{font-size:12px;letter-spacing:.16em;opacity:.75}
-.hero .big{font-family:"Cormorant Garamond",serif;font-size:76px;line-height:.9;font-weight:700;margin-top:4px}
+.hero .big{font-family:"Cormorant Garamond",serif;font-size:76px;line-height:1.1;font-weight:700;margin-top:0;padding:8px 6px 4px 2px;margin-left:-2px;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;display:inline-block}
 .hero .big small{font:700 18px "Zen Kaku Gothic New";margin-left:6px}
 .hero .od{font-size:14px;opacity:.9;margin-top:6px}
 .hero .phase{position:relative;z-index:1;margin-top:14px;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:13px}
@@ -356,6 +358,98 @@ nav.tabs button.on svg{color:#fff;stroke:#fff}
 .dmeta small{font-size:9.5px;color:var(--sub);white-space:nowrap}
 .dn{font-size:10px;color:var(--sub)}
 @media (prefers-reduced-motion: reduce){.door .leaf{transition:none}}
+/* 議論の資料 */
+.disc{background:var(--soft);border-radius:14px;padding:12px 14px 6px;margin-top:6px;font-size:14px;line-height:1.75}
+.disc h5{font-size:13px;margin:12px 0 4px;color:var(--brand);display:flex;align-items:center;gap:6px}
+.disc h5:first-child{margin-top:2px}
+.disc h5:before{content:"";width:4px;height:14px;border-radius:2px;background:var(--caramel)}
+@media (prefers-color-scheme: dark){.disc h5{color:var(--gold)}}
+.disc .op{font-weight:700;margin:8px 0 2px;padding:3px 10px;border-radius:8px;background:var(--card);display:inline-block}
+.disc ul{list-style:none;margin:0;padding:0}
+.disc li{position:relative;padding-left:20px;margin:2px 0}
+.disc li:before{content:"・";position:absolute;left:4px;color:var(--sub)}
+.disc li.pro:before{content:"＋";left:2px;color:var(--green);font-weight:700}
+.disc li.con:before{content:"−";left:3px;color:var(--red);font-weight:700}
+.disc p{margin:2px 0}
+.disc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* menu */
+.b-menu{--bg1:linear-gradient(135deg,#7a3f12,#c8782e 60%,#f3c46b);--sh:#7a3f12}
+.av.xs{width:20px;height:20px;font-size:10px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.mcard{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;color:inherit;box-shadow:var(--shadow)}
+body.has3d .mcard{background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.mph{display:block;aspect-ratio:1/1;width:100%;background:var(--soft);overflow:hidden}
+.mph img{width:100%;height:100%;object-fit:cover;display:block}
+.mph.none{display:grid;place-items:center;color:color-mix(in srgb,var(--caramel) 55%,transparent);background:linear-gradient(135deg,var(--soft),color-mix(in srgb,var(--caramel) 14%,var(--soft)))}
+.mph.none svg{width:46%;height:46%}
+.mcard>.mst{position:absolute;top:8px;left:8px}
+.mst{display:inline-flex;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;background:var(--graybg);color:var(--gray)}
+.m-アイデア{background:#fff5c4;color:#7d6400}.m-試作中{background:var(--bluebg);color:var(--blue)}.m-試食待ち{background:var(--amberbg);color:var(--amber)}.m-採用{background:var(--greenbg);color:var(--green)}.m-見送り{background:var(--graybg);color:var(--gray);text-decoration:line-through}
+.mcard>.mst{box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.mb{display:flex;flex-direction:column;gap:3px;padding:9px 11px 10px}
+.mn{font-weight:700;font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mp{font-weight:700;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rate{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--soft);color:var(--sub)}
+.rate.ok{background:var(--greenbg);color:var(--green)}.rate.mid{background:var(--amberbg);color:var(--amber)}.rate.bad{background:var(--redbg);color:var(--red)}
+b.rate{font-size:inherit;padding:1px 8px}
+.mfoot{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:var(--sub)}
+.mcat{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mic{display:inline-flex;align-items:center;gap:2px;font-weight:700}.mic.on{color:#d0445c}
+.mgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;margin:4px 0 0;scrollbar-width:none;aspect-ratio:4/3;background:var(--soft)}
+.mgal::-webkit-scrollbar{display:none}
+.mgal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.mgal.none{display:grid;place-items:center;color:color-mix(in srgb,var(--caramel) 50%,transparent);aspect-ratio:16/7}.mgal.none svg{width:64px;height:64px}
+.mdots{display:flex;justify-content:center;gap:6px;margin-top:8px}.mdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.mdots i.on{background:var(--caramel)}
+.mhead{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mby{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-top:4px}.mby .d{margin-left:auto}
+.mnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mnums>div{background:var(--soft);border-radius:12px;padding:8px 10px}.mnums small{display:block;font-size:11px;color:var(--sub)}.mnums b{font-size:16px}
+.msec{margin-top:16px}.msec h5{font-size:13px;color:var(--sub);margin:0 0 6px}
+.mtxt{white-space:pre-wrap;font-size:14.5px;line-height:1.75;background:var(--soft);border-radius:12px;padding:10px 12px}
+.mact{display:flex;align-items:center;gap:10px;margin-top:16px}
+.likebtn.on{color:#d0445c;background:#fbe6ea}
+@media (prefers-color-scheme: dark){.likebtn.on{background:#3a1b22}}
+.cmt{display:flex;gap:8px;margin:8px 0}.cmt .cb{flex:1;min-width:0;background:var(--soft);border-radius:4px 14px 14px 14px;padding:7px 11px}
+.cmt .cn{font-size:12px;font-weight:700;display:flex;gap:8px;align-items:center}.cmt .cn span{color:var(--sub);font-weight:500}
+.cmt .ct{font-size:14px;line-height:1.6;white-space:pre-wrap;margin-top:2px}
+.cdel{margin-left:auto;background:none;border:0;color:var(--sub);font-size:11.5px;padding:2px 4px}
+.cform{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.cform textarea{flex:1;min-height:46px!important}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}
+.pcell{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--soft)}
+.pcell img{width:100%;height:100%;object-fit:cover}
+.pcover,.pfirst{position:absolute;left:6px;bottom:6px;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;border:0}
+.pcover{background:var(--caramel);color:#fff}.pfirst{background:rgba(255,255,255,.9);color:#3b2717}
+.px{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:16px;line-height:1}
+.padd{aspect-ratio:1/1;border-radius:14px;border:1.5px dashed var(--line);background:var(--bg);color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:13px}
+.padd b{font-size:26px;color:var(--caramel);font-weight:500}
+.seg.mstseg .s-アイデア{background:#fff5c4;color:#7d6400}.seg.mstseg .s-試作中{background:var(--bluebg);color:var(--blue)}.seg.mstseg .s-試食待ち{background:var(--amberbg);color:var(--amber)}.seg.mstseg .s-採用{background:var(--greenbg);color:var(--green)}.seg.mstseg .s-見送り{background:var(--graybg);color:var(--gray)}
+.ilist{display:flex;flex-direction:column;gap:8px}
+.ill{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.ill img{display:block;width:100%;max-height:70vh;object-fit:contain}
+.pcell.ill{background:#fff}.pcell.ill img{object-fit:contain}
+.mgal img{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(10,6,3,.92);display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 20px) 10px calc(env(safe-area-inset-bottom) + 20px)}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff}
+.zoom .zx{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px}
+.zoom .zp,.zoom .zf{position:absolute;top:50%;margin-top:-24px;width:40px;height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font-size:28px}
+.zoom .zp{left:8px}.zoom .zf{right:8px}
+.zoom .zn{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 14px);left:0;right:0;text-align:center;color:#fff;font-size:13px}
+/* meetings */
+.mt{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);cursor:pointer;text-align:left;width:100%;color:inherit}
+.mt+.mt{margin-top:8px}
+.mt .md{border-radius:12px;background:var(--soft);text-align:center;padding:6px 0 5px;line-height:1}
+.mt .md small{display:block;font-size:10.5px;color:var(--sub);font-weight:700}
+.mt .md b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;font-variant-numeric:lining-nums;margin:2px 0 1px}
+.mt.next .md{background:var(--brand);color:#fbefdf}.mt.next .md small{color:#e9c999}
+.mt .mtt{font-weight:700;font-size:15.5px;line-height:1.45}
+.mt .mi{font-size:12.5px;color:var(--sub);margin-top:2px}
+.mt .mf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px}
+.mt.cancel{opacity:.55}.mt.cancel .mtt{text-decoration:line-through}
+.seg .s-予定{background:var(--bluebg);color:var(--blue)}.seg .s-済み{background:var(--greenbg);color:var(--green)}.seg .s-中止{background:var(--graybg);color:var(--gray)}
+.mtag{border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.mtag.ok{background:var(--greenbg);color:var(--green)}.mtag.no{background:var(--redbg);color:var(--red)}.mtag.pl{background:var(--bluebg);color:var(--blue)}.mtag.gr{background:var(--graybg);color:var(--gray)}
+body.has3d .mt{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.minibtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 /* rooms */
 .duties{display:flex;flex-direction:column;gap:8px}
 .duty{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
@@ -451,6 +545,7 @@ nav.tabs button.on svg{color:#fff;stroke:#fff}
     <button data-v="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h5M7.5 17h8"/></svg>予定</button>
     <button data-v="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.5 6.5 1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg>ToDo</button>
     <button data-v="decisions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M6 20.5h12M5 7.5h14"/><path d="M7 7.5 4 14a3.2 3.2 0 0 0 6 0zM17 7.5l-3 6.5a3.2 3.2 0 0 0 6 0z"/></svg>決める</button>
+    <button data-v="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5h12v5a5.5 5.5 0 0 1-5.5 5.5h-1A5.5 5.5 0 0 1 5 14.5z"/><path d="M17 11h1.3a2.3 2.3 0 0 1 0 4.6H16.6M9 3.5c-.8 1.2.8 2 0 3.2M13 3.5c-.8 1.2.8 2 0 3.2"/></svg>メニュー</button>
     <button data-v="rooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.8-3.3 3.3-5 6-5s5.2 1.7 6 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 14.6c2.2.2 3.9 1.6 4.5 4.4"/></svg>部屋</button>
   </nav>
 </section>
@@ -498,7 +593,7 @@ const DAYS = ['月','火','水','木','金','土','日'];
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const S = { tasks: [], decisions: [], members: [], rooms: [], notes: [], shifts: [], shiftId: null, shiftDay: 0, duties: DEFAULT_DUTIES.slice(), openDate: '2029-04-01', me: null, view: 'home', roomId: null,
+const S = { tasks: [], decisions: [], meetings: [], menus: [], menuComments: [], menuLikes: [], mf: { cat: '', st: '', mine: false, sort: 'new', q: '' }, members: [], rooms: [], notes: [], shifts: [], shiftId: null, shiftDay: 0, duties: DEFAULT_DUTIES.slice(), openDate: '2029-04-01', me: null, view: 'home', roomId: null,
   f: { phase: '', cat: '', sub: '', status: 'open', q: '', member: '', group: 'phase' }, df: { cat: '', status: 'open', q: '' }, sch: 'gantt', openPh: {} };
 try { Object.assign(S.f, JSON.parse(localStorage.getItem('noclock_f2') || '{}'), { q: '' }); } catch (e) {}
 try { S.sch = localStorage.getItem('noclock_sch') || 'gantt'; if (S.sch === 'shift') { S.sch = 'gantt'; S.roomTab = 'shift'; } S.roomTab = S.roomTab || localStorage.getItem('noclock_rt') || 'members'; } catch (e) {}
@@ -548,16 +643,22 @@ if (!DEMO) {
   api.me = async () => { const u = (await sb.auth.getUser()).data.user; if (!u) return null;
     const r = await sb.from('noclock_members').select('user_id,name,role').eq('user_id', u.id).maybeSingle(); return r.data ? { ...r.data, id: u.id } : null; };
   api.loadAll = async () => {
-    const [t, d, s, m, r, n, sh] = await Promise.all([
+    const [t, d, s, m, r, n, sh, mt, mn, mc, ml] = await Promise.all([
       sb.from('noclock_tasks').select('*').order('sort').order('id'),
       sb.from('noclock_decisions').select('*').order('sort').order('id'),
       sb.from('noclock_settings').select('*'),
       sb.from('noclock_members').select('user_id,name,role').order('created_at'),
       sb.from('noclock_rooms').select('*'),
       sb.from('noclock_notes').select('*').order('pinned', { ascending: false }).order('updated_at', { ascending: false }),
-      sb.from('noclock_shifts').select('*').order('id')]);
+      sb.from('noclock_shifts').select('*').order('id'),
+      sb.from('noclock_meetings').select('*').order('meet_date').order('start_time'),
+      sb.from('noclock_menus').select('id,name,category,status,price,cost,description,ingredients,steps,allergens,slots,note,author,thumb,created_at,updated_at,updated_by').order('created_at', { ascending: false }),
+      sb.from('noclock_menu_comments').select('*').order('created_at'),
+      sb.from('noclock_menu_likes').select('*')]);
     S.tasks = chk(t); S.decisions = chk(d); S.members = chk(m) || [];
-    S.rooms = r.error ? [] : r.data; S.notes = n.error ? [] : n.data; S.shifts = sh.error ? [] : sh.data;
+    S.rooms = r.error ? [] : r.data; S.notes = n.error ? [] : n.data; S.shifts = sh.error ? [] : sh.data; S.meetings = mt.error ? [] : mt.data;
+    { const old = new Map(S.menus.map(x => [x.id, x])); S.menus = mn.error ? [] : mn.data.map(x => { const o = old.get(x.id); return o && o.media && o.updated_at === x.updated_at ? { ...x, media: o.media } : x; }); }
+    S.menuComments = mc.error ? [] : mc.data; S.menuLikes = ml.error ? [] : ml.data;
     const st = chk(s) || [];
     const od = st.find(x => x.key === 'open_date'); if (od && od.value) S.openDate = od.value;
     const du = st.find(x => x.key === 'duties'); if (du && du.value) { try { S.duties = JSON.parse(du.value); } catch (e) {} }
@@ -567,6 +668,11 @@ if (!DEMO) {
   api.add = async (table, row) => { if (table !== 'noclock_notes') row.updated_by = S.me.name; return chk(await sb.from(table).insert(row).select().single()); };
   api.del = async (table, id) => chk(await sb.from(table).delete().eq('id', id));
   api.setSetting = async (key, value) => chk(await sb.from('noclock_settings').upsert({ key, value, updated_at: new Date().toISOString(), updated_by: S.me.name }));
+  api.menuMedia = async id => { const r = chk(await sb.from('noclock_menus').select('photos,illusts').eq('id', id).single()); return { photos: r.photos || [], illusts: r.illusts || [] }; };
+  api.like = async (menu_id, on) => { if (on) { chk(await sb.from('noclock_menu_likes').insert({ menu_id, user_id: S.me.id })); S.menuLikes.push({ menu_id, user_id: S.me.id }); }
+    else { chk(await sb.from('noclock_menu_likes').delete().eq('menu_id', menu_id).eq('user_id', S.me.id)); S.menuLikes = S.menuLikes.filter(l => !(l.menu_id === menu_id && l.user_id === S.me.id)); } };
+  api.addComment = async (menu_id, body) => { S.menuComments.push(chk(await sb.from('noclock_menu_comments').insert({ menu_id, body, user_id: S.me.id }).select().single())); };
+  api.delComment = async id => { chk(await sb.from('noclock_menu_comments').delete().eq('id', id)); S.menuComments = S.menuComments.filter(c => c.id !== id); };
   api.setMyName = async name => { const r = await sb.rpc('noclock_set_my_name', { new_name: name }); if (r.error) throw r.error; };
   api.saveRoom = async (user_id, patch) => chk(await sb.from('noclock_rooms').upsert({ user_id, ...patch, updated_at: new Date().toISOString() }).select().single());
   api.admin = async (action, payload = {}) => {
@@ -576,7 +682,7 @@ if (!DEMO) {
   api.changePassword = async pw => { const r = await sb.auth.updateUser({ password: pw }); if (r.error) throw r.error; };
   api.live = () => { let t = null; const again = () => { clearTimeout(t); t = setTimeout(async () => { try { await api.loadAll(); if (!$('.veil')) render(); } catch (e) {} }, 500); };
     const ch = sb.channel('noclock');
-    ['noclock_tasks', 'noclock_decisions', 'noclock_settings', 'noclock_rooms', 'noclock_notes', 'noclock_shifts'].forEach(tb => ch.on('postgres_changes', { event: '*', schema: 'public', table: tb }, again));
+    ['noclock_tasks', 'noclock_decisions', 'noclock_settings', 'noclock_rooms', 'noclock_notes', 'noclock_shifts', 'noclock_meetings', 'noclock_menus', 'noclock_menu_comments', 'noclock_menu_likes'].forEach(tb => ch.on('postgres_changes', { event: '*', schema: 'public', table: tb }, again));
     ch.on('postgres_changes', { event: '*', schema: 'public', table: 'noclock_members' }, async () => { const m = await api.me(); if (!m) { await api.logout(); location.reload(); return; } S.me = m; setHeader(); again(); });
     ch.subscribe();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); }); };
@@ -606,17 +712,33 @@ if (!DEMO) {
     { id: 2, sort: 2, category: 'お金', title: '自己資金の総額', status: '決定', due_days: 240, decider: '全員', current_plan: '1,000万円', options: '', point: '', result: '1,000万円に決定' },
     { id: 3, sort: 3, category: '営業', title: '定休日', status: '検討中', due_days: 90, decider: '全員', current_plan: '週1日休み', options: '無休／週1日休み', point: '', result: '' }] });
   let D = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || sample(); } catch (e) { return sample(); } })();
+  const DEMO_DISC = {"法人にするか個人事業にするか": "【論点】\n仲間でお金を出し合ってお店をやるので、「誰がいくら出して、誰がどれだけ口を出せて、儲かったらどう分けるか」を形にできる器が要る。その器をどれにするか。\n\n【選択肢とメリット・デメリット】\n◆ 株式会社\n＋ 出資額に応じて「株」を持てるので、出資と発言権の関係がはっきりする\n＋ 世間の信用が高く、物件・取引先・採用・融資で話が通りやすい\n＋ 将来、新しい出資者を入れたり、2号店で資金を集めたりしやすい\n− 設立費が高い（電子定款で約20万円〜、紙だと約24万円〜）\n− 決算公告などの手続きが合同会社より少し多い\n◆ 合同会社\n＋ 設立費が安い（電子定款で約6万円〜）。定款の認証も要らない\n＋ 利益の分け方を、出資の割合と関係なく定款で自由に決められる\n− 出資者（社員）全員が原則として経営に関わる形なので、意見が割れると止まりやすい\n− 一般の人や取引先にはまだ「株式会社より小さい」印象を持たれることがある\n◆ 個人事業で始めて、あとで法人化\n＋ 始めるのが一番かんたんで安い\n− 名義は代表1人になるので、仲間の出資を「持ち分」として残せない（出資ではなく貸し借り扱いになりやすい）\n− 法人化の時に、契約・許可・口座などを全部名義変更し直す手間がかかる\n\n【判断のポイント】\n・6人前後で出資し合う前提なら、個人事業は現実的ではない（出資の証が残らない）\n・「将来、外から出資を受ける・2号店を出す」なら株式会社が素直\n・「仲間内だけでずっとやる・費用を抑えたい」なら合同会社もあり\n・社会保険は法人なら1人でも加入が必要。社員の安心にはつながるが、会社負担（給与の約15%）がかかる\n\n【決める前に調べること】\n・税理士の無料相談で、株式会社と合同会社の「設立費＋毎年の手間・費用」を比べてもらう\n・公庫・東京都の制度融資で、法人と個人で条件に差があるか聞く\n・資本金をいくらにするか（資本金1,000万円以上だと最初から消費税の課税事業者になるので、それ未満が一般的）\n\n【みんなで話したい問い】\n・出資した人は、全員「経営者」として決定に関わりたいか、それとも「出資して働く人」でいたいか\n・10年後、このお店をどこまで大きくしたいか（1店舗でずっと／数店舗／会社として育てる）\n\n【決めないとどうなる】\n・出資額や持ち分、代表者、融資の申込、物件の契約名義がすべてこれに左右される。最初に決めるべき項目", "自己資金の総額": "【決めたこと】\n1,000万円（必要資金3,000万円の約33%）。2026/12/2決定。\n\n【この決定の理由】\n・必要資金の3割以上の自己資金があると、融資の審査で「本気度」と「返済力」が評価されやすい\n・借入を減らすことで、毎月の返済を軽くできる\n\n【もう一度確かめたいこと】\n・誰が、いつまでに、いくら出すか（「各メンバーの出資額と株の持ち分」と合わせる）\n・その1,000万円は「自分で貯めたお金」と説明できるか（通帳で、毎月コツコツ貯めた記録があると強い。一時的に借りて見せるお金は、審査でマイナスになる）\n・親や家族からの援助を入れる場合は、贈与か貸付かをはっきりさせる（贈与なら贈与税の確認も）\n\n【見直すきっかけ】\n・物件がスケルトンになり、必要資金が増えた時（約400万円増）\n・メンバーの増減で、出資の額が変わる時", "定休日": "【論点】\nお店を毎日開けるか、週1日休むか。\n\n【選択肢とメリット・デメリット】\n◆ 無休（年中無休）\n＋ 「いつ行っても開いている」安心感。売上の機会が最大\n＋ 年365日営業で、年の売上は週1日休みより約16%多くなる計算\n− 6人のシフトで回すのはほぼ限界。誰かが休むと崩れる\n− まとめて清掃・修理・試作・研修をする日が取れない\n◆ 週1日休み（計画は年300日営業）\n＋ 全員がそろう日を作れる（ミーティング、試作、大掃除、研修）\n＋ 働く人の体と気持ちが続きやすい\n− その曜日に来たお客さんを逃す。「何曜日休みだっけ」と思われる\n◆ 月に数日だけ休む（不定休）\n＋ 柔軟に休める\n− お客さんに分かりにくい。SNSでの告知が必須\n\n【判断のポイント】\n・休むなら、一番売上の少ない曜日（オフィス街なら日曜、繁華街なら月〜火曜が多い）\n・開業直後は週1日休みで始めて、人が増えたら無休にする手もある\n・「部屋」タブのシフトお試しで、無休と週1休みの両方を6人で組んでみると比べやすい\n\n【みんなで話したい問い】\n・自分は週に何日、何時間なら無理なく働けるか"};
+  D.decisions.forEach(x => { if (!x.discussion && DEMO_DISC[x.title]) x.discussion = DEMO_DISC[x.title]; });
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
-  const T = { noclock_tasks: 'tasks', noclock_decisions: 'decisions', noclock_notes: 'notes', noclock_shifts: 'shifts' };
+  const T = { noclock_tasks: 'tasks', noclock_decisions: 'decisions', noclock_notes: 'notes', noclock_shifts: 'shifts', noclock_meetings: 'meetings', noclock_menus: 'menus' };
   if (!D.shifts) D.shifts = [];
+  if (!D.menus) { const now = Date.now(), ago = h => new Date(now - h * 3600e3).toISOString();
+    D.menus = [{ id: 1, name: '焦がしキャラメルラテ', category: 'ドリンク', status: '試作中', price: 780, cost: 165, slots: ['朝', '昼', '夜', '持ち帰り'], allergens: ['乳'], author: 'u2',
+      description: '178℃まで焦がしたキャラメルソースに、ほんのり塩。苦味と甘さのバランスを大事にした看板ドリンク', ingredients: 'エスプレッソ 30ml\n牛乳 180ml\n焦がしキャラメルソース 20g\n塩 ひとつまみ', steps: '1. カップにソースと塩を入れる\n2. エスプレッソを注いで混ぜる\n3. スチームミルクを注ぎ、ソースで線を描く', note: '焦がしが強いと苦味が勝つ。175〜180℃で比べたい', thumb: null, photos: [], created_at: ago(30), updated_at: ago(30), updated_by: 'チーフ（例）' },
+      { id: 2, name: 'キャラメルブリュレ', category: 'スイーツ', status: 'アイデア', price: 880, cost: 190, slots: ['昼', '夜'], allergens: ['卵', '乳'], author: 'u1',
+        description: '表面をパリッと焦がして、スプーンで割る音まで楽しむ', ingredients: '生クリーム 200ml\n牛乳 50ml\n卵黄 3個\nキャラメルソース 40g\nグラニュー糖（表面用） 適量', steps: '', note: '', thumb: null, photos: [], created_at: ago(4), updated_at: ago(4), updated_by: 'ごめ' }];
+    D.menuComments = [{ id: 1, menu_id: 1, user_id: 'u1', body: '甘さはちょうどいい。焦がしをもう少し強めでも合いそう', created_at: ago(20) }]; D.menuLikes = [{ menu_id: 1, user_id: 'u1' }, { menu_id: 1, user_id: 'u3' }]; }
+  if (!D.meetings) { const t = new Date(), f = n => { const x = new Date(t.getFullYear(), t.getMonth(), t.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+    D.meetings = [{ id: 1, title: '第1回 キックオフ', meet_date: f(-10), start_time: '19:00', end_time: '20:30', place: 'オンライン（Zoom）', status: '済み', attendees: ['u1', 'u2', 'u3'],
+      agenda: '・役割分担\n・出資額の考え方', minutes: '・それぞれの担当を仮決めした\n・出資額は次回までに各自で考えてくる', decided: '代表はごめ', next_actions: '出資できる額を各自で出す\n物件の候補エリアを3つ挙げる', updated_at: new Date().toISOString(), updated_by: 'ごめ' },
+      { id: 2, title: '第2回 お金と物件', meet_date: f(5), start_time: '19:00', end_time: '20:30', place: '新宿のカフェ', status: '予定', attendees: ['u1', 'u2'], agenda: '・出資額のすり合わせ\n・物件エリアを決める', minutes: '', decided: '', next_actions: '', updated_at: new Date().toISOString() }]; }
   api.session = async () => true; api.login = async () => {}; api.logout = async () => {};
   api.me = async () => { const m = D.members[0]; return { ...m, id: m.user_id }; };
-  api.loadAll = async () => { S.tasks = D.tasks; S.decisions = D.decisions; S.openDate = D.openDate; S.members = D.members; S.rooms = D.rooms; S.notes = D.notes.filter(n => n.user_id === 'u1' || n.shared); S.duties = D.duties; S.shifts = D.shifts; };
+  api.loadAll = async () => { S.tasks = D.tasks; S.decisions = D.decisions; S.openDate = D.openDate; S.members = D.members; S.rooms = D.rooms; S.notes = D.notes.filter(n => n.user_id === 'u1' || n.shared); S.duties = D.duties; S.shifts = D.shifts; S.meetings = D.meetings; S.menus = D.menus; S.menuComments = D.menuComments; S.menuLikes = D.menuLikes; };
   api.save = async (table, id, patch) => { const r = D[T[table]].find(x => x.id === id); Object.assign(r, patch, { updated_at: new Date().toISOString() }, table !== 'noclock_notes' ? { updated_by: S.me.name } : {}); store(); return r; };
   api.add = async (table, row) => { const arr = D[T[table]]; row.id = Math.max(0, ...arr.map(x => x.id)) + 1; row.updated_at = new Date().toISOString(); if (table === 'noclock_notes') row.user_id = 'u1'; else row.updated_by = S.me.name; arr.push(row); store(); return row; };
   api.del = async (table, id) => { D[T[table]] = D[T[table]].filter(x => x.id !== id); store(); await api.loadAll(); };
   api.setSetting = async (key, value) => { if (key === 'open_date') D.openDate = value; if (key === 'duties') D.duties = JSON.parse(value); store(); };
   api.setMyName = async name => { D.members[0].name = name; store(); };
+  api.menuMedia = async id => { const x = D.menus.find(y => y.id === id) || {}; return { photos: x.photos || [], illusts: x.illusts || [] }; };
+  api.like = async (menu_id, on) => { D.menuLikes = D.menuLikes.filter(l => !(l.menu_id === menu_id && l.user_id === 'u1')); if (on) D.menuLikes.push({ menu_id, user_id: 'u1' }); S.menuLikes = D.menuLikes; store(); };
+  api.addComment = async (menu_id, body) => { D.menuComments.push({ id: Math.max(0, ...D.menuComments.map(c => c.id)) + 1, menu_id, body, user_id: 'u1', created_at: new Date().toISOString() }); S.menuComments = D.menuComments; store(); };
+  api.delComment = async id => { D.menuComments = D.menuComments.filter(c => c.id !== id); S.menuComments = D.menuComments; store(); };
   api.saveRoom = async (user_id, patch) => { let r = D.rooms.find(x => x.user_id === user_id); if (!r) { r = { user_id }; D.rooms.push(r); } Object.assign(r, patch); store(); return r; };
   api.admin = async (action, p = {}) => {
     if (action === 'list') return { members: D.members.map(m => ({ ...m, initial_password: m.pw || null, last_sign_in_at: m.user_id === 'u1' ? new Date().toISOString() : null })) };
@@ -645,8 +767,8 @@ function go(v, opts = {}) { S.view = v; if (v !== 'rooms') S.roomId = null; if (
 
 function render() {
   const v = S.view;
-  $('#fab').classList.toggle('hidden', !(((v === 'tasks' || v === 'decisions') && can.edit()) || (v === 'rooms' && S.roomId === S.me.id)));
-  $('#view').innerHTML = v === 'home' ? home() : v === 'schedule' ? schedule() : v === 'tasks' ? tasksView() : v === 'decisions' ? decView() : v === 'rooms' ? (S.roomId ? roomView(S.roomId) : roomsView()) : settingsView();
+  $('#fab').classList.toggle('hidden', !(v === 'menu' || ((v === 'tasks' || v === 'decisions' || (v === 'schedule' && S.sch === 'meet')) && can.edit()) || (v === 'rooms' && S.roomId === S.me.id)));
+  $('#view').innerHTML = v === 'home' ? home() : v === 'schedule' ? schedule() : v === 'tasks' ? tasksView() : v === 'decisions' ? decView() : v === 'menu' ? menuView() : v === 'rooms' ? (S.roomId ? roomView(S.roomId) : roomsView()) : settingsView();
   bind();
   FX.theme(v);
   if (v === 'home') FX.countUp();
@@ -659,6 +781,7 @@ const BI = {
   dec: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v46M18 56h28M12 18h40"/><path d="M16 18 8 36a8 8 0 0 0 16 0zM48 18l-8 18a8 8 0 0 0 16 0z" fill="rgba(255,255,255,.18)"/><circle cx="32" cy="10" r="3" fill="#fff"/></svg>',
   sch: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="8" y="12" width="48" height="44" rx="8" fill="rgba(255,255,255,.18)"/><path d="M8 24h48M20 6v10M44 6v10"/><path d="M16 34h14M22 42h18M30 50h14" stroke-width="5"/></svg>',
   room: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30 32 10l24 20v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="rgba(255,255,255,.18)"/><circle cx="32" cy="34" r="6"/><path d="M22 52c2-6 6-9 10-9s8 3 10 9"/></svg>',
+  menu: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 26h32v12a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z" fill="rgba(255,255,255,.18)"/><path d="M44 30h4a6.5 6.5 0 0 1 0 13h-5M22 10c-2 3 2 5 0 9M30 8c-2 3 2 5 0 9M38 10c-2 3 2 5 0 9"/></svg>',
   set: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="32" r="9" fill="rgba(255,255,255,.18)"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/></svg>' };
 const banner = (cls, ic, title, sub, num, unit, p) => `<div class="banner ${cls}"><span class="bi">${BI[ic]}</span><div class="bt">${title}</div><div class="bs">${sub}</div>
   ${num != null ? `<div class="bn"><b class="num">${num}</b><span>${unit}</span></div>` : ''}${p != null ? `<div class="bb"><i style="width:${p}%"></i></div>` : ''}</div>`;
@@ -680,6 +803,7 @@ function home() {
   const mine = open.filter(x => (x.t.assignees || []).includes(S.me.id)).slice(0, 5);
   const now = open.filter(x => fromDays(x.t.start_days) <= today() && x.d >= today()).slice(0, 6);
   const decs = S.decisions.filter(d => d.status !== '決定').map(d => ({ d, x: fromDays(d.due_days) })).sort((a, b) => a.x - b.x).slice(0, 4);
+  const nextMeet = upcomingMeets()[0];
   const cp = currentPhase(), cpt = S.tasks.filter(t => t.phase === cp), cpd = cpt.filter(isDone).length;
   const li = x => { const c = catOf(x.t.category); return `<li data-task="${x.t.id}" style="--cc:${c.c}"><span class="dot"></span><span>${esc(x.t.title)}</span><span class="d due ${dueClass(x.d, false)}">${fmtS(x.d)}</span></li>`; };
   const cats = CATS.map(c => { const ts = S.tasks.filter(t => t.category === c.k), dn = ts.filter(isDone).length;
@@ -694,6 +818,7 @@ function home() {
     <div class="ring">${ringSvg(pct(done, all), '#c8782e')}<div><div class="k">ToDo</div><div class="v">${done}<small> / ${all}</small></div></div></div>
     <div class="ring">${ringSvg(pct(dd, dall), '#2f7d52')}<div><div class="k">決めること</div><div class="v">${dd}<small> / ${dall}</small></div></div></div>
   </div>
+  ${nextMeet ? `<h2 class="sec">次の打ち合わせ<button class="more" data-gomeet="1">すべて</button></h2>${meetCard(nextMeet, true)}` : ''}
   ${mine.length ? `<h2 class="sec">自分の担当<span class="c">期限の近い順</span><button class="more" data-gomine="1">すべて</button></h2><ul class="mini">${mine.map(li).join('')}</ul>` : ''}
   <h2 class="sec">30日以内が期限<span class="c">${soon.length}件</span></h2>
   ${soon.length ? `<ul class="mini">${soon.slice(0, 8).map(li).join('')}</ul>` : '<div class="empty">30日以内に期限が来るものはありません</div>'}
@@ -706,10 +831,10 @@ function home() {
 
 /* ---------- 予定 ---------- */
 function schedule() {
-  const sw = `<div class="segm" id="schSeg"><button data-s="gantt" class="${S.sch === 'gantt' ? 'on' : ''}">ガントチャート</button><button data-s="month" class="${S.sch === 'month' ? 'on' : ''}">月ごと</button></div>`;
+  const sw = `<div class="segm" id="schSeg"><button data-s="gantt" class="${S.sch === 'gantt' ? 'on' : ''}">ガントチャート</button><button data-s="month" class="${S.sch === 'month' ? 'on' : ''}">月ごと</button><button data-s="meet" class="${S.sch === 'meet' ? 'on' : ''}">打ち合わせ</button></div>`;
   if (S.sch === 'shift') S.sch = 'gantt';
   const left = Math.max(0, Math.round((parse(S.openDate) - today()) / DAY));
-  return `${banner('b-sch', 'sch', 'スケジュール', `開業 ${fmt(parse(S.openDate))} までの流れ`, left, '日で開業', null)}${sw}<div style="height:12px"></div>${S.sch === 'gantt' ? gantt() : months()}`;
+  return `${banner('b-sch', 'sch', 'スケジュール', `開業 ${fmt(parse(S.openDate))} までの流れ`, left, '日で開業', null)}${sw}<div style="height:12px"></div>${S.sch === 'gantt' ? gantt() : S.sch === 'meet' ? meetingsView() : months()}`;
 }
 function gantt() {
   const t0 = today(), od = parse(S.openDate);
@@ -899,6 +1024,95 @@ function planSheet(isNew) {
   });
 }
 
+/* ---------- 打ち合わせ ---------- */
+const MST = ['予定', '済み', '中止'];
+const mDate = m => m.meet_date ? parse(m.meet_date) : null;
+const mKey = m => (m.meet_date || '9999-12-31') + ' ' + (m.start_time || '99:99');
+const upcomingMeets = () => S.meetings.filter(m => m.status !== '中止' && m.status !== '済み' && mDate(m) && mDate(m) >= today()).sort((a, b) => mKey(a) < mKey(b) ? -1 : 1);
+const hasMinutes = m => !!((m.minutes || '').trim() || (m.decided || '').trim());
+function meetCard(m, isNext) {
+  const d = mDate(m), past = d && d < today(), left = d ? Math.round((d - today()) / DAY) : null;
+  const time = [m.start_time, m.end_time].filter(Boolean).join('〜');
+  const tags = m.status === '中止' ? '<span class="mtag gr">中止</span>'
+    : hasMinutes(m) ? '<span class="mtag ok">議事録あり</span>'
+    : past || m.status === '済み' ? '<span class="mtag no">議事録まだ</span>'
+    : `<span class="mtag pl">${left === 0 ? '今日' : left === 1 ? '明日' : `あと${left}日`}</span>`;
+  const att = (m.attendees || []).filter(id => mem(id));
+  return `<button class="mt ${isNext ? 'next' : ''} ${m.status === '中止' ? 'cancel' : ''}" data-meet="${m.id}">
+    <span class="md">${d ? `<small>${d.getMonth() + 1}月</small><b>${d.getDate()}</b><small>${WD[d.getDay()]}曜</small>` : '<small>日程</small><b>?</b><small>未定</small>'}</span>
+    <span><span class="mtt" style="display:block">${esc(m.title || '（名前なし）')}</span>
+      <span class="mi" style="display:block">${esc([time, m.place].filter(Boolean).join('　・　') || '時間・場所は未定')}</span>
+      <span class="mf">${tags}${att.length ? `<span class="avs">${att.map(id => avatar(id, 'sm')).join('')}</span>` : ''}</span></span></button>`;
+}
+function meetingsView() {
+  const up = upcomingMeets(), upIds = new Set(up.map(m => m.id));
+  const undated = S.meetings.filter(m => !m.meet_date && m.status === '予定');
+  const past = S.meetings.filter(m => !upIds.has(m.id) && !undated.includes(m)).sort((a, b) => mKey(a) < mKey(b) ? 1 : -1);
+  const todo = past.filter(m => m.status !== '中止' && !hasMinutes(m)).length;
+  return `<div class="kpis"><div class="kpi"><div class="k">これから</div><div class="v">${up.length}<small>回</small></div></div>
+      <div class="kpi"><div class="k">これまで</div><div class="v">${past.filter(m => m.status !== '中止').length}<small>回</small></div></div>
+      <div class="kpi ${todo ? 'bad' : ''}"><div class="k">議事録まだ</div><div class="v">${todo}<small>件</small></div></div></div>
+    ${can.edit() ? '<button class="btn wide" id="meetAdd" style="margin-top:12px">＋ 打ち合わせを追加</button>' : ''}
+    <h2 class="sec">これからの打ち合わせ<span class="c">${up.length}件</span></h2>
+    ${up.length ? up.map((m, i) => meetCard(m, i === 0)).join('') : '<div class="empty">予定はまだありません</div>'}
+    ${undated.length ? `<h2 class="sec">日程が未定</h2>${undated.map(m => meetCard(m)).join('')}` : ''}
+    <h2 class="sec">これまでの打ち合わせ・議事録<span class="c">${past.length}件</span></h2>
+    ${past.length ? past.map(m => meetCard(m)).join('') : '<div class="empty">まだありません</div>'}`;
+}
+const MINUTES_TPL = '【話したこと】\n・\n\n【意見・気になったこと】\n・\n\n【保留・次回に持ち越し】\n・';
+const meetText = m => { const d = mDate(m), att = (m.attendees || []).map(id => mem(id)?.name).filter(Boolean);
+  return [`■ ${m.title || '打ち合わせ'}`, `日時：${d ? fmt(d) : '未定'} ${[m.start_time, m.end_time].filter(Boolean).join('〜')}`, m.place ? `場所：${m.place}` : '', att.length ? `参加：${att.join('、')}` : '',
+    m.agenda ? `\n【議題】\n${m.agenda}` : '', m.minutes ? `\n【議事録】\n${m.minutes}` : '', m.decided ? `\n【決まったこと】\n${m.decided}` : '', m.next_actions ? `\n【次にやること】\n${m.next_actions}` : ''].filter(Boolean).join('\n'); };
+function meetingSheet(id) {
+  const last = S.meetings.filter(x => x.title).length;
+  const m = id ? S.meetings.find(x => x.id === id) : { title: `第${last + 1}回 打ち合わせ`, meet_date: '', start_time: '19:00', end_time: '20:30', place: '', status: '予定', attendees: S.members.map(x => x.user_id), agenda: '', minutes: '', decided: '', next_actions: '' };
+  if (!m) return;
+  const ro = !can.edit();
+  openSheet(`
+    <h3>${id ? '打ち合わせ' : '打ち合わせを追加'}</h3>
+    <label class="field"><span>名前</span><input id="w_title" value="${esc(m.title)}" placeholder="例：第3回 物件とお金"></label>
+    <div class="field"><span>状態</span>${seg('wst', MST, m.status || '予定')}</div>
+    <label class="field"><span>日付</span><input type="date" id="w_date" value="${esc(m.meet_date || '')}"></label>
+    <div class="row2"><label class="field"><span>開始</span><input type="time" id="w_s" value="${esc(m.start_time || '')}"></label>
+      <label class="field"><span>終了</span><input type="time" id="w_e" value="${esc(m.end_time || '')}"></label></div>
+    <label class="field"><span>場所・オンラインのURL</span><input id="w_place" value="${esc(m.place || '')}" placeholder="例：新宿のカフェ／Zoom"></label>
+    <div class="field"><span>参加メンバー</span>${S.members.length ? multi('watt', S.members.map(x => [x.user_id, x.name]), m.attendees || []) : '<div class="note">メンバーがいません</div>'}</div>
+    <label class="field"><span>議題（話したいこと）</span><textarea id="w_agenda" placeholder="・出資額のすり合わせ&#10;・物件エリア">${esc(m.agenda || '')}</textarea></label>
+    <label class="field"><span>議事録</span><textarea id="w_min" style="min-height:160px" placeholder="話した内容をメモ">${esc(m.minutes || '')}</textarea></label>
+    ${ro ? '' : '<div class="minibtns" style="margin-top:6px"><button type="button" class="btn ghost sm" id="w_tpl">ひな形を入れる</button></div>'}
+    <label class="field"><span>決まったこと</span><textarea id="w_dec">${esc(m.decided || '')}</textarea></label>
+    <label class="field"><span>次にやること（1行に1つ）</span><textarea id="w_next" placeholder="出資できる額を各自で出す&#10;物件の候補を3つ挙げる">${esc(m.next_actions || '')}</textarea></label>
+    ${ro ? '' : '<div class="minibtns" style="margin-top:6px"><button type="button" class="btn ghost sm" id="w_totodo">ToDoに追加する</button></div><div class="note" style="margin-top:6px">「次にやること」の1行ずつが、参加メンバー担当のToDoになります（期限は打ち合わせの2週間後）。</div>'}
+    <div class="minibtns" style="margin-top:14px"><button type="button" class="btn ghost sm" id="w_copy">共有用にコピー（LINEなどに貼れる形）</button></div>
+    ${ro ? '<div class="lock">閲覧のみの権限なので、編集はできません</div>' : ''}
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button>${ro ? '' : '<button class="btn" id="save">保存</button>'}</div>
+    ${id && can.del() ? '<div class="actions"><button class="btn danger" id="del">この打ち合わせを削除</button></div>' : ''}${id ? wholine(m) : ''}`, () => {
+    bindSeg(); bindMulti(); if (ro) lockSheet();
+    const read = () => ({ title: $('#w_title').value.trim(), status: segVal('wst'), meet_date: $('#w_date').value || null, start_time: $('#w_s').value || null, end_time: $('#w_e').value || null,
+      place: $('#w_place').value.trim(), attendees: S.members.length ? multiVal('watt') : (m.attendees || []), agenda: $('#w_agenda').value, minutes: $('#w_min').value, decided: $('#w_dec').value, next_actions: $('#w_next').value });
+    const fit = ta => { ta.style.height = 'auto'; ta.style.height = Math.max(90, ta.scrollHeight + 4) + 'px'; };
+    if ($('#w_tpl')) $('#w_tpl').onclick = () => { const ta = $('#w_min'); ta.value = ta.value.trim() ? ta.value + '\n\n' + MINUTES_TPL : MINUTES_TPL; fit(ta); ta.focus(); };
+    $('#w_copy').onclick = async () => { const txt = meetText({ ...m, ...(ro ? {} : read()) }); try { await navigator.clipboard.writeText(txt); toast('コピーしました'); } catch (e) { toast('コピーできませんでした'); } };
+    const persist = async row => { if (id) { Object.assign(m, await api.save('noclock_meetings', id, row)); return m; } const added = await api.add('noclock_meetings', row); if (!S.meetings.includes(added)) S.meetings.push(added); return added; };
+    if ($('#w_totodo')) $('#w_totodo').onclick = async () => {
+      const row = read(), lines = row.next_actions.split('\n').map(x => x.replace(/^[\s・\-*●○□■]+/, '').trim()).filter(Boolean);
+      if (!lines.length) { toast('「次にやること」を1行以上書いてください'); return; }
+      const base = row.meet_date ? parse(row.meet_date) : today(), due = new Date(base.getTime() + 14 * DAY);
+      try { for (const [i, ln] of lines.entries()) { const t = { title: ln, status: '未着手', phase: currentPhase(), category: '運営', sub: '振り返り', owner: '', assignees: row.attendees,
+          start_days: toDays(iso(base)), due_days: toDays(iso(due)), memo: `打ち合わせ「${row.title || ''}」から`, detail: '', cost: '', note: '', sort: 9000 + S.tasks.length + i };
+          const nt = await api.add('noclock_tasks', t); if (!S.tasks.includes(nt)) S.tasks.push(nt); }
+        toast(`ToDoを${lines.length}件追加しました`); } catch (e) { fail(e); }
+    };
+    $('#cancel').onclick = closeSheet;
+    if ($('#save')) $('#save').onclick = async () => {
+      const row = read(); if (!row.title) { toast('名前を入れてください'); return; }
+      if (row.start_time && row.end_time && row.end_time <= row.start_time) { toast('終了は開始より後にしてください'); return; }
+      try { await persist(row); closeSheet(); render(); toast('保存しました'); } catch (e) { fail(e); }
+    };
+    if ($('#del')) twoStepDelete($('#del'), async () => { await api.del('noclock_meetings', id); S.meetings = S.meetings.filter(x => x.id !== id); closeSheet(); render(); toast('削除しました'); });
+  });
+}
+
 /* ---------- ToDo ---------- */
 function tasksView() {
   const f = S.f, q = f.q.trim();
@@ -946,6 +1160,23 @@ function tasksView() {
 }
 
 /* ---------- 決めること ---------- */
+function discHtml(text) {
+  let html = '', list = false;
+  const close = () => { if (list) { html += '</ul>'; list = false; } };
+  const li = (cls, t) => { if (!list) { html += '<ul>'; list = true; } html += `<li${cls ? ` class="${cls}"` : ''}>${esc(t)}</li>`; };
+  String(text || '').split('\n').forEach(raw => { const l = raw.trim(); if (!l) { close(); return; }
+    let m;
+    if ((m = l.match(/^【(.+)】$/))) { close(); html += `<h5>${esc(m[1])}</h5>`; }
+    else if ((m = l.match(/^◆\s*(.+)$/))) { close(); html += `<div class="op">${esc(m[1])}</div>`; }
+    else if ((m = l.match(/^[＋+]\s*(.+)$/))) li('pro', m[1]);
+    else if ((m = l.match(/^[−ー\-]\s+(.+)$/)) || (m = l.match(/^−\s*(.+)$/))) li('con', m[1]);
+    else if ((m = l.match(/^[・･]\s*(.+)$/))) li('', m[1]);
+    else { close(); html += `<p>${esc(l)}</p>`; } });
+  close(); return html;
+}
+const decText = d => [`■ ${d.title}（${d.status}）`, d.current_plan ? `今の案：${d.current_plan}` : '', d.options ? `選択肢：${d.options}` : '', d.result ? `決定：${d.result}` : '',
+  d.discussion ? `\n${d.discussion}` : '', d.point ? `\n【メモ】\n${d.point}` : ''].filter(Boolean).join('\n');
+
 function decView() {
   const f = S.df, q = f.q.trim();
   let list = S.decisions.filter(d => (!f.cat || d.category === f.cat) &&
@@ -963,10 +1194,168 @@ function decView() {
     const x = fromDays(d.due_days), fin = d.status === '決定', txt = fin ? (d.result || d.current_plan) : d.current_plan;
     html += `<div class="item" style="--cc:${fin ? 'var(--green)' : 'var(--caramel)'}">
       <div class="ttl" data-dec="${d.id}">${esc(d.title)}</div><span class="pill s-${esc(d.status)}" data-dec="${d.id}">${esc(d.status)}</span>
-      <div class="meta" data-dec="${d.id}"><span class="due ${dueClass(x, fin)}">${fmt(x)}</span><span class="tag">${esc(d.category || '')}</span><span>${esc(d.decider || '')}</span></div>
+      <div class="meta" data-dec="${d.id}"><span class="due ${dueClass(x, fin)}">${fmt(x)}</span><span class="tag">${esc(d.category || '')}</span>${d.discussion ? '<span class="tag" style="--cb:var(--bluebg);--cc:var(--blue)">議論の資料</span>' : ''}<span>${esc(d.decider || '')}</span></div>
       ${txt ? `<div class="memo" data-dec="${d.id}">${fin ? '決定：' : '今の案：'}${esc(txt)}</div>` : ''}</div>`;
   }
   return html + '</div>';
+}
+
+/* ---------- メニュー ---------- */
+const MCATS = ['ドリンク', 'スイーツ', 'ごはん', 'アルコール', '物販', 'その他'];
+const MSTS = ['アイデア', '試作中', '試食待ち', '採用', '見送り'];
+const MSLOTS = ['朝', '昼', '夜', '持ち帰り'];
+const ALLERGENS = ['卵', '乳', '小麦', 'えび', 'かに', 'くるみ', 'そば', '落花生', 'アーモンド', '大豆', 'ごま', 'ゼラチン'];
+const canEditMenu = m => m && (m.author === S.me.id || can.edit());
+const canDelMenu = m => m && (m.author === S.me.id || can.del());
+const likesOf = id => S.menuLikes.filter(l => l.menu_id === id);
+const commentsOf = id => S.menuComments.filter(c => c.menu_id === id).sort((a, b) => a.created_at < b.created_at ? -1 : 1);
+const yen = n => n == null || n === '' || isNaN(n) ? '' : '¥' + Number(n).toLocaleString('ja-JP');
+const costRate = m => m.price > 0 && m.cost > 0 ? Math.round(m.cost / m.price * 1000) / 10 : null;
+const rateCls = r => r == null ? '' : r <= 25 ? 'ok' : r <= 32 ? 'mid' : 'bad';
+const HEART = on => `<svg viewBox="0 0 24 24" width="16" height="16" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.6 4.5 6.7 4.5c2 0 3.6 1.1 4.6 2.7h1.4c1-1.6 2.6-2.7 4.6-2.7 3.1 0 5.3 2.9 4 6.2C19.5 15.4 12 20 12 20z"/></svg>`;
+const BUBBLE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/></svg>';
+const CUP = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24h30v14a13 13 0 0 1-13 13h-4a13 13 0 0 1-13-13z"/><path d="M44 28h4a6 6 0 0 1 0 12h-5M22 10c-2 3 2 5 0 8M30 8c-2 3 2 5 0 8M38 10c-2 3 2 5 0 8"/></svg>';
+function menuThumb(m, cls = '') { return photoOk(m.thumb) ? `<span class="mph ${cls}"><img src="${m.thumb}" alt="" loading="lazy"></span>` : `<span class="mph ${cls} none">${CUP}</span>`; }
+function menuView() {
+  const f = S.mf; const q = (f.q || '').trim();
+  const list = S.menus.filter(m => (!f.cat || m.category === f.cat) && (!f.st || m.status === f.st) && (!f.mine || m.author === S.me.id) &&
+    (!q || [m.name, m.description, m.ingredients, m.note].join(' ').includes(q)))
+    .sort((a, b) => f.sort === 'like' ? likesOf(b.id).length - likesOf(a.id).length || (a.created_at < b.created_at ? 1 : -1) : (a.created_at < b.created_at ? 1 : -1));
+  const cnt = s => S.menus.filter(m => m.status === s).length;
+  return `${banner('b-menu', 'menu', 'メニュー', '考えたメニューを、写真とレシピで投稿しよう', S.menus.length, '品の案', null)}
+    <div class="kpis"><div class="kpi"><div class="k">試作中</div><div class="v">${cnt('試作中') + cnt('試食待ち')}<small>品</small></div></div>
+      <div class="kpi"><div class="k">採用</div><div class="v">${cnt('採用')}<small>品</small></div></div>
+      <div class="kpi"><div class="k">自分の投稿</div><div class="v">${S.menus.filter(m => m.author === S.me.id).length}<small>品</small></div></div></div>
+    <button class="btn wide" id="menuAdd" style="margin-top:12px">＋ メニューを投稿</button>
+    <div class="toolbar"><input class="search" id="mq" placeholder="さがす（名前・材料など）" value="${esc(f.q || '')}">
+      <div class="chips">${[['', 'すべて'], ...MCATS.map(c => [c, c])].map(([v, l]) => `<button class="chip ${f.cat === v ? 'on' : ''}" data-mcat="${esc(v)}">${esc(l)}</button>`).join('')}</div>
+      <div class="chips">${[['', 'どの状態も'], ...MSTS.map(s => [s, `${s} ${cnt(s)}`])].map(([v, l]) => `<button class="chip ${f.st === v ? 'on' : ''}" data-mst="${esc(v)}">${esc(l)}</button>`).join('')}</div>
+      <div class="chips"><button class="chip ${f.mine ? 'on' : ''}" id="mMine">自分の投稿だけ</button><button class="chip ${f.sort === 'like' ? 'on' : ''}" id="mSort">いいねが多い順</button></div></div>
+    <div class="count">${list.length}品</div>
+    ${list.length ? `<div class="mgrid">${list.map(m => { const lk = likesOf(m.id), liked = lk.some(l => l.user_id === S.me.id), cm = commentsOf(m.id).length, r = costRate(m);
+      return `<button class="mcard" data-menu="${m.id}">${menuThumb(m)}<span class="mst m-${esc(m.status)}">${esc(m.status)}</span>
+        <span class="mb"><span class="mn">${esc(m.name || '（名前なし）')}</span>
+          <span class="mp">${m.price ? yen(m.price) : '<span style="color:var(--sub);font-weight:500">価格未定</span>'}${r != null ? `<span class="rate ${rateCls(r)}">原価率 ${r}%</span>` : ''}</span>
+          <span class="mfoot">${avatar(m.author, 'xs')}<span class="mcat">${esc(m.category || '')}</span><span class="mic ${liked ? 'on' : ''}">${HEART(liked)}${lk.length}</span><span class="mic">${BUBBLE}${cm}</span></span></span></button>`; }).join('')}</div>`
+      : `<div class="empty">${S.menus.length ? '該当するメニューはありません' : 'まだメニューはありません。右下の＋から最初の1品を投稿しよう'}</div>`}`;
+}
+function menuText(m) {
+  const r = costRate(m);
+  return [`■ ${m.name}（${m.category || ''}・${m.status}）`, `考えた人：${mem(m.author)?.name || ''}`, m.price ? `価格：${yen(m.price)}${m.cost ? `　原価：${yen(m.cost)}${r != null ? `（原価率 ${r}%）` : ''}` : ''}` : '',
+    (m.slots || []).length ? `出す時間：${m.slots.join('・')}` : '', (m.allergens || []).length ? `アレルゲン：${m.allergens.join('・')}` : '',
+    m.description ? `\n【どんなメニュー？】\n${m.description}` : '', m.ingredients ? `\n【材料と分量】\n${m.ingredients}` : '', m.steps ? `\n【作り方】\n${m.steps}` : '', m.note ? `\n【メモ】\n${m.note}` : ''].filter(Boolean).join('\n');
+}
+async function menuSheet(id) {
+  const m = S.menus.find(x => x.id === id); if (!m) return;
+  if (!m.media) { try { m.media = await api.menuMedia(id); } catch (e) { m.media = { photos: [], illusts: [] }; } }
+  const photos = (m.media.photos || []).filter(photoOk), illusts = (m.media.illusts || []).filter(photoOk);
+  const lk = likesOf(id), liked = lk.some(l => l.user_id === S.me.id), r = costRate(m), cms = commentsOf(id);
+  const sec = (t, b) => b ? `<div class="msec"><h5>${t}</h5><div class="mtxt">${esc(b)}</div></div>` : '';
+  openSheet(`
+    ${photos.length ? `<div class="mgal">${photos.map(p => `<img src="${p}" alt="">`).join('')}</div>${photos.length > 1 ? `<div class="mdots">${photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}` : illusts.length ? '' : `<div class="mgal none">${CUP}</div>`}
+    <div class="mhead"><span class="mst m-${esc(m.status)}">${esc(m.status)}</span><span class="tag">${esc(m.category || '分類なし')}</span>${(m.slots || []).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+    <h3 style="margin-top:6px">${esc(m.name || '（名前なし）')}</h3>
+    <div class="mby">${avatar(m.author, 'sm')}<span>${esc(mem(m.author)?.name || '退会したメンバー')}</span><span class="d">${m.created_at ? new Date(m.created_at).toLocaleDateString('ja-JP') : ''}</span></div>
+    <div class="mnums"><div><small>価格</small><b>${m.price ? yen(m.price) : '未定'}</b></div><div><small>原価</small><b>${m.cost ? yen(m.cost) : '未定'}</b></div><div><small>原価率</small><b class="rate ${rateCls(r)}">${r != null ? r + '%' : '—'}</b></div></div>
+    ${illusts.length ? `<div class="msec"><h5>イラスト・イメージ画 ${illusts.length}</h5><div class="ilist">${illusts.map((p, i) => `<button type="button" class="ill" data-zoom="${i}"><img src="${p}" alt=""></button>`).join('')}</div></div>` : ''}
+    ${(m.allergens || []).length ? `<div class="msec"><h5>アレルゲン</h5><div class="mhead">${m.allergens.map(a => `<span class="tag" style="--cb:var(--amberbg);--cc:var(--amber)">${esc(a)}</span>`).join('')}</div></div>` : ''}
+    ${sec('どんなメニュー？', m.description)}${sec('材料と分量', m.ingredients)}${sec('作り方', m.steps)}${sec('メモ・課題', m.note)}
+    <div class="mact"><button type="button" class="btn ghost sm likebtn ${liked ? 'on' : ''}" id="mLike">${HEART(liked)}いいね ${lk.length}</button>
+      ${lk.length ? `<span class="avs">${lk.map(l => avatar(l.user_id, 'sm')).join('')}</span>` : ''}</div>
+    <div class="msec"><h5>みんなの感想 ${cms.length}</h5>
+      ${cms.map(c => `<div class="cmt">${avatar(c.user_id, 'sm')}<div class="cb"><div class="cn">${esc(mem(c.user_id)?.name || '')}<span>${new Date(c.created_at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>${c.user_id === S.me.id || can.del() ? `<button type="button" class="cdel" data-cdel="${c.id}">削除</button>` : ''}</div><div class="ct">${esc(c.body)}</div></div></div>`).join('') || '<div class="note" style="margin-top:0">試食した感想や、アイデアを書いてみよう</div>'}
+      <div class="cform"><textarea id="mCmt" placeholder="感想を書く（例：甘さはちょうどいい。焦がしをもう少し強めでも）"></textarea><button type="button" class="btn sm" id="mCmtSend">送る</button></div></div>
+    <div class="minibtns" style="margin-top:14px"><button type="button" class="btn ghost sm" id="mCopy">共有用にコピー</button></div>
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button>${canEditMenu(m) ? '<button class="btn" id="mEdit">編集</button>' : ''}</div>${wholine(m)}`, () => {
+    const g = $('.mgal'); if (g && photos.length > 1) g.addEventListener('scroll', () => { const i = Math.round(g.scrollLeft / g.clientWidth); document.querySelectorAll('.mdots i').forEach((d, k) => d.classList.toggle('on', k === i)); });
+    $('#cancel').onclick = closeSheet;
+    document.querySelectorAll('.mgal img').forEach((im, i) => im.onclick = () => zoomImg(photos, i));
+    document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => zoomImg(illusts, +b.dataset.zoom));
+    if ($('#mEdit')) $('#mEdit').onclick = () => menuEditSheet(id);
+    $('#mCopy').onclick = async () => { try { await navigator.clipboard.writeText(menuText(m)); toast('コピーしました'); } catch (e) { toast('コピーできませんでした'); } };
+    $('#mLike').onclick = async () => { try { await api.like(id, !liked); menuSheet(id); render(); } catch (e) { fail(e); } };
+    $('#mCmtSend').onclick = async () => { const body = $('#mCmt').value.trim(); if (!body) { toast('感想を書いてください'); return; }
+      try { await api.addComment(id, body); menuSheet(id); render(); } catch (e) { fail(e); } };
+    document.querySelectorAll('[data-cdel]').forEach(b => twoStepDelete(b, async () => { await api.delComment(+b.dataset.cdel); menuSheet(id); render(); }));
+  });
+}
+function fitPhoto(file, max, q = 0.82) {
+  return new Promise((res, rej) => { const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('image')); }; img.src = url; });
+}
+function squareFromData(data, size, contain) {
+  return new Promise((res, rej) => { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d');
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, size, size);
+    if (contain) { const k = Math.min((size - 16) / img.width, (size - 16) / img.height), w = img.width * k, h = img.height * k; x.drawImage(img, (size - w) / 2, (size - h) / 2, w, h); }
+    else { const s0 = Math.min(img.width, img.height); x.drawImage(img, (img.width - s0) / 2, (img.height - s0) / 2, s0, s0, 0, 0, size, size); }
+    res(c.toDataURL('image/jpeg', 0.8)); }; img.onerror = rej; img.src = data; });
+}
+function zoomImg(list, i) {
+  const d = document.createElement('div'); d.className = 'zoom';
+  const draw = () => { d.innerHTML = `<img src="${list[i]}" alt=""><button type="button" class="zx" aria-label="閉じる">×</button>${list.length > 1 ? `<div class="zn">${i + 1} / ${list.length}</div><button type="button" class="zp" aria-label="前へ">‹</button><button type="button" class="zf" aria-label="次へ">›</button>` : ''}`;
+    d.querySelector('.zx').onclick = () => d.remove();
+    if (list.length > 1) { d.querySelector('.zp').onclick = e => { e.stopPropagation(); i = (i + list.length - 1) % list.length; draw(); }; d.querySelector('.zf').onclick = e => { e.stopPropagation(); i = (i + 1) % list.length; draw(); }; } };
+  draw(); d.onclick = e => { if (e.target === d) d.remove(); }; document.body.appendChild(d);
+}
+async function menuEditSheet(id) {
+  const m = id ? S.menus.find(x => x.id === id) : { name: '', category: 'ドリンク', status: 'アイデア', price: null, cost: null, description: '', ingredients: '', steps: '', note: '', allergens: [], slots: [], author: S.me.id };
+  if (!m) return;
+  if (id && !m.media) m.media = await api.menuMedia(id).catch(() => ({ photos: [], illusts: [] }));
+  const photos = id ? (m.media.photos || []).filter(photoOk) : [], illusts = id ? (m.media.illusts || []).filter(photoOk) : [];
+  const MAXP = 4;
+  openSheet(`
+    <h3>${id ? 'メニューを編集' : 'メニューを投稿'}</h3>
+    <div class="field"><span>写真（${MAXP}枚まで・1枚目が表紙）</span><div class="pgrid" id="pgrid"></div>
+      <input type="file" id="pfile" accept="image/*" multiple class="hidden"></div>
+    <div class="field"><span>イラスト・イメージ画（${MAXP}枚まで）</span><div class="pgrid" id="igrid"></div>
+      <input type="file" id="ifile" accept="image/*" multiple class="hidden">
+      <div class="note" style="margin-top:6px">手描きのスケッチは写真に撮って、デジタルのイラストは画像のまま選んでください。写真がない時は、1枚目のイラストが一覧の表紙になります。</div></div>
+    <label class="field"><span>メニュー名</span><input id="m_name" value="${esc(m.name)}" placeholder="例：焦がしキャラメルラテ"></label>
+    <div class="field"><span>分類</span>${seg('mcat', MCATS, m.category || 'ドリンク')}</div>
+    <div class="field"><span>状態</span>${seg('mst', MSTS, m.status || 'アイデア', 'mstseg')}</div>
+    <div class="row2"><label class="field"><span>価格（税込・円）</span><input id="m_price" inputmode="numeric" value="${m.price ?? ''}" placeholder="例：780"></label>
+      <label class="field"><span>原価（円）</span><input id="m_cost" inputmode="numeric" value="${m.cost ?? ''}" placeholder="例：160"></label></div>
+    <div class="note" id="m_rate" style="margin-top:-4px"></div>
+    <div class="field"><span>出す時間</span>${multi('mslot', MSLOTS.map(s => [s, s]), m.slots || [])}</div>
+    <label class="field"><span>どんなメニュー？（コンセプト・味・見た目）</span><textarea id="m_desc" placeholder="例：178℃まで焦がしたキャラメルソースに、ほんのり塩。苦味と甘さのバランスを大事に">${esc(m.description || '')}</textarea></label>
+    <label class="field"><span>材料と分量（1行に1つ）</span><textarea id="m_ing" placeholder="エスプレッソ 30ml&#10;牛乳 180ml&#10;焦がしキャラメルソース 20g">${esc(m.ingredients || '')}</textarea></label>
+    <label class="field"><span>作り方</span><textarea id="m_steps" placeholder="1. カップにソースを入れる&#10;2. エスプレッソを注いで混ぜる&#10;3. スチームミルクを注ぐ">${esc(m.steps || '')}</textarea></label>
+    <div class="field"><span>アレルゲン（入っているもの）</span>${multi('malg', ALLERGENS.map(a => [a, a]), m.allergens || [])}</div>
+    <label class="field"><span>メモ・課題（試作で気づいたこと）</span><textarea id="m_note">${esc(m.note || '')}</textarea></label>
+    <div class="actions"><button class="btn ghost" id="cancel">やめる</button><button class="btn" id="save">${id ? '保存' : '投稿する'}</button></div>
+    ${id && canDelMenu(m) ? '<div class="actions"><button class="btn danger" id="del">このメニューを削除</button></div>' : ''}`, () => {
+    bindSeg(); bindMulti();
+    const num = el => { const v = String(el.value).replace(/[^\d]/g, ''); return v ? +v : null; };
+    const showRate = () => { const r = costRate({ price: num($('#m_price')), cost: num($('#m_cost')) }); $('#m_rate').innerHTML = r != null ? `原価率 <b class="rate ${rateCls(r)}">${r}%</b>（目標は25%以下）` : '価格と原価を入れると、原価率が出ます'; };
+    $('#m_price').oninput = showRate; $('#m_cost').oninput = showRate; showRate();
+    const imgGrid = (arr, gridId, fileId, label, firstLabel, ill) => { const draw = () => {
+        $('#' + gridId).innerHTML = arr.map((p, i) => `<div class="pcell ${ill ? 'ill' : ''}"><img src="${p}" alt="">${i === 0 ? `<span class="pcover">${firstLabel}</span>` : `<button type="button" class="pfirst" data-first="${i}">先頭にする</button>`}<button type="button" class="px" data-x="${i}" aria-label="外す">×</button></div>`).join('')
+          + (arr.length < MAXP ? `<button type="button" class="padd" data-add="1"><b>＋</b>${label}</button>` : '');
+        const g = $('#' + gridId);
+        g.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { arr.splice(+b.dataset.x, 1); draw(); });
+        g.querySelectorAll('[data-first]').forEach(b => b.onclick = () => { const [p] = arr.splice(+b.dataset.first, 1); arr.unshift(p); draw(); });
+        const add = g.querySelector('[data-add]'); if (add) add.onclick = () => $('#' + fileId).click(); };
+      draw();
+      $('#' + fileId).onchange = async e => { const fs = [...e.target.files].slice(0, MAXP - arr.length); e.target.value = '';
+        for (const f of fs) { try { arr.push(await fitPhoto(f, ill ? 1600 : 1200, ill ? 0.88 : 0.82)); } catch (er) { toast('読み込めない画像がありました'); } } draw(); }; };
+    imgGrid(photos, 'pgrid', 'pfile', '写真を追加', '表紙', false);
+    imgGrid(illusts, 'igrid', 'ifile', 'イラストを追加', '1枚目', true);
+    $('#cancel').onclick = () => id ? menuSheet(id) : closeSheet();
+    $('#save').onclick = async () => {
+      const row = { name: $('#m_name').value.trim(), category: segVal('mcat'), status: segVal('mst'), price: num($('#m_price')), cost: num($('#m_cost')), slots: multiVal('mslot'), allergens: multiVal('malg'),
+        description: $('#m_desc').value, ingredients: $('#m_ing').value, steps: $('#m_steps').value, note: $('#m_note').value, photos, illusts };
+      if (!row.name) { toast('メニュー名を入れてください'); return; }
+      const btn = $('#save'); btn.disabled = true; btn.textContent = '保存中…';
+      try { row.thumb = photos[0] ? await squareFromData(photos[0], 360) : illusts[0] ? await squareFromData(illusts[0], 360, true) : null;
+        let saved; if (id) { saved = await api.save('noclock_menus', id, row); Object.assign(m, saved, { media: { photos: [...photos], illusts: [...illusts] } }); if (!DEMO) { delete m.photos; delete m.illusts; } }
+        else { row.author = S.me.id; if (DEMO) row.created_at = new Date().toISOString(); saved = await api.add('noclock_menus', row); saved.media = { photos: [...photos], illusts: [...illusts] }; if (!S.menus.includes(saved)) S.menus.push(saved); }
+        render(); toast(id ? '保存しました' : '投稿しました'); menuSheet(saved.id || id);
+        if (!id) FX.confetti(); } catch (e) { btn.disabled = false; btn.textContent = id ? '保存' : '投稿する'; fail(e); }
+    };
+    if ($('#del')) twoStepDelete($('#del'), async () => { await api.del('noclock_menus', id); S.menus = S.menus.filter(x => x.id !== id); closeSheet(); render(); toast('削除しました'); });
+  });
 }
 
 /* ---------- 部屋 ---------- */
@@ -1020,8 +1409,8 @@ function settingsView() {
     <label class="field"><span>新しいパスワード（8文字以上）</span><input type="password" id="mypw" autocomplete="new-password"></label>
     <label class="field"><span>もう一度</span><input type="password" id="mypw2" autocomplete="new-password"></label>
     <button class="btn ghost wide" id="mypwSave">パスワードを変更</button></div>
-  <div class="card"><h4>バックアップ</h4><div class="note" style="margin-top:0">ToDoと決めることをCSVファイルで書き出します。</div>
-    <div class="actions"><button class="btn ghost" id="csvT">ToDo</button><button class="btn ghost" id="csvD">決めること</button></div></div>
+  <div class="card"><h4>バックアップ</h4><div class="note" style="margin-top:0">ToDo・決めること・打ち合わせ（議事録）をCSVファイルで書き出します。</div>
+    <div class="actions"><button class="btn ghost" id="csvT">ToDo</button><button class="btn ghost" id="csvD">決めること</button><button class="btn ghost" id="csvM">打ち合わせ</button></div></div>
   <div class="card"><h4>ログイン中</h4><div style="display:flex;align-items:center;gap:10px">${avatar(S.me.id)}${esc(S.me.name)}<span class="role r-${esc(S.me.role)}">${esc(ROLES[S.me.role] || '')}</span></div>
     ${DEMO ? '<button class="btn danger wide" id="reset">お試しデータを最初に戻す</button>' : '<button class="btn ghost wide" id="logout">ログアウト</button>'}</div>`;
 }
@@ -1096,20 +1485,30 @@ function decSheet(id) {
     <h3>${id ? '決めることの詳細' : '決めることを追加'}</h3>
     <label class="field"><span>決めること</span><input id="g_title" value="${esc(d.title)}"></label>
     <div class="field"><span>状態</span>${seg('dst', DST, d.status)}</div>
+    <div class="field"><span>議論の資料</span>
+      ${d.discussion ? `<div class="disc" id="g_discView">${discHtml(d.discussion)}</div>` : '<div class="note" style="margin-top:0" id="g_discView">まだ資料はありません</div>'}
+      <textarea id="g_disc" class="hidden" style="margin-top:8px;min-height:220px" placeholder="【論点】&#10;【選択肢とメリット・デメリット】&#10;◆ 案A&#10;＋ よい点&#10;− 気になる点&#10;【判断のポイント】&#10;・">${esc(d.discussion || '')}</textarea>
+      <div class="disc-tools">${ro ? '' : `<button type="button" class="btn ghost sm" id="g_discEdit">${d.discussion ? '資料を編集' : '資料を書く'}</button>`}<button type="button" class="btn ghost sm" id="g_copy">共有用にコピー</button>${!ro && id && upcomingMeets()[0] ? '<button type="button" class="btn ghost sm" id="g_toMeet">次の打ち合わせの議題に入れる</button>' : ''}</div></div>
     <div class="row2"><label class="field"><span>決める期限</span><input type="date" id="g_due" value="${x ? iso(x) : ''}"></label>
       <label class="field"><span>分類</span>${sel('g_cat', DCATS, d.category)}</label></div>
     <label class="field"><span>決める人</span><input id="g_decider" value="${esc(d.decider)}"></label>
     <label class="field"><span>決定した内容</span><textarea id="g_result" placeholder="決まったらここに書いて、状態を「決定」に">${esc(d.result)}</textarea></label>
     <label class="field"><span>今の案・決まっていること</span><textarea id="g_plan">${esc(d.current_plan)}</textarea></label>
     <label class="field"><span>選択肢</span><textarea id="g_opt">${esc(d.options)}</textarea></label>
-    <label class="field"><span>判断のポイント・目安</span><textarea id="g_point">${esc(d.point)}</textarea></label>
+    <label class="field"><span>メモ・目安</span><textarea id="g_point">${esc(d.point)}</textarea></label>
     ${ro ? '<div class="lock">閲覧のみの権限なので、編集はできません</div>' : ''}
     <div class="actions"><button class="btn ghost" id="cancel">閉じる</button>${ro ? '' : '<button class="btn" id="save">保存</button>'}</div>
     ${id && can.del() ? `<div class="actions"><button class="btn danger" id="del">この項目を削除</button></div>` : ''}${id ? wholine(d) : ''}`, () => {
     bindSeg(); if (ro) lockSheet();
+    if ($('#g_discEdit')) $('#g_discEdit').onclick = () => { const ta = $('#g_disc'); ta.classList.remove('hidden'); $('#g_discEdit').classList.add('hidden'); $('#g_discView').classList.add('hidden');
+      ta.style.height = 'auto'; ta.style.height = Math.max(220, ta.scrollHeight + 4) + 'px'; ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.max(220, ta.scrollHeight + 4) + 'px'; }); ta.focus(); };
+    $('#g_copy').onclick = async () => { try { await navigator.clipboard.writeText(decText({ ...d, discussion: $('#g_disc').value })); toast('コピーしました'); } catch (e) { toast('コピーできませんでした'); } };
+    if ($('#g_toMeet')) $('#g_toMeet').onclick = async () => { const m = upcomingMeets()[0]; const line = `・${d.title}`;
+      if ((m.agenda || '').split('\n').includes(line)) { toast('すでに議題に入っています'); return; }
+      try { Object.assign(m, await api.save('noclock_meetings', m.id, { agenda: (m.agenda ? m.agenda.replace(/\s+$/, '') + '\n' : '') + line })); toast(`「${m.title}」の議題に入れました`); } catch (e) { fail(e); } };
     $('#cancel').onclick = closeSheet;
     if ($('#save')) $('#save').onclick = async () => {
-      const row = { title: $('#g_title').value.trim(), status: segVal('dst'), due_days: toDays($('#g_due').value), category: $('#g_cat').value,
+      const row = { title: $('#g_title').value.trim(), status: segVal('dst'), discussion: $('#g_disc').value, due_days: toDays($('#g_due').value), category: $('#g_cat').value,
         decider: $('#g_decider').value.trim(), result: $('#g_result').value, current_plan: $('#g_plan').value, options: $('#g_opt').value, point: $('#g_point').value };
       if (!row.title) { toast('決めることを入力してください'); return; }
       if (row.status === '決定' && d.status !== '決定') FX.confetti();
@@ -1253,6 +1652,16 @@ function bind() {
   const all = (sel, fn) => document.querySelectorAll(sel).forEach(el => el.addEventListener('click', e => fn(el, e)));
   all('[data-task]', el => taskSheet(+el.dataset.task));
   all('[data-dec]', el => decSheet(+el.dataset.dec));
+  all('[data-meet]', el => meetingSheet(+el.dataset.meet));
+  all('[data-menu]', el => menuSheet(+el.dataset.menu));
+  all('[data-mcat]', el => { S.mf.cat = el.dataset.mcat; render(); });
+  all('[data-mst]', el => { S.mf.st = el.dataset.mst; render(); });
+  on('#mMine', 'click', () => { S.mf.mine = !S.mf.mine; render(); });
+  on('#mSort', 'click', () => { S.mf.sort = S.mf.sort === 'like' ? 'new' : 'like'; render(); });
+  on('#menuAdd', 'click', () => menuEditSheet(null));
+  if ($('#mq')) { const q = $('#mq'); q.oninput = () => { S.mf.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; render(); const n = $('#mq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }, 350); }; }
+  all('[data-gomeet]', () => { S.sch = 'meet'; try { localStorage.setItem('noclock_sch', 'meet'); } catch (e) {} go('schedule'); });
+  on('#meetAdd', 'click', () => meetingSheet(null));
   all('[data-note]', el => noteSheet(+el.dataset.note));
   all('[data-room]', el => go('rooms', { room: el.dataset.room }));
   all('[data-door]', el => { if (el.classList.contains('open')) return; el.classList.add('open'); if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
@@ -1300,14 +1709,16 @@ function bind() {
     try { await api.changePassword(a); $('#mypw').value = $('#mypw2').value = ''; toast('パスワードを変更しました'); } catch (e) { toast('変更できませんでした：' + e.message); } });
   on('#csvT', 'click', () => download('N_oclock_ToDo.csv', csv([['フェーズ', 'やること', '状態', '着手', '期限', '分類', '小分類', '担当メンバー', '担当（役割）', 'メモ', '具体的にやること', '費用の目安', '注意'],
     ...S.tasks.map(t => [t.phase, t.title, t.status, fromDays(t.start_days) ? iso(fromDays(t.start_days)) : '', fromDays(t.due_days) ? iso(fromDays(t.due_days)) : '', t.category, t.sub, assignees(t).map(id => mem(id).name).join('・'), t.owner, t.memo, t.detail, t.cost, t.note])])));
-  on('#csvD', 'click', () => download('N_oclock_決めること.csv', csv([['分類', '決めること', '状態', '期限', '決める人', '決定した内容', '今の案', '選択肢', '判断のポイント'],
-    ...S.decisions.map(d => [d.category, d.title, d.status, fromDays(d.due_days) ? iso(fromDays(d.due_days)) : '', d.decider, d.result, d.current_plan, d.options, d.point])])));
+  on('#csvD', 'click', () => download('N_oclock_決めること.csv', csv([['分類', '決めること', '状態', '期限', '決める人', '決定した内容', '今の案', '選択肢', 'メモ・目安', '議論の資料'],
+    ...S.decisions.map(d => [d.category, d.title, d.status, fromDays(d.due_days) ? iso(fromDays(d.due_days)) : '', d.decider, d.result, d.current_plan, d.options, d.point, d.discussion])])));
+  on('#csvM', 'click', () => download('N_oclock_打ち合わせ.csv', csv([['日付', '開始', '終了', '名前', '状態', '場所', '参加', '議題', '議事録', '決まったこと', '次にやること'],
+    ...S.meetings.slice().sort((a, b) => mKey(a) < mKey(b) ? -1 : 1).map(m => [m.meet_date || '', m.start_time || '', m.end_time || '', m.title, m.status, m.place, (m.attendees || []).map(id => mem(id)?.name).filter(Boolean).join('・'), m.agenda, m.minutes, m.decided, m.next_actions])])));
   if (S.view === 'settings' && can.owner()) loadMembers();
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); });
 $('#meBtn').addEventListener('click', () => { S.roomTab = 'members'; go('rooms', { room: S.me.id }); });
 $('#gearBtn').addEventListener('click', () => go('settings'));
-$('#fab').addEventListener('click', () => S.view === 'tasks' ? taskSheet(null) : S.view === 'decisions' ? decSheet(null) : noteSheet(null));
+$('#fab').addEventListener('click', () => S.view === 'menu' ? menuEditSheet(null) : S.view === 'schedule' ? meetingSheet(null) : S.view === 'tasks' ? taskSheet(null) : S.view === 'decisions' ? decSheet(null) : noteSheet(null));
 
 
 
@@ -1352,9 +1763,9 @@ const FX = (() => {
   // [地の色, 流れる色, 差し色] を落ち着いたトーンで
   const PAL = {
     light: { home: ['#f6efe5', '#e4cdab', '#b9824e'], schedule: ['#f1f3f8', '#d3dbee', '#7787bd'], tasks: ['#f7eee2', '#e8cba3', '#bb7d43'],
-      decisions: ['#f0f5f0', '#cfe0d2', '#76a084'], rooms: ['#f8eff1', '#ebd0d7', '#b4707f'], settings: ['#f4eee7', '#dccbb6', '#97765a'], login: ['#1d130c', '#3a2618', '#b98a5a'] },
+      decisions: ['#f0f5f0', '#cfe0d2', '#76a084'], rooms: ['#f8eff1', '#ebd0d7', '#b4707f'], menu: ['#f8efe3', '#efcf9f', '#c47a33'], settings: ['#f4eee7', '#dccbb6', '#97765a'], login: ['#1d130c', '#3a2618', '#b98a5a'] },
     dark: { home: ['#14100c', '#30231a', '#a2733f'], schedule: ['#101218', '#1f2433', '#5d6d9c'], tasks: ['#15100b', '#2e2116', '#9a6c42'],
-      decisions: ['#0f1410', '#1d2a20', '#5f8a6c'], rooms: ['#161012', '#2e1f24', '#956373'], settings: ['#13100d', '#2a221b', '#86684d'], login: ['#100a06', '#2a1a0e', '#a8763f'] } };
+      decisions: ['#0f1410', '#1d2a20', '#5f8a6c'], rooms: ['#161012', '#2e1f24', '#956373'], menu: ['#16100a', '#332312', '#a8692c'], settings: ['#13100d', '#2a221b', '#86684d'], login: ['#100a06', '#2a1a0e', '#a8763f'] } };
   let T = null, R = null, scene, cam, bgMat, dust, raf = 0, ok = false, view = 'home', tgt = null, tx = 0, ty = 0, sx = 0, sy = 0, t0 = performance.now();
   const load = () => new Promise(res => { if (window.THREE) return res(window.THREE);
     const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; sc.async = true;
