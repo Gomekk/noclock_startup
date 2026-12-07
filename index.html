@@ -63,14 +63,16 @@ button{cursor:pointer}
 /* shell */
 header.top{position:sticky;top:0;z-index:10;background:var(--espresso);color:var(--cream);padding:calc(var(--safe-t) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
 @media (prefers-color-scheme: dark){ header.top{color:#fbefdf} }
-header.top .gear{margin-left:auto;width:40px;height:40px;border:0;background:none;color:rgba(251,239,223,.7);display:grid;place-items:center;padding:0}
+header.top #filesBtn{margin-left:auto}header.top #gearBtn{margin-left:0}
+header.top .gear{width:36px;height:40px;flex:0 0 auto;border:0;background:none;color:rgba(251,239,223,.7);display:grid;place-items:center;padding:0}
 header.top .gear svg{width:21px;height:21px;transition:transform .4s}
 header.top .gear:active svg{transform:rotate(60deg)}
 header.top .gear.on{color:#e3b26b}
-header.top .t{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;line-height:1;letter-spacing:.01em}
+header.top .t{white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;line-height:1;letter-spacing:.01em}
+@media (max-width:400px){header.top .t small{display:none}}
 header.top .t small{font:500 11px "Zen Kaku Gothic New";letter-spacing:.16em;opacity:.7;margin-left:8px}
-.me{margin-left:6px;display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;padding:2px}
-.me .nm{font-size:12px;opacity:.85;text-align:right;line-height:1.3}
+.me{margin-left:4px;flex:0 0 auto;display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;padding:2px}
+.me .nm{white-space:nowrap;font-size:12px;opacity:.85;text-align:right;line-height:1.3}
 .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px;flex:0 0 auto}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .av{overflow:hidden}
@@ -372,6 +374,41 @@ nav.tabs button.on svg{color:#fff;stroke:#fff}
 .disc li.con:before{content:"−";left:3px;color:var(--red);font-weight:700}
 .disc p{margin:2px 0}
 .disc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.donetag{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--greenbg);color:var(--green);white-space:nowrap}
+.donetag.late{background:var(--amberbg);color:var(--amber)}
+/* files */
+.b-files{--bg1:linear-gradient(135deg,#2f3e57,#5b7395 60%,#a9bbd3);--sh:#2f3e57}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:14px 0 4px;font-size:14px}
+.crumbs button{border:0;background:none;padding:4px 6px;border-radius:8px;color:var(--sub);font-weight:700}
+.crumbs button:last-child{color:var(--ink);background:var(--soft)}
+.crumbs i{font-style:normal;color:var(--sub)}
+.fbtns{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:8px}
+.fbtns .btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;font-size:13px;min-height:46px}
+.fbtns svg{width:17px;height:17px;flex:0 0 auto}
+.flist{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:10px;box-shadow:var(--shadow)}
+body.has3d .flist{background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.frow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 14px;color:inherit}
+.frow:last-child{border-bottom:0}
+.fic{flex:0 0 auto;width:40px;height:46px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--fc) 13%,var(--card));color:var(--fc);border:1px solid color-mix(in srgb,var(--fc) 30%,transparent)}
+.fic b{font-size:9.5px;letter-spacing:.02em}
+.fic svg{width:20px;height:20px}
+.fic.fold{--fc:#c8914a;width:42px;height:42px;border:0;background:none}.fic.fold svg{width:40px;height:40px}
+.fic.fold.sm{width:24px;height:24px}.fic.fold.sm svg{width:22px;height:22px}
+.fb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.fn{font-weight:700;font-size:15px;line-height:1.4;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;color:var(--sub)}
+.fw{background:var(--soft);border-radius:6px;padding:0 6px}
+.fnote{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{color:var(--sub);font-size:22px}
+.fhead{display:flex;gap:12px;align-items:flex-start}
+.fimg{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:14px;margin-top:12px;background:var(--soft)}
+.fmeta2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;font-size:13.5px}
+.fmeta2>div{background:var(--soft);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}.fmeta2 small{display:block;width:100%;font-size:11px;color:var(--sub)}
+.fbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.fbig .btn:only-child{grid-column:1/-1}
+.fpicks{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fpick{display:flex;align-items:center;gap:8px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 14px;font-size:14.5px;color:inherit}
+.fpick:last-child{border-bottom:0}.fpick.on{background:var(--soft);font-weight:700}
+.btn[disabled]{opacity:.45}
 /* menu */
 .b-menu{--bg1:linear-gradient(135deg,#7a3f12,#c8782e 60%,#f3c46b);--sh:#7a3f12}
 .av.xs{width:20px;height:20px;font-size:10px}
@@ -536,7 +573,7 @@ body.has3d .mt{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit
 
 <section id="app" class="hidden">
   <header class="top"><span class="t">N o'clock<small>開業準備</small></span>
-    <svg class="drip" viewBox="0 0 390 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h390v3H0z"/><path class="d" d="M38 2c0 0-5 0-5 5a5 5 0 0 0 10 0c0-5-5-5-5-5z"/><path class="d" d="M120 2c0 0-4 0-4 4a4 4 0 0 0 8 0c0-4-4-4-4-4z"/><path class="d" d="M248 2c0 0-6 0-6 6a6 6 0 0 0 12 0c0-6-6-6-6-6z"/><path class="d" d="M330 2c0 0-4 0-4 4a4 4 0 0 0 8 0c0-4-4-4-4-4z"/></svg><button class="gear" id="gearBtn" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="me" id="meBtn" aria-label="自分の部屋"><span class="nm" id="meName"></span><span class="av" id="meAv"></span></button></header>
+    <svg class="drip" viewBox="0 0 390 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h390v3H0z"/><path class="d" d="M38 2c0 0-5 0-5 5a5 5 0 0 0 10 0c0-5-5-5-5-5z"/><path class="d" d="M120 2c0 0-4 0-4 4a4 4 0 0 0 8 0c0-4-4-4-4-4z"/><path class="d" d="M248 2c0 0-6 0-6 6a6 6 0 0 0 12 0c0-6-6-6-6-6z"/><path class="d" d="M330 2c0 0-4 0-4 4a4 4 0 0 0 8 0c0-4-4-4-4-4z"/></svg><button class="gear" id="filesBtn" aria-label="共有フォルダ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a1.5 1.5 0 0 1 1.5-1.5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 9.2v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/></svg></button><button class="gear" id="gearBtn" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="me" id="meBtn" aria-label="自分の部屋"><span class="nm" id="meName"></span><span class="av" id="meAv"></span></button></header>
   <div class="demo hidden" id="demoBar">お試しモード：データはこの端末の中だけに保存されます</div>
   <main id="view"></main>
   <button class="fab hidden" id="fab" aria-label="追加"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -593,7 +630,7 @@ const DAYS = ['月','火','水','木','金','土','日'];
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const S = { tasks: [], decisions: [], meetings: [], menus: [], menuComments: [], menuLikes: [], mf: { cat: '', st: '', mine: false, sort: 'new', q: '' }, members: [], rooms: [], notes: [], shifts: [], shiftId: null, shiftDay: 0, duties: DEFAULT_DUTIES.slice(), openDate: '2029-04-01', me: null, view: 'home', roomId: null,
+const S = { tasks: [], decisions: [], meetings: [], folders: [], files: [], folderId: null, fq: '', fsort: 'new', menus: [], menuComments: [], menuLikes: [], mf: { cat: '', st: '', mine: false, sort: 'new', q: '' }, members: [], rooms: [], notes: [], shifts: [], shiftId: null, shiftDay: 0, duties: DEFAULT_DUTIES.slice(), openDate: '2029-04-01', me: null, view: 'home', roomId: null,
   f: { phase: '', cat: '', sub: '', status: 'open', q: '', member: '', group: 'phase' }, df: { cat: '', status: 'open', q: '' }, sch: 'gantt', openPh: {} };
 try { Object.assign(S.f, JSON.parse(localStorage.getItem('noclock_f2') || '{}'), { q: '' }); } catch (e) {}
 try { S.sch = localStorage.getItem('noclock_sch') || 'gantt'; if (S.sch === 'shift') { S.sch = 'gantt'; S.roomTab = 'shift'; } S.roomTab = S.roomTab || localStorage.getItem('noclock_rt') || 'members'; } catch (e) {}
@@ -617,6 +654,8 @@ const fmtS = d => d ? `${d.getMonth() + 1}/${d.getDate()}` : '—';
 const ym = d => `${d.getFullYear()}年${d.getMonth() + 1}月`;
 const dueClass = (d, done) => { if (!d || done) return ''; const diff = (d - today()) / DAY; return diff < 0 ? 'over' : diff <= 30 ? 'soon' : ''; };
 const isDone = t => t.status === '完了' || t.status === '不要';
+const doneTag = t => { const dd = parse(t.done_date), due = fromDays(t.due_days), late = due && dd > due ? Math.round((dd - due) / DAY) : 0;
+  return `<span class="donetag ${late ? 'late' : ''}">完了 ${fmtS(dd)}${late ? `（${late}日遅れ）` : ''}</span>`; };
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
 /* ---------- メンバー ---------- */
@@ -643,7 +682,7 @@ if (!DEMO) {
   api.me = async () => { const u = (await sb.auth.getUser()).data.user; if (!u) return null;
     const r = await sb.from('noclock_members').select('user_id,name,role').eq('user_id', u.id).maybeSingle(); return r.data ? { ...r.data, id: u.id } : null; };
   api.loadAll = async () => {
-    const [t, d, s, m, r, n, sh, mt, mn, mc, ml] = await Promise.all([
+    const [t, d, s, m, r, n, sh, mt, mn, mc, ml, fo, fi] = await Promise.all([
       sb.from('noclock_tasks').select('*').order('sort').order('id'),
       sb.from('noclock_decisions').select('*').order('sort').order('id'),
       sb.from('noclock_settings').select('*'),
@@ -654,11 +693,14 @@ if (!DEMO) {
       sb.from('noclock_meetings').select('*').order('meet_date').order('start_time'),
       sb.from('noclock_menus').select('id,name,category,status,price,cost,description,ingredients,steps,allergens,slots,note,author,thumb,created_at,updated_at,updated_by').order('created_at', { ascending: false }),
       sb.from('noclock_menu_comments').select('*').order('created_at'),
-      sb.from('noclock_menu_likes').select('*')]);
+      sb.from('noclock_menu_likes').select('*'),
+      sb.from('noclock_folders').select('*').order('id'),
+      sb.from('noclock_files').select('*').order('created_at', { ascending: false })]);
     S.tasks = chk(t); S.decisions = chk(d); S.members = chk(m) || [];
     S.rooms = r.error ? [] : r.data; S.notes = n.error ? [] : n.data; S.shifts = sh.error ? [] : sh.data; S.meetings = mt.error ? [] : mt.data;
     { const old = new Map(S.menus.map(x => [x.id, x])); S.menus = mn.error ? [] : mn.data.map(x => { const o = old.get(x.id); return o && o.media && o.updated_at === x.updated_at ? { ...x, media: o.media } : x; }); }
     S.menuComments = mc.error ? [] : mc.data; S.menuLikes = ml.error ? [] : ml.data;
+    S.folders = fo.error ? [] : fo.data; S.files = fi.error ? [] : fi.data;
     const st = chk(s) || [];
     const od = st.find(x => x.key === 'open_date'); if (od && od.value) S.openDate = od.value;
     const du = st.find(x => x.key === 'duties'); if (du && du.value) { try { S.duties = JSON.parse(du.value); } catch (e) {} }
@@ -682,7 +724,7 @@ if (!DEMO) {
   api.changePassword = async pw => { const r = await sb.auth.updateUser({ password: pw }); if (r.error) throw r.error; };
   api.live = () => { let t = null; const again = () => { clearTimeout(t); t = setTimeout(async () => { try { await api.loadAll(); if (!$('.veil')) render(); } catch (e) {} }, 500); };
     const ch = sb.channel('noclock');
-    ['noclock_tasks', 'noclock_decisions', 'noclock_settings', 'noclock_rooms', 'noclock_notes', 'noclock_shifts', 'noclock_meetings', 'noclock_menus', 'noclock_menu_comments', 'noclock_menu_likes'].forEach(tb => ch.on('postgres_changes', { event: '*', schema: 'public', table: tb }, again));
+    ['noclock_tasks', 'noclock_decisions', 'noclock_settings', 'noclock_rooms', 'noclock_notes', 'noclock_shifts', 'noclock_meetings', 'noclock_menus', 'noclock_menu_comments', 'noclock_menu_likes', 'noclock_folders', 'noclock_files'].forEach(tb => ch.on('postgres_changes', { event: '*', schema: 'public', table: tb }, again));
     ch.on('postgres_changes', { event: '*', schema: 'public', table: 'noclock_members' }, async () => { const m = await api.me(); if (!m) { await api.logout(); location.reload(); return; } S.me = m; setHeader(); again(); });
     ch.subscribe();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); }); };
@@ -696,7 +738,7 @@ if (!DEMO) {
     notes: [{ id: 1, user_id: 'u1', title: '次の会議で話すこと', body: '・出資額の割り振り\n・法人か個人か\n・物件の第二候補', color: '#fbecd5', pinned: true, shared: true, updated_at: new Date().toISOString() },
       { id: 2, user_id: 'u1', title: '自分用メモ', body: 'キャラメルの焦がし温度は178℃が好み', color: '#fffdf9', pinned: false, shared: false, updated_at: new Date().toISOString() }],
     tasks: [
-    { id: 1, sort: 1, phase: PHASES[0], title: '共有フォルダと議事録の置き場を作る', status: '完了', start_days: 852, due_days: 830, owner: '代表者', category: '人・チーム', sub: 'メンバー・体制', assignees: ['u1'], detail: 'Googleドライブなどにフォルダを作る', cost: '0円', note: '', memo: '' },
+    { id: 1, sort: 1, phase: PHASES[0], title: '共有フォルダと議事録の置き場を作る', status: '完了', done_date: iso(new Date(Date.now() - 5 * 864e5)), start_days: 852, due_days: 830, owner: '代表者', category: '人・チーム', sub: 'メンバー・体制', assignees: ['u1'], detail: 'Googleドライブなどにフォルダを作る', cost: '0円', note: '', memo: '' },
     { id: 2, sort: 2, phase: PHASES[0], title: '出資額と毎月の積立額を決める', status: '進行中', start_days: 852, due_days: 820, owner: '全員', category: 'お金', sub: '資金・融資', assignees: ['u1', 'u2'], detail: '自己資金1,000万円をメンバーごとに割り振る', cost: '0円', note: '', memo: '次の会議で決める' },
     { id: 3, sort: 3, phase: PHASES[0], title: '食品衛生責任者の資格を取る', status: '未着手', start_days: 852, due_days: 700, owner: '代表者・チーフ', category: '手続き・許可', sub: '保健所・衛生', assignees: [], detail: '養成講習会（1日）を受ける', cost: '約1.2万円／人', note: '', memo: '' },
     { id: 4, sort: 4, phase: PHASES[1], title: '飲食店で働いて現場を覚える', status: '未着手', start_days: 730, due_days: 365, owner: '全員', category: '人・チーム', sub: '修業・研修', assignees: [], detail: '繁盛店で週2〜3回働く', cost: '', note: '', memo: '' },
@@ -715,8 +757,10 @@ if (!DEMO) {
   const DEMO_DISC = {"法人にするか個人事業にするか": "【論点】\n仲間でお金を出し合ってお店をやるので、「誰がいくら出して、誰がどれだけ口を出せて、儲かったらどう分けるか」を形にできる器が要る。その器をどれにするか。\n\n【選択肢とメリット・デメリット】\n◆ 株式会社\n＋ 出資額に応じて「株」を持てるので、出資と発言権の関係がはっきりする\n＋ 世間の信用が高く、物件・取引先・採用・融資で話が通りやすい\n＋ 将来、新しい出資者を入れたり、2号店で資金を集めたりしやすい\n− 設立費が高い（電子定款で約20万円〜、紙だと約24万円〜）\n− 決算公告などの手続きが合同会社より少し多い\n◆ 合同会社\n＋ 設立費が安い（電子定款で約6万円〜）。定款の認証も要らない\n＋ 利益の分け方を、出資の割合と関係なく定款で自由に決められる\n− 出資者（社員）全員が原則として経営に関わる形なので、意見が割れると止まりやすい\n− 一般の人や取引先にはまだ「株式会社より小さい」印象を持たれることがある\n◆ 個人事業で始めて、あとで法人化\n＋ 始めるのが一番かんたんで安い\n− 名義は代表1人になるので、仲間の出資を「持ち分」として残せない（出資ではなく貸し借り扱いになりやすい）\n− 法人化の時に、契約・許可・口座などを全部名義変更し直す手間がかかる\n\n【判断のポイント】\n・6人前後で出資し合う前提なら、個人事業は現実的ではない（出資の証が残らない）\n・「将来、外から出資を受ける・2号店を出す」なら株式会社が素直\n・「仲間内だけでずっとやる・費用を抑えたい」なら合同会社もあり\n・社会保険は法人なら1人でも加入が必要。社員の安心にはつながるが、会社負担（給与の約15%）がかかる\n\n【決める前に調べること】\n・税理士の無料相談で、株式会社と合同会社の「設立費＋毎年の手間・費用」を比べてもらう\n・公庫・東京都の制度融資で、法人と個人で条件に差があるか聞く\n・資本金をいくらにするか（資本金1,000万円以上だと最初から消費税の課税事業者になるので、それ未満が一般的）\n\n【みんなで話したい問い】\n・出資した人は、全員「経営者」として決定に関わりたいか、それとも「出資して働く人」でいたいか\n・10年後、このお店をどこまで大きくしたいか（1店舗でずっと／数店舗／会社として育てる）\n\n【決めないとどうなる】\n・出資額や持ち分、代表者、融資の申込、物件の契約名義がすべてこれに左右される。最初に決めるべき項目", "自己資金の総額": "【決めたこと】\n1,000万円（必要資金3,000万円の約33%）。2026/12/2決定。\n\n【この決定の理由】\n・必要資金の3割以上の自己資金があると、融資の審査で「本気度」と「返済力」が評価されやすい\n・借入を減らすことで、毎月の返済を軽くできる\n\n【もう一度確かめたいこと】\n・誰が、いつまでに、いくら出すか（「各メンバーの出資額と株の持ち分」と合わせる）\n・その1,000万円は「自分で貯めたお金」と説明できるか（通帳で、毎月コツコツ貯めた記録があると強い。一時的に借りて見せるお金は、審査でマイナスになる）\n・親や家族からの援助を入れる場合は、贈与か貸付かをはっきりさせる（贈与なら贈与税の確認も）\n\n【見直すきっかけ】\n・物件がスケルトンになり、必要資金が増えた時（約400万円増）\n・メンバーの増減で、出資の額が変わる時", "定休日": "【論点】\nお店を毎日開けるか、週1日休むか。\n\n【選択肢とメリット・デメリット】\n◆ 無休（年中無休）\n＋ 「いつ行っても開いている」安心感。売上の機会が最大\n＋ 年365日営業で、年の売上は週1日休みより約16%多くなる計算\n− 6人のシフトで回すのはほぼ限界。誰かが休むと崩れる\n− まとめて清掃・修理・試作・研修をする日が取れない\n◆ 週1日休み（計画は年300日営業）\n＋ 全員がそろう日を作れる（ミーティング、試作、大掃除、研修）\n＋ 働く人の体と気持ちが続きやすい\n− その曜日に来たお客さんを逃す。「何曜日休みだっけ」と思われる\n◆ 月に数日だけ休む（不定休）\n＋ 柔軟に休める\n− お客さんに分かりにくい。SNSでの告知が必須\n\n【判断のポイント】\n・休むなら、一番売上の少ない曜日（オフィス街なら日曜、繁華街なら月〜火曜が多い）\n・開業直後は週1日休みで始めて、人が増えたら無休にする手もある\n・「部屋」タブのシフトお試しで、無休と週1休みの両方を6人で組んでみると比べやすい\n\n【みんなで話したい問い】\n・自分は週に何日、何時間なら無理なく働けるか"};
   D.decisions.forEach(x => { if (!x.discussion && DEMO_DISC[x.title]) x.discussion = DEMO_DISC[x.title]; });
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
-  const T = { noclock_tasks: 'tasks', noclock_decisions: 'decisions', noclock_notes: 'notes', noclock_shifts: 'shifts', noclock_meetings: 'meetings', noclock_menus: 'menus' };
+  const T = { noclock_tasks: 'tasks', noclock_decisions: 'decisions', noclock_notes: 'notes', noclock_shifts: 'shifts', noclock_meetings: 'meetings', noclock_menus: 'menus', noclock_folders: 'folders', noclock_files: 'files' };
   if (!D.shifts) D.shifts = [];
+  if (!D.folders) { const now = new Date().toISOString(); D.folders = ['事業計画書', 'お金・融資', '物件', 'メニュー・レシピ', 'デザイン・ロゴ', '契約・届出', '議事録・資料', 'その他'].map((name, i) => ({ id: i + 1, name, parent_id: null, created_by: null, created_at: now }));
+    D.files = [{ id: 1, folder_id: 1, kind: 'link', name: '事業計画書（最新版）', url: 'https://example.com/', note: '12/6版。数字は仮', uploaded_by: 'u1', created_at: now }]; }
   if (!D.menus) { const now = Date.now(), ago = h => new Date(now - h * 3600e3).toISOString();
     D.menus = [{ id: 1, name: '焦がしキャラメルラテ', category: 'ドリンク', status: '試作中', price: 780, cost: 165, slots: ['朝', '昼', '夜', '持ち帰り'], allergens: ['乳'], author: 'u2',
       description: '178℃まで焦がしたキャラメルソースに、ほんのり塩。苦味と甘さのバランスを大事にした看板ドリンク', ingredients: 'エスプレッソ 30ml\n牛乳 180ml\n焦がしキャラメルソース 20g\n塩 ひとつまみ', steps: '1. カップにソースと塩を入れる\n2. エスプレッソを注いで混ぜる\n3. スチームミルクを注ぎ、ソースで線を描く', note: '焦がしが強いと苦味が勝つ。175〜180℃で比べたい', thumb: null, photos: [], created_at: ago(30), updated_at: ago(30), updated_by: 'チーフ（例）' },
@@ -729,7 +773,7 @@ if (!DEMO) {
       { id: 2, title: '第2回 お金と物件', meet_date: f(5), start_time: '19:00', end_time: '20:30', place: '新宿のカフェ', status: '予定', attendees: ['u1', 'u2'], agenda: '・出資額のすり合わせ\n・物件エリアを決める', minutes: '', decided: '', next_actions: '', updated_at: new Date().toISOString() }]; }
   api.session = async () => true; api.login = async () => {}; api.logout = async () => {};
   api.me = async () => { const m = D.members[0]; return { ...m, id: m.user_id }; };
-  api.loadAll = async () => { S.tasks = D.tasks; S.decisions = D.decisions; S.openDate = D.openDate; S.members = D.members; S.rooms = D.rooms; S.notes = D.notes.filter(n => n.user_id === 'u1' || n.shared); S.duties = D.duties; S.shifts = D.shifts; S.meetings = D.meetings; S.menus = D.menus; S.menuComments = D.menuComments; S.menuLikes = D.menuLikes; };
+  api.loadAll = async () => { S.tasks = D.tasks; S.decisions = D.decisions; S.openDate = D.openDate; S.members = D.members; S.rooms = D.rooms; S.notes = D.notes.filter(n => n.user_id === 'u1' || n.shared); S.duties = D.duties; S.shifts = D.shifts; S.meetings = D.meetings; S.menus = D.menus; S.menuComments = D.menuComments; S.menuLikes = D.menuLikes; S.folders = D.folders; S.files = D.files; };
   api.save = async (table, id, patch) => { const r = D[T[table]].find(x => x.id === id); Object.assign(r, patch, { updated_at: new Date().toISOString() }, table !== 'noclock_notes' ? { updated_by: S.me.name } : {}); store(); return r; };
   api.add = async (table, row) => { const arr = D[T[table]]; row.id = Math.max(0, ...arr.map(x => x.id)) + 1; row.updated_at = new Date().toISOString(); if (table === 'noclock_notes') row.user_id = 'u1'; else row.updated_by = S.me.name; arr.push(row); store(); return row; };
   api.del = async (table, id) => { D[T[table]] = D[T[table]].filter(x => x.id !== id); store(); await api.loadAll(); };
@@ -763,12 +807,12 @@ const avs = t => { const a = assignees(t); return a.length ? `<span class="avs">
 const ringSvg = (p, color) => { const r = 22, c = 2 * Math.PI * r; return `<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="28" cy="28" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c * p / 100} ${c}" transform="rotate(-90 28 28)"/><text x="28" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${p}%</text></svg>`; };
 
 function go(v, opts = {}) { S.view = v; if (v !== 'rooms') S.roomId = null; if (opts.room !== undefined) S.roomId = opts.room;
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#gearBtn')?.classList.toggle('on', v === 'settings'); render(); window.scrollTo(0, 0); }
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#gearBtn')?.classList.toggle('on', v === 'settings'); $('#filesBtn')?.classList.toggle('on', v === 'files'); render(); window.scrollTo(0, 0); }
 
 function render() {
   const v = S.view;
   $('#fab').classList.toggle('hidden', !(v === 'menu' || ((v === 'tasks' || v === 'decisions' || (v === 'schedule' && S.sch === 'meet')) && can.edit()) || (v === 'rooms' && S.roomId === S.me.id)));
-  $('#view').innerHTML = v === 'home' ? home() : v === 'schedule' ? schedule() : v === 'tasks' ? tasksView() : v === 'decisions' ? decView() : v === 'menu' ? menuView() : v === 'rooms' ? (S.roomId ? roomView(S.roomId) : roomsView()) : settingsView();
+  $('#view').innerHTML = v === 'home' ? home() : v === 'schedule' ? schedule() : v === 'tasks' ? tasksView() : v === 'decisions' ? decView() : v === 'menu' ? menuView() : v === 'files' ? filesView() : v === 'rooms' ? (S.roomId ? roomView(S.roomId) : roomsView()) : settingsView();
   bind();
   FX.theme(v);
   if (v === 'home') FX.countUp();
@@ -781,6 +825,7 @@ const BI = {
   dec: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v46M18 56h28M12 18h40"/><path d="M16 18 8 36a8 8 0 0 0 16 0zM48 18l-8 18a8 8 0 0 0 16 0z" fill="rgba(255,255,255,.18)"/><circle cx="32" cy="10" r="3" fill="#fff"/></svg>',
   sch: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="8" y="12" width="48" height="44" rx="8" fill="rgba(255,255,255,.18)"/><path d="M8 24h48M20 6v10M44 6v10"/><path d="M16 34h14M22 42h18M30 50h14" stroke-width="5"/></svg>',
   room: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30 32 10l24 20v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="rgba(255,255,255,.18)"/><circle cx="32" cy="34" r="6"/><path d="M22 52c2-6 6-9 10-9s8 3 10 9"/></svg>',
+  files: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M8 18a4 4 0 0 1 4-4h12l5 6h23a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="rgba(255,255,255,.18)"/><path d="M8 28h48"/></svg>',
   menu: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 26h32v12a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z" fill="rgba(255,255,255,.18)"/><path d="M44 30h4a6.5 6.5 0 0 1 0 13h-5M22 10c-2 3 2 5 0 9M30 8c-2 3 2 5 0 9M38 10c-2 3 2 5 0 9"/></svg>',
   set: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="32" r="9" fill="rgba(255,255,255,.18)"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/></svg>' };
 const banner = (cls, ic, title, sub, num, unit, p) => `<div class="banner ${cls}"><span class="bi">${BI[ic]}</span><div class="bt">${title}</div><div class="bs">${sub}</div>
@@ -818,6 +863,8 @@ function home() {
     <div class="ring">${ringSvg(pct(done, all), '#c8782e')}<div><div class="k">ToDo</div><div class="v">${done}<small> / ${all}</small></div></div></div>
     <div class="ring">${ringSvg(pct(dd, dall), '#2f7d52')}<div><div class="k">決めること</div><div class="v">${dd}<small> / ${dall}</small></div></div></div>
   </div>
+  <h2 class="sec">共有フォルダ<button class="more" data-gofiles="1">開く</button></h2>
+  <div class="flist">${S.files.slice().sort((x, y) => x.created_at < y.created_at ? 1 : -1).slice(0, 3).map(f => `<button class="frow" data-file="${f.id}">${fileIcon(f)}<span class="fb"><span class="fn">${esc(f.name)}</span><span class="fm"><span>${esc(folderPath(f.folder_id).map(x => x.name).join(' / ') || '共有フォルダ')}</span><span>${new Date(f.created_at).toLocaleDateString('ja-JP')}</span></span></span></button>`).join('') || '<button class="frow" data-gofiles="1"><span class="fic fold">' + FOLDER_IC + '</span><span class="fb"><span class="fn">ファイルを置いてみよう</span><span class="fm">事業計画書や資料をみんなで共有</span></span><span class="chev">›</span></button>'}</div>
   ${nextMeet ? `<h2 class="sec">次の打ち合わせ<button class="more" data-gomeet="1">すべて</button></h2>${meetCard(nextMeet, true)}` : ''}
   ${mine.length ? `<h2 class="sec">自分の担当<span class="c">期限の近い順</span><button class="more" data-gomine="1">すべて</button></h2><ul class="mini">${mine.map(li).join('')}</ul>` : ''}
   <h2 class="sec">30日以内が期限<span class="c">${soon.length}件</span></h2>
@@ -1151,7 +1198,7 @@ function tasksView() {
       html += `<div class="item ${done ? 'done' : ''}" style="--cc:${cc.c}">
         <div class="ttl" data-task="${t.id}">${esc(t.title)}</div>
         ${can.edit() ? `<button class="pill s-${esc(t.status)}" data-cycle="${t.id}">${esc(t.status)}</button>` : `<span class="pill s-${esc(t.status)}" data-task="${t.id}">${esc(t.status)}</span>`}
-        <div class="meta" data-task="${t.id}"><span class="due ${dueClass(d, done)}">${d ? fmt(d) : '期限なし'}</span>${catTag(t)}${avs(t) || (t.owner ? `<span>${esc(t.owner)}</span>` : '')}</div>
+        <div class="meta" data-task="${t.id}"><span class="due ${dueClass(d, done)}">${d ? fmt(d) : '期限なし'}</span>${t.status === '完了' && t.done_date ? doneTag(t) : ''}${catTag(t)}${avs(t) || (t.owner ? `<span>${esc(t.owner)}</span>` : '')}</div>
         ${t.memo ? `<div class="memo" data-task="${t.id}">${esc(t.memo)}</div>` : ''}</div>`;
     }
     html += '</div>';
@@ -1358,6 +1405,168 @@ async function menuEditSheet(id) {
   });
 }
 
+/* ---------- 共有フォルダ ---------- */
+const BUCKET = 'noclock-files', MAXMB = 50;
+const FOLDER_IC = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>';
+const canEditFile = f => f && (f.uploaded_by === S.me.id || can.edit());
+const canDelFile = f => f && (f.uploaded_by === S.me.id || can.del());
+const canEditFolder = f => f && (f.created_by === S.me.id || can.edit());
+const canDelFolder = f => f && (f.created_by === S.me.id || can.del());
+const fsize = n => n == null ? '' : n < 1024 ? n + 'B' : n < 1048576 ? Math.round(n / 1024) + 'KB' : (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + 'MB';
+function ftype(f) {
+  if (f.kind === 'link') return { k: 'リンク', c: '#4f6fa8', t: 'URL' };
+  const n = (f.name || '').toLowerCase(), m = f.mime || '', ext = n.includes('.') ? n.split('.').pop() : '';
+  if (m === 'application/pdf' || ext === 'pdf') return { k: 'PDF', c: '#c0392b', t: 'PDF' };
+  if (/^(xlsx?|csv|numbers)$/.test(ext) || m.includes('sheet') || m.includes('excel')) return { k: '表', c: '#2f7d52', t: ext === 'numbers' ? 'NUM' : ext === 'csv' ? 'CSV' : 'XLS' };
+  if (/^(docx?|pages|txt|md|rtf)$/.test(ext) || m.includes('word')) return { k: '文書', c: '#2f5fa8', t: ext === 'pages' ? 'PAGES' : /^(txt|md)$/.test(ext) ? 'TXT' : 'DOC' };
+  if (/^(pptx?|key)$/.test(ext) || m.includes('presentation')) return { k: 'スライド', c: '#c8692c', t: ext === 'key' ? 'KEY' : 'PPT' };
+  if (m.startsWith('image/') || /^(jpe?g|png|gif|webp|heic|svg)$/.test(ext)) return { k: '画像', c: '#8a3f8f', t: 'IMG', img: true };
+  if (m.startsWith('video/') || /^(mp4|mov|m4v)$/.test(ext)) return { k: '動画', c: '#6b4a2e', t: 'MOV' };
+  if (m.startsWith('audio/') || /^(mp3|m4a|wav)$/.test(ext)) return { k: '音声', c: '#1f7f86', t: 'AUD' };
+  if (/^(zip)$/.test(ext)) return { k: '圧縮', c: '#7a6a58', t: 'ZIP' };
+  return { k: 'ファイル', c: '#7a6a58', t: (ext || 'FILE').slice(0, 4).toUpperCase() };
+}
+const fileIcon = f => { const t = ftype(f); return `<span class="fic" style="--fc:${t.c}">${f.kind === 'link' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>' : `<b>${esc(t.t)}</b>`}</span>`; };
+const folderOf = id => S.folders.find(f => f.id === id);
+const folderPath = id => { const out = []; let f = folderOf(id), guard = 0; while (f && guard++ < 30) { out.unshift(f); f = folderOf(f.parent_id); } return out; };
+const childFolders = id => S.folders.filter(f => (f.parent_id ?? null) === (id ?? null)).sort((a, b) => a.id - b.id);
+const filesIn = id => S.files.filter(f => (f.folder_id ?? null) === (id ?? null));
+const countDeep = id => { let n = filesIn(id).length; childFolders(id).forEach(c => n += countDeep(c.id)); return n; };
+const descendants = id => { const out = []; childFolders(id).forEach(c => { out.push(c.id); out.push(...descendants(c.id)); }); return out; };
+function filesView() {
+  const fid = S.folderId ?? null, q = (S.fq || '').trim(), path = folderPath(fid), here = folderOf(fid);
+  const sortF = list => list.slice().sort(S.fsort === 'name' ? (a, b) => a.name.localeCompare(b.name, 'ja') : (a, b) => a.created_at < b.created_at ? 1 : -1);
+  const files = q ? sortF(S.files.filter(f => [f.name, f.note].join(' ').toLowerCase().includes(q.toLowerCase()))) : sortF(filesIn(fid));
+  const folders = q ? S.folders.filter(f => f.name.toLowerCase().includes(q.toLowerCase())) : childFolders(fid);
+  const row = f => { const t = ftype(f), where = q ? (folderPath(f.folder_id).map(x => x.name).join(' / ') || '共有フォルダ') : '';
+    return `<button class="frow" data-file="${f.id}">${fileIcon(f)}<span class="fb"><span class="fn">${esc(f.name)}</span>
+      <span class="fm">${avatar(f.uploaded_by, 'xs')}<span>${esc(mem(f.uploaded_by)?.name || '')}</span><span>${new Date(f.created_at).toLocaleDateString('ja-JP')}</span>${f.size ? `<span>${fsize(f.size)}</span>` : ''}${where ? `<span class="fw">${esc(where)}</span>` : ''}</span>
+      ${f.note ? `<span class="fnote">${esc(f.note)}</span>` : ''}</span></button>`; };
+  return `${banner('b-files', 'files', '共有フォルダ', '事業計画書や資料を、みんなで置いておく場所', S.files.length, '個のファイル', null)}
+    <div class="crumbs"><button data-folder="">共有フォルダ</button>${path.map(f => `<i>›</i><button data-folder="${f.id}">${esc(f.name)}</button>`).join('')}</div>
+    <div class="fbtns"><button class="btn" id="fUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>アップロード</button>
+      <button class="btn ghost" id="fNew">${FOLDER_IC}新しいフォルダ</button><button class="btn ghost" id="fLink">リンクを追加</button></div>
+    <input type="file" id="fInput" multiple class="hidden">
+    <div class="toolbar"><input class="search" id="fq" placeholder="すべてのフォルダからさがす" value="${esc(S.fq || '')}">
+      <div class="chips"><button class="chip ${S.fsort !== 'name' ? 'on' : ''}" data-fsort="new">新しい順</button><button class="chip ${S.fsort === 'name' ? 'on' : ''}" data-fsort="name">名前順</button>
+      ${here && !q && (canEditFolder(here) || canDelFolder(here)) ? `<button class="chip" id="fEditHere">このフォルダを編集</button>` : ''}</div></div>
+    ${q ? `<div class="count">「${esc(q)}」の検索結果 ${folders.length + files.length}件</div>` : ''}
+    ${folders.length ? `<div class="flist">${folders.map(f => `<button class="frow folder" data-folder="${f.id}"><span class="fic fold">${FOLDER_IC}</span><span class="fb"><span class="fn">${esc(f.name)}</span><span class="fm"><span>${childFolders(f.id).length ? `フォルダ ${childFolders(f.id).length}・` : ''}ファイル ${countDeep(f.id)}</span></span></span><span class="chev">›</span></button>`).join('')}</div>` : ''}
+    ${files.length ? `<div class="flist">${files.map(row).join('')}</div>` : ''}
+    ${!folders.length && !files.length ? `<div class="empty">${q ? '見つかりませんでした' : 'まだ何もありません。「アップロード」から追加しよう'}</div>` : ''}
+    <div class="note" style="margin-top:14px">1ファイル${MAXMB}MBまで。Googleドライブなどにある大きなファイルは「リンクを追加」で置いておけます。</div>`;
+}
+async function fileUrl(f, download) {
+  if (f.kind === 'link') return f.url;
+  if (DEMO) return DEMO_BLOBS.get(f.id) || null;
+  const r = await sb.storage.from(BUCKET).createSignedUrl(f.path, 600, download ? { download: f.name } : undefined);
+  if (r.error) throw r.error; return r.data.signedUrl;
+}
+const DEMO_BLOBS = new Map();
+async function openFile(f, download) {
+  const w = window.open('', '_blank');
+  try { const url = await fileUrl(f, download); if (!url) { if (w) w.close(); toast('お試しモードでは、ファイルの中身は保存されません'); return; }
+    if (w) w.location.href = url; else location.href = url; }
+  catch (e) { if (w) w.close(); fail(e); }
+}
+async function uploadFiles(fileList) {
+  const list = [...fileList], fid = S.folderId ?? null; if (!list.length) return;
+  const big = list.filter(f => f.size > MAXMB * 1048576); if (big.length) toast(`${MAXMB}MBを超えるファイルは上げられません（${big.map(f => f.name).join('、')}）`);
+  const ok = list.filter(f => f.size <= MAXMB * 1048576); let n = 0;
+  for (const file of ok) {
+    n++; toast(`アップロード中…（${n}/${ok.length}）${file.name}`);
+    const ext = (file.name.includes('.') ? file.name.split('.').pop() : 'bin').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8) || 'bin';
+    const path = `${fid ?? 'top'}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    try {
+      if (!DEMO) { const r = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type || 'application/octet-stream', upsert: false }); if (r.error) throw r.error; }
+      const row = { folder_id: fid, kind: 'file', name: file.name, path, size: file.size, mime: file.type || null, uploaded_by: S.me.id };
+      if (DEMO) row.created_at = new Date().toISOString();
+      let saved;
+      try { saved = await api.add('noclock_files', row); }
+      catch (e) { if (!DEMO) await sb.storage.from(BUCKET).remove([path]); throw e; }
+      if (DEMO) DEMO_BLOBS.set(saved.id, URL.createObjectURL(file));
+      if (!S.files.includes(saved)) S.files.push(saved);
+    } catch (e) { fail(e); break; }
+  }
+  render(); if (ok.length) toast(`${ok.length}個のファイルを置きました`);
+}
+function folderPicker(title, current, exclude, done) {
+  const ex = new Set(exclude || []);
+  const tree = (pid, depth) => childFolders(pid).filter(f => !ex.has(f.id)).map(f => `<button type="button" class="fpick ${current === f.id ? 'on' : ''}" data-pickf="${f.id}" style="padding-left:${14 + depth * 18}px"><span class="fic fold sm">${FOLDER_IC}</span>${esc(f.name)}</button>${tree(f.id, depth + 1)}`).join('');
+  openSheet(`<h3>${esc(title)}</h3><div class="fpicks"><button type="button" class="fpick ${current == null ? 'on' : ''}" data-pickf=""><span class="fic fold sm">${FOLDER_IC}</span>共有フォルダ（いちばん上）</button>${tree(null, 1)}</div>
+    <div class="actions"><button class="btn ghost" id="cancel">やめる</button></div>`, () => {
+    $('#cancel').onclick = closeSheet;
+    document.querySelectorAll('[data-pickf]').forEach(b => b.onclick = () => done(b.dataset.pickf ? +b.dataset.pickf : null));
+  });
+}
+async function fileSheet(id) {
+  const f = S.files.find(x => x.id === id); if (!f) return;
+  const t = ftype(f), ed = canEditFile(f), where = folderPath(f.folder_id).map(x => x.name).join(' / ') || '共有フォルダ';
+  openSheet(`
+    <div class="fhead">${fileIcon(f)}<div><div class="tag" style="--cb:color-mix(in srgb,${t.c} 14%,transparent);--cc:${t.c}">${esc(t.k)}</div><h3 style="margin:4px 0 0;word-break:break-all">${esc(f.name)}</h3></div></div>
+    <div id="fprev"></div>
+    <div class="fmeta2"><div><small>場所</small>${esc(where)}</div><div><small>置いた人</small>${avatar(f.uploaded_by, 'xs')} ${esc(mem(f.uploaded_by)?.name || '')}</div>
+      <div><small>日付</small>${new Date(f.created_at).toLocaleString('ja-JP', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</div>${f.size ? `<div><small>サイズ</small>${fsize(f.size)}</div>` : ''}
+      ${f.kind === 'link' ? `<div style="grid-column:1/-1;word-break:break-all"><small>URL</small>${esc(f.url)}</div>` : ''}</div>
+    ${f.note ? `<div class="msec"><h5>メモ</h5><div class="mtxt">${esc(f.note)}</div></div>` : ''}
+    <div class="fbig"><button class="btn" id="fOpen">${f.kind === 'link' ? 'リンクを開く' : '開く'}</button>${f.kind === 'link' ? '' : '<button class="btn ghost" id="fDl">ダウンロード</button>'}</div>
+    ${ed ? `<div class="minibtns" style="margin-top:12px"><button type="button" class="btn ghost sm" id="fRen">名前・メモを変える</button><button type="button" class="btn ghost sm" id="fMove">別のフォルダへ移す</button></div>` : ''}
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button></div>
+    ${canDelFile(f) ? '<div class="actions"><button class="btn danger" id="del">このファイルを削除</button></div>' : ''}`, async () => {
+    $('#cancel').onclick = closeSheet;
+    $('#fOpen').onclick = () => openFile(f, false);
+    if ($('#fDl')) $('#fDl').onclick = () => openFile(f, true);
+    if ($('#fRen')) $('#fRen').onclick = () => fileEditSheet(id);
+    if ($('#fMove')) $('#fMove').onclick = () => folderPicker('どのフォルダへ移しますか', f.folder_id ?? null, [], async to => {
+      try { Object.assign(f, await api.save('noclock_files', id, { folder_id: to })); closeSheet(); render(); toast('移しました'); } catch (e) { fail(e); } });
+    if ($('#del')) twoStepDelete($('#del'), async () => {
+      if (f.kind === 'file' && !DEMO) { const r = await sb.storage.from(BUCKET).remove([f.path]); if (r.error) throw r.error; }
+      await api.del('noclock_files', id); S.files = S.files.filter(x => x.id !== id); closeSheet(); render(); toast('削除しました'); });
+    if (t.img && f.kind === 'file') { try { const u = await fileUrl(f); if (u && $('#fprev')) $('#fprev').innerHTML = `<img class="fimg" src="${u}" alt="">`; } catch (e) {} }
+  });
+}
+function fileEditSheet(id) {
+  const f = id ? S.files.find(x => x.id === id) : { kind: 'link', name: '', url: '', note: '' }; if (!f) return;
+  const isLink = f.kind === 'link';
+  openSheet(`<h3>${id ? '名前・メモを変える' : 'リンクを追加'}</h3>
+    ${isLink ? `<label class="field"><span>URL</span><input id="l_url" inputmode="url" value="${esc(f.url || '')}" placeholder="https://drive.google.com/…"></label>` : ''}
+    <label class="field"><span>名前</span><input id="l_name" value="${esc(f.name)}" placeholder="${isLink ? '例：事業計画書（Googleドライブ）' : ''}"></label>
+    <label class="field"><span>メモ</span><textarea id="l_note" placeholder="例：12/6版。数字は仮">${esc(f.note || '')}</textarea></label>
+    <div class="actions"><button class="btn ghost" id="cancel">やめる</button><button class="btn" id="save">保存</button></div>`, () => {
+    $('#cancel').onclick = () => id ? fileSheet(id) : closeSheet();
+    $('#save').onclick = async () => {
+      const row = { name: $('#l_name').value.trim(), note: $('#l_note').value };
+      if (isLink) { row.url = $('#l_url').value.trim(); if (!/^https?:\/\//.test(row.url)) { toast('https:// から始まるURLを入れてください'); return; } if (!row.name) row.name = row.url.replace(/^https?:\/\//, '').slice(0, 40); }
+      if (!row.name) { toast('名前を入れてください'); return; }
+      if (!isLink) { const ext = (f.name.match(/\.[^.]+$/) || [''])[0]; if (ext && !row.name.toLowerCase().endsWith(ext.toLowerCase())) row.name += ext; }
+      try { if (id) { Object.assign(f, await api.save('noclock_files', id, row)); render(); fileSheet(id); toast('保存しました'); }
+        else { Object.assign(row, { kind: 'link', folder_id: S.folderId ?? null, uploaded_by: S.me.id }); if (DEMO) row.created_at = new Date().toISOString();
+          const saved = await api.add('noclock_files', row); if (!S.files.includes(saved)) S.files.push(saved); closeSheet(); render(); toast('リンクを追加しました'); } } catch (e) { fail(e); }
+    };
+  });
+}
+function folderSheet(id) {
+  const f = id ? folderOf(id) : { name: '', parent_id: S.folderId ?? null }; if (!f) return;
+  const empty = id ? !childFolders(id).length && !filesIn(id).length : true, editable = !id || canEditFolder(f);
+  openSheet(`<h3>${id ? 'フォルダを編集' : '新しいフォルダ'}</h3>
+    <div class="note" style="margin:0 0 6px">${id ? '場所' : '作る場所'}：${esc(folderPath(f.parent_id).map(x => x.name).join(' / ') || '共有フォルダ')}</div>
+    <label class="field"><span>フォルダ名</span><input id="fo_name" value="${esc(f.name)}" placeholder="例：融資の書類" ${editable ? '' : 'disabled'}></label>
+    <div class="actions"><button class="btn ghost" id="cancel">やめる</button>${editable ? `<button class="btn" id="save">${id ? '保存' : '作る'}</button>` : ''}</div>
+    ${id && editable ? '<div class="actions"><button class="btn ghost" id="foMove">別の場所へ移す</button></div>' : ''}
+    ${id && canDelFolder(f) ? `<div class="actions"><button class="btn danger" id="del" ${empty ? '' : 'disabled'}>このフォルダを削除</button></div>${empty ? '' : '<div class="note">中にファイルやフォルダがあると削除できません。先に中身を移すか消してください。</div>'}` : ''}`, () => {
+    $('#cancel').onclick = closeSheet;
+    if ($('#save')) $('#save').onclick = async () => {
+      const name = $('#fo_name').value.trim(); if (!name) { toast('フォルダ名を入れてください'); return; }
+      try { if (id) { Object.assign(f, await api.save('noclock_folders', id, { name })); }
+        else { const row = { name, parent_id: S.folderId ?? null, created_by: S.me.id }; if (DEMO) row.created_at = new Date().toISOString(); const saved = await api.add('noclock_folders', row); if (!S.folders.includes(saved)) S.folders.push(saved); }
+        closeSheet(); render(); toast(id ? '保存しました' : 'フォルダを作りました'); } catch (e) { fail(e); }
+    };
+    if ($('#foMove')) $('#foMove').onclick = () => folderPicker('どこへ移しますか', f.parent_id ?? null, [id, ...descendants(id)], async to => {
+      try { Object.assign(f, await api.save('noclock_folders', id, { parent_id: to })); closeSheet(); render(); toast('移しました'); } catch (e) { fail(e); } });
+    if ($('#del') && empty) twoStepDelete($('#del'), async () => { await api.del('noclock_folders', id); S.folders = S.folders.filter(x => x.id !== id); S.folderId = f.parent_id ?? null; closeSheet(); render(); toast('削除しました'); });
+  });
+}
+
 /* ---------- 部屋 ---------- */
 function roomsView() {
   const order = [...S.members].sort((a, b) => (b.user_id === S.me.id) - (a.user_id === S.me.id));
@@ -1449,6 +1658,7 @@ function taskSheet(id) {
     <div class="field"><span>状態</span>${seg('st', TST, t.status)}</div>
     <div class="row2"><label class="field"><span>着手</span><input type="date" id="e_start" value="${sd ? iso(sd) : ''}"></label>
       <label class="field"><span>期限</span><input type="date" id="e_due" value="${dd ? iso(dd) : ''}"></label></div>
+    <label class="field" id="e_doneWrap"><span>完了日</span><input type="date" id="e_done" value="${esc(t.done_date || '')}"></label>
     <div class="field"><span>担当メンバー（複数選べます）</span>${S.members.length ? multi('asg', S.members.map(m => [m.user_id, m.name]), t.assignees || []) : '<div class="note">メンバーがいません</div>'}</div>
     <label class="field"><span>担当（役割・メモ）</span><input id="e_owner" value="${esc(t.owner)}" placeholder="例：代表者・チーフ"></label>
     <div class="row2"><label class="field"><span>分類</span>${sel('e_cat', CATS.map(c => c.k), t.category)}</label>
@@ -1462,12 +1672,16 @@ function taskSheet(id) {
     <div class="actions"><button class="btn ghost" id="cancel">閉じる</button>${ro ? '' : '<button class="btn" id="save">保存</button>'}</div>
     ${id && can.del() ? `<div class="actions"><button class="btn danger" id="del">このToDoを削除</button></div>` : ''}${id ? wholine(t) : ''}`, () => {
     bindSeg(); bindMulti(); if (ro) lockSheet();
+    const syncDone = () => { const st = segVal('st'), on = st === '完了'; $('#e_doneWrap').classList.toggle('hidden', !on);
+      if (on && !$('#e_done').value) $('#e_done').value = iso(today()); };
+    syncDone(); document.querySelector('[data-seg="st"]').addEventListener('click', () => setTimeout(syncDone));
     $('#e_cat').onchange = e => { $('#e_sub').innerHTML = subOpts(e.target.value); };
     $('#cancel').onclick = closeSheet;
     if ($('#save')) $('#save').onclick = async () => {
       const row = { title: $('#e_title').value.trim(), status: segVal('st'), start_days: toDays($('#e_start').value), due_days: toDays($('#e_due').value),
         owner: $('#e_owner').value.trim(), phase: $('#e_phase').value, category: $('#e_cat').value, sub: $('#e_sub').value === '—' ? null : $('#e_sub').value,
-        assignees: S.members.length ? multiVal('asg') : (t.assignees || []), memo: $('#e_memo').value, detail: $('#e_detail').value, cost: $('#e_cost').value, note: $('#e_note').value };
+        assignees: S.members.length ? multiVal('asg') : (t.assignees || []), memo: $('#e_memo').value, detail: $('#e_detail').value, cost: $('#e_cost').value, note: $('#e_note').value,
+        done_date: segVal('st') === '完了' ? ($('#e_done').value || iso(today())) : null };
       if (!row.title) { toast('やることを入力してください'); return; }
       const justDone = row.status === '完了' && t.status !== '完了'; if (justDone) FX.confetti();
       try { if (id) Object.assign(t, await api.save('noclock_tasks', id, row)); else { row.sort = 9000 + S.tasks.length; S.tasks.push(await api.add('noclock_tasks', row)); }
@@ -1654,6 +1868,16 @@ function bind() {
   all('[data-dec]', el => decSheet(+el.dataset.dec));
   all('[data-meet]', el => meetingSheet(+el.dataset.meet));
   all('[data-menu]', el => menuSheet(+el.dataset.menu));
+  all('[data-folder]', el => { S.folderId = el.dataset.folder ? +el.dataset.folder : null; S.fq = ''; render(); window.scrollTo(0, 0); });
+  all('[data-file]', el => fileSheet(+el.dataset.file));
+  all('[data-fsort]', el => { S.fsort = el.dataset.fsort; render(); });
+  all('[data-gofiles]', () => { S.folderId = null; S.fq = ''; go('files'); });
+  on('#fUp', 'click', () => $('#fInput').click());
+  on('#fInput', 'change', e => { const fl = e.target.files; uploadFiles(fl); });
+  on('#fNew', 'click', () => folderSheet(null));
+  on('#fLink', 'click', () => fileEditSheet(null));
+  on('#fEditHere', 'click', () => folderSheet(S.folderId));
+  if ($('#fq')) { const q = $('#fq'); q.oninput = () => { S.fq = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; render(); const n = $('#fq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }, 350); }; }
   all('[data-mcat]', el => { S.mf.cat = el.dataset.mcat; render(); });
   all('[data-mst]', el => { S.mf.st = el.dataset.mst; render(); });
   on('#mMine', 'click', () => { S.mf.mine = !S.mf.mine; render(); });
@@ -1707,8 +1931,8 @@ function bind() {
   on('#mypwSave', 'click', async () => { const a = $('#mypw').value, b = $('#mypw2').value;
     if (a.length < 8) { toast('8文字以上にしてください'); return; } if (a !== b) { toast('2つのパスワードが違います'); return; }
     try { await api.changePassword(a); $('#mypw').value = $('#mypw2').value = ''; toast('パスワードを変更しました'); } catch (e) { toast('変更できませんでした：' + e.message); } });
-  on('#csvT', 'click', () => download('N_oclock_ToDo.csv', csv([['フェーズ', 'やること', '状態', '着手', '期限', '分類', '小分類', '担当メンバー', '担当（役割）', 'メモ', '具体的にやること', '費用の目安', '注意'],
-    ...S.tasks.map(t => [t.phase, t.title, t.status, fromDays(t.start_days) ? iso(fromDays(t.start_days)) : '', fromDays(t.due_days) ? iso(fromDays(t.due_days)) : '', t.category, t.sub, assignees(t).map(id => mem(id).name).join('・'), t.owner, t.memo, t.detail, t.cost, t.note])])));
+  on('#csvT', 'click', () => download('N_oclock_ToDo.csv', csv([['フェーズ', 'やること', '状態', '着手', '期限', '完了日', '分類', '小分類', '担当メンバー', '担当（役割）', 'メモ', '具体的にやること', '費用の目安', '注意'],
+    ...S.tasks.map(t => [t.phase, t.title, t.status, fromDays(t.start_days) ? iso(fromDays(t.start_days)) : '', fromDays(t.due_days) ? iso(fromDays(t.due_days)) : '', t.done_date || '', t.category, t.sub, assignees(t).map(id => mem(id).name).join('・'), t.owner, t.memo, t.detail, t.cost, t.note])])));
   on('#csvD', 'click', () => download('N_oclock_決めること.csv', csv([['分類', '決めること', '状態', '期限', '決める人', '決定した内容', '今の案', '選択肢', 'メモ・目安', '議論の資料'],
     ...S.decisions.map(d => [d.category, d.title, d.status, fromDays(d.due_days) ? iso(fromDays(d.due_days)) : '', d.decider, d.result, d.current_plan, d.options, d.point, d.discussion])])));
   on('#csvM', 'click', () => download('N_oclock_打ち合わせ.csv', csv([['日付', '開始', '終了', '名前', '状態', '場所', '参加', '議題', '議事録', '決まったこと', '次にやること'],
@@ -1718,6 +1942,7 @@ function bind() {
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); });
 $('#meBtn').addEventListener('click', () => { S.roomTab = 'members'; go('rooms', { room: S.me.id }); });
 $('#gearBtn').addEventListener('click', () => go('settings'));
+$('#filesBtn').addEventListener('click', () => { S.fq = ''; go('files'); });
 $('#fab').addEventListener('click', () => S.view === 'menu' ? menuEditSheet(null) : S.view === 'schedule' ? meetingSheet(null) : S.view === 'tasks' ? taskSheet(null) : S.view === 'decisions' ? decSheet(null) : noteSheet(null));
 
 
@@ -1732,11 +1957,12 @@ function statusPicker(t, el) {
     $('#cancel').onclick = closeSheet;
     document.querySelectorAll('[data-pick]').forEach(b => b.onclick = async () => {
       const next = b.dataset.pick; closeSheet(); if (next === t.status) return;
-      const prev = t.status; t.status = next; render();
+      const prev = t.status, prevD = t.done_date ?? null, doneD = next === '完了' ? (t.done_date || iso(today())) : null;
+      t.status = next; t.done_date = doneD; render();
       const item = document.querySelector(`[data-cycle="${t.id}"]`);
       if (next === '完了') { FX.confetti(item); const it = item && item.closest('.item'); if (it) it.classList.add('pop'); setTimeout(() => celebrate(t), 450); }
-      try { await api.save('noclock_tasks', t.id, { status: next }); toast(next === '完了' ? 'おつかれさま！完了にしました' : `「${next}」にしました`); }
-      catch (err) { t.status = prev; render(); fail(err); }
+      try { await api.save('noclock_tasks', t.id, { status: next, done_date: doneD }); toast(next === '完了' ? 'おつかれさま！完了にしました（完了日は詳細から変えられます）' : `「${next}」にしました`); }
+      catch (err) { t.status = prev; t.done_date = prevD; render(); fail(err); }
     });
   });
 }
@@ -1763,9 +1989,9 @@ const FX = (() => {
   // [地の色, 流れる色, 差し色] を落ち着いたトーンで
   const PAL = {
     light: { home: ['#f6efe5', '#e4cdab', '#b9824e'], schedule: ['#f1f3f8', '#d3dbee', '#7787bd'], tasks: ['#f7eee2', '#e8cba3', '#bb7d43'],
-      decisions: ['#f0f5f0', '#cfe0d2', '#76a084'], rooms: ['#f8eff1', '#ebd0d7', '#b4707f'], menu: ['#f8efe3', '#efcf9f', '#c47a33'], settings: ['#f4eee7', '#dccbb6', '#97765a'], login: ['#1d130c', '#3a2618', '#b98a5a'] },
+      decisions: ['#f0f5f0', '#cfe0d2', '#76a084'], rooms: ['#f8eff1', '#ebd0d7', '#b4707f'], menu: ['#f8efe3', '#efcf9f', '#c47a33'], files: ['#eef1f5', '#cdd6e2', '#6d84a3'], settings: ['#f4eee7', '#dccbb6', '#97765a'], login: ['#1d130c', '#3a2618', '#b98a5a'] },
     dark: { home: ['#14100c', '#30231a', '#a2733f'], schedule: ['#101218', '#1f2433', '#5d6d9c'], tasks: ['#15100b', '#2e2116', '#9a6c42'],
-      decisions: ['#0f1410', '#1d2a20', '#5f8a6c'], rooms: ['#161012', '#2e1f24', '#956373'], menu: ['#16100a', '#332312', '#a8692c'], settings: ['#13100d', '#2a221b', '#86684d'], login: ['#100a06', '#2a1a0e', '#a8763f'] } };
+      decisions: ['#0f1410', '#1d2a20', '#5f8a6c'], rooms: ['#161012', '#2e1f24', '#956373'], menu: ['#16100a', '#332312', '#a8692c'], files: ['#0e1116', '#1c2430', '#5b7395'], settings: ['#13100d', '#2a221b', '#86684d'], login: ['#100a06', '#2a1a0e', '#a8763f'] } };
   let T = null, R = null, scene, cam, bgMat, dust, raf = 0, ok = false, view = 'home', tgt = null, tx = 0, ty = 0, sx = 0, sy = 0, t0 = performance.now();
   const load = () => new Promise(res => { if (window.THREE) return res(window.THREE);
     const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; sc.async = true;
