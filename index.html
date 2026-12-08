@@ -419,6 +419,96 @@ body.has3d .flist{background:color-mix(in srgb,var(--card) 82%,transparent);-web
 .fpick{display:flex;align-items:center;gap:8px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 14px;font-size:14.5px;color:inherit}
 .fpick:last-child{border-bottom:0}.fpick.on{background:var(--soft);font-weight:700}
 .btn[disabled]{opacity:.45}
+/* キャラメル学 */
+#mtabSeg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#mtabSeg button{padding:0 2px;white-space:nowrap}
+.sttop{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;padding:12px 14px;margin-bottom:12px;color:#fbefdf;background:linear-gradient(120deg,#3a2414,#6b3f1d 55%,#b7712f);box-shadow:0 8px 22px rgba(58,36,20,.25)}
+.sttop .sti{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.14)}.sttop .sti svg{width:24px;height:24px}
+.sttop .stx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.sttop .stx b{font-family:"Shippori Mincho","Zen Kaku Gothic New",serif;font-size:17px;letter-spacing:.06em}.sttop .stx small{font-size:11.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sttop .stpr{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;width:52px}.sttop .stpr .stbar{width:100%;height:5px;background:rgba(255,255,255,.22)}.sttop .stpr small{font-size:11px;opacity:.85}
+.sttop .chev{color:#fbefdf;opacity:.7}
+.stback{border:0;background:none;color:var(--sub);font-weight:700;font-size:14px;padding:4px 2px;margin-bottom:8px}
+.b-study{--bg1:linear-gradient(135deg,#3a2414,#6b3f1d 55%,#c8823a);--sh:#3a2414}
+.stintro{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.stintro .btn{grid-column:1/-1}
+.stp{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:34px;line-height:1;font-variant-numeric:lining-nums}.stp small{font-size:15px;color:var(--sub)}.stpl{font-size:11.5px;color:var(--sub)}
+.stbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.stbar i{display:block;height:100%;background:linear-gradient(90deg,#e0a35c,var(--caramel))}
+.stlist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.stc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:inherit;box-shadow:var(--shadow)}
+body.has3d .stc,body.has3d .stintro{background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.stn{flex:0 0 auto;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;color:var(--caramel);width:30px;font-variant-numeric:lining-nums}.stn.big{font-size:40px;width:auto;line-height:1}
+.stb2{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.stt{font-weight:700;font-size:15px}.stl{font-size:12.5px;color:var(--sub);line-height:1.5}
+.stc.read{opacity:.75}.stok{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--greenbg);color:var(--green)}
+.sthead{display:flex;gap:12px;align-items:center}
+.disc.study{margin-top:14px;font-size:15px}
+.disc mark{background:#ffe08a;border-radius:3px;padding:0 2px}
+.truler{margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.tband{display:grid;grid-template-columns:6.4em 7.5em 1fr;gap:8px;align-items:center;padding:8px 10px;background:var(--tc);font-size:12.5px;color:#2a1a0e}
+.tband:nth-last-child(-n+3){color:#fff6e8}.tband .tt{font-weight:700;font-variant-numeric:tabular-nums}.tband .tn{font-weight:700}
+.qnum{font-size:12px;color:var(--sub);font-weight:700}
+.qopts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.qo{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;color:inherit}
+.qo.ok{border-color:var(--green);background:var(--greenbg);color:var(--green);font-weight:700}.qo.ng{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.qwhy{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;background:var(--soft)}.qwhy b{display:block;margin-bottom:2px}.qwhy.ok b{color:var(--green)}.qwhy.ng b{color:var(--red)}
+.qres{text-align:center;margin:18px 0 6px}.qres b{font-family:"Cormorant Garamond",serif;font-size:64px;color:var(--caramel)}.qres small{font-size:16px;color:var(--sub)}
+/* 試作ノート */
+.tbtns{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;margin-top:12px}.tbtns .btn{display:flex;align-items:center;justify-content:center;gap:6px}.tbtns svg{width:18px;height:18px}
+.tgroup{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden;box-shadow:var(--shadow)}
+body.has3d .tgroup{background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.tgh{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--caramel) 7%,transparent)}
+.tgn{font-weight:700;font-size:16px}.tgs{font-size:12px;color:var(--sub);margin-top:2px}
+.spark{flex:0 0 auto}
+.trow{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 14px;color:inherit;align-items:flex-start}
+.trow:last-child{border-bottom:0}
+.mph.sm{width:54px;height:54px;flex:0 0 auto;border-radius:12px}.mph.sm.none svg{width:60%;height:60%}
+.tb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tv{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:20px;line-height:1;display:flex;align-items:center;gap:6px;font-variant-numeric:lining-nums}
+.tst{font:700 11px "Zen Kaku Gothic New",sans-serif;border-radius:999px;padding:2px 8px;background:var(--graybg);color:var(--gray)}
+.t-試作{background:var(--bluebg);color:var(--blue)}.t-良い{background:var(--amberbg);color:var(--amber)}.t-採用{background:var(--greenbg);color:var(--green)}.t-ボツ{text-decoration:line-through}.t-new{background:var(--redbg);color:var(--red)}
+.tch{font-size:13.5px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tm{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:12px;color:var(--sub)}
+.tsc{display:inline-flex;align-items:center;gap:4px}.stv{font-weight:700;color:var(--ink)}.nost{font-size:11px}
+.stb{display:inline-block;width:46px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.stb i{display:block;height:100%;background:var(--caramel)}
+.vbig{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--caramel);margin-left:4px;font-variant-numeric:lining-nums}
+.vers{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vchip{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 11px;font-weight:700;font-size:13px;color:inherit;display:inline-flex;align-items:baseline;gap:4px}
+.vchip small{font-weight:500;color:var(--sub);font-size:11px}.vchip.on{background:var(--brand);color:#fbefdf;border-color:transparent}.vchip.on small{color:#e9c999}
+.chgbox{margin-top:12px;border-left:4px solid var(--caramel);background:color-mix(in srgb,var(--caramel) 9%,transparent);border-radius:0 12px 12px 0;padding:8px 12px;font-weight:700;font-size:14.5px;line-height:1.5}
+.chgbox small{display:block;font-weight:500;color:var(--sub);font-size:11.5px}
+.hsub{font-weight:500;font-size:11px;margin-left:6px;color:var(--sub)}
+.scaler{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;color:var(--sub)}
+.scaler input{width:64px;min-height:34px!important;padding:4px 8px!important;border-radius:10px}
+.itab,.ctab{width:100%;border-collapse:collapse;font-size:14px;background:var(--soft);border-radius:12px;overflow:hidden}
+.itab td,.ctab td,.ctab th{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.itab tr:last-child td{border-bottom:0}
+.itab .q{text-align:right;white-space:nowrap;font-weight:700}.itab .c{text-align:right;white-space:nowrap;color:var(--sub);font-size:12.5px;width:70px}
+.itab small,.ctab small{font-weight:500;color:var(--sub);margin-left:2px}
+.itab tr.chg td:first-child,.ctab tr.chg td:first-child{box-shadow:inset 3px 0 0 var(--caramel)}
+.itab tr.gone td{color:var(--sub);text-decoration:line-through}
+.df{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;border-radius:6px;padding:1px 5px;text-decoration:none}
+.df.up{background:var(--amberbg);color:var(--amber)}.df.down{background:var(--bluebg);color:var(--blue)}.df.add{background:var(--greenbg);color:var(--green)}
+.ctab th{font-size:12px;color:var(--sub);text-align:left}.ctab td:not(:first-child){font-weight:700;white-space:nowrap}.ctab tr.sep td{border-top:2px solid var(--line)}
+.prms{display:flex;flex-direction:column;gap:6px}
+.prm{display:flex;align-items:baseline;gap:8px;background:var(--soft);border-radius:10px;padding:7px 11px;font-size:14px}
+.prm span{color:var(--sub);flex:0 0 auto}.prm b{flex:1}.prm small{color:var(--amber);font-size:11.5px}.prm.chg{box-shadow:inset 3px 0 0 var(--caramel)}
+.axes{display:flex;flex-direction:column;gap:7px}
+.axr{display:grid;grid-template-columns:7.5em 1fr 2.4em;align-items:center;gap:8px;font-size:13px}
+.axb{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.axb i{display:block;height:100%;background:linear-gradient(90deg,#e0a35c,var(--caramel))}
+.axr b{text-align:right}
+.rrow{margin:14px 0 4px}.rl{display:flex;justify-content:space-between;font-weight:700;font-size:14px}.rl b{color:var(--caramel);font-size:17px}
+.rrow input[type=range]{width:100%;accent-color:var(--caramel);margin:6px 0 2px;min-height:0!important;padding:0!important;border:0!important;background:none!important}
+.rlh{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}
+.irow,.prow{display:grid;grid-template-columns:1fr 70px 70px 34px;gap:6px;margin-bottom:6px}
+.prow{grid-template-columns:1fr 1fr 34px}
+.irow input,.irow select,.prow input{min-height:44px!important;padding:8px 10px!important;font-size:15px}
+.ix{border:0;background:var(--soft);border-radius:10px;color:var(--sub);font-size:18px}
+.iup{flex:0 0 auto;font-weight:700;font-size:15px}.iup small{font-weight:500;color:var(--sub);font-size:11px}
+.tquick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.tquick .btn{padding:0;min-height:46px}
+#timerbar{position:fixed;left:10px;right:90px;bottom:calc(var(--safe-b) + 74px);z-index:45;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#timerbar::-webkit-scrollbar{display:none}
+.tmr{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:9px 14px;background:#2a1a0e;color:#fbefdf;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:13px}
+.tmr b{font-variant-numeric:tabular-nums;font-size:16px}.tmr .tlab{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85}
+.tmr i{position:absolute;left:0;bottom:0;height:3px;background:var(--caramel)}
+.tmr.done{background:#c0392b;animation:tpulse 1s infinite}@keyframes tpulse{50%{transform:scale(1.05)}}
 /* menu */
 .b-menu{--bg1:linear-gradient(135deg,#7a3f12,#c8782e 60%,#f3c46b);--sh:#7a3f12}
 .av.xs{width:20px;height:20px;font-size:10px}
@@ -644,7 +734,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const linkify = t => esc(t).replace(/https?:\/\/[^\s<>"'）」、。]+/g, u => { const href = u.replace(/[.,!?)]+$/, ''), rest = u.slice(href.length);
   return `<a class="alink" href="${href}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${href}</a>${rest}`; });
 
-const S = { tasks: [], decisions: [], meetings: [], folders: [], files: [], folderId: null, fq: '', fsort: 'new', menus: [], menuComments: [], menuLikes: [], mf: { cat: '', st: '', mine: false, sort: 'new', q: '' }, members: [], rooms: [], notes: [], shifts: [], shiftId: null, shiftDay: 0, duties: DEFAULT_DUTIES.slice(), openDate: '2029-04-01', me: null, view: 'home', roomId: null,
+const S = { tasks: [], decisions: [], meetings: [], trials: [], trialRatings: [], ingredients: [], mtab: 'menus', tq: '', iq: '', sq: '', folders: [], files: [], folderId: null, fq: '', fsort: 'new', menus: [], menuComments: [], menuLikes: [], mf: { cat: '', st: '', mine: false, sort: 'new', q: '' }, members: [], rooms: [], notes: [], shifts: [], shiftId: null, shiftDay: 0, duties: DEFAULT_DUTIES.slice(), openDate: '2029-04-01', me: null, view: 'home', roomId: null,
   f: { phase: '', cat: '', sub: '', status: 'open', q: '', member: '', group: 'phase' }, df: { cat: '', status: 'open', q: '' }, sch: 'gantt', openPh: {} };
 try { Object.assign(S.f, JSON.parse(localStorage.getItem('noclock_f2') || '{}'), { q: '' }); } catch (e) {}
 try { S.sch = localStorage.getItem('noclock_sch') || 'gantt'; if (S.sch === 'shift') { S.sch = 'gantt'; S.roomTab = 'shift'; } S.roomTab = S.roomTab || localStorage.getItem('noclock_rt') || 'members'; } catch (e) {}
@@ -696,7 +786,7 @@ if (!DEMO) {
   api.me = async () => { const u = (await sb.auth.getUser()).data.user; if (!u) return null;
     const r = await sb.from('noclock_members').select('user_id,name,role').eq('user_id', u.id).maybeSingle(); return r.data ? { ...r.data, id: u.id } : null; };
   api.loadAll = async () => {
-    const [t, d, s, m, r, n, sh, mt, mn, mc, ml, fo, fi] = await Promise.all([
+    const [t, d, s, m, r, n, sh, mt, mn, mc, ml, fo, fi, tr, trr, ing] = await Promise.all([
       sb.from('noclock_tasks').select('*').order('sort').order('id'),
       sb.from('noclock_decisions').select('*').order('sort').order('id'),
       sb.from('noclock_settings').select('*'),
@@ -709,12 +799,17 @@ if (!DEMO) {
       sb.from('noclock_menu_comments').select('*').order('created_at'),
       sb.from('noclock_menu_likes').select('*'),
       sb.from('noclock_folders').select('*').order('id'),
-      sb.from('noclock_files').select('*').order('created_at', { ascending: false })]);
+      sb.from('noclock_files').select('*').order('created_at', { ascending: false }),
+      sb.from('noclock_trials').select('id,menu_id,title,version,made_on,made_by,status,yield_qty,yield_unit,ingredients,params,changed,steps,notes,next_action,thumb,author,created_at,updated_at,updated_by').order('id'),
+      sb.from('noclock_trial_ratings').select('*'),
+      sb.from('noclock_ingredients').select('*').order('name')]);
     S.tasks = chk(t); S.decisions = chk(d); S.members = chk(m) || [];
     S.rooms = r.error ? [] : r.data; S.notes = n.error ? [] : n.data; S.shifts = sh.error ? [] : sh.data; S.meetings = mt.error ? [] : mt.data;
     { const old = new Map(S.menus.map(x => [x.id, x])); S.menus = mn.error ? [] : mn.data.map(x => { const o = old.get(x.id); return o && o.media && o.updated_at === x.updated_at ? { ...x, media: o.media } : x; }); }
     S.menuComments = mc.error ? [] : mc.data; S.menuLikes = ml.error ? [] : ml.data;
     S.folders = fo.error ? [] : fo.data; S.files = fi.error ? [] : fi.data;
+    { const old = new Map(S.trials.map(x => [x.id, x])); S.trials = tr.error ? [] : tr.data.map(x => { const o = old.get(x.id); return o && o.media && o.updated_at === x.updated_at ? { ...x, media: o.media } : x; }); }
+    S.trialRatings = trr.error ? [] : trr.data; S.ingredients = ing.error ? [] : ing.data;
     const st = chk(s) || [];
     const od = st.find(x => x.key === 'open_date'); if (od && od.value) S.openDate = od.value;
     const du = st.find(x => x.key === 'duties'); if (du && du.value) { try { S.duties = JSON.parse(du.value); } catch (e) {} }
@@ -725,6 +820,9 @@ if (!DEMO) {
   api.del = async (table, id) => chk(await sb.from(table).delete().eq('id', id));
   api.setSetting = async (key, value) => chk(await sb.from('noclock_settings').upsert({ key, value, updated_at: new Date().toISOString(), updated_by: S.me.name }));
   api.touch = async () => { try { await sb.rpc('noclock_touch'); } catch (e) {} };
+  api.trialMedia = async id => { const r = chk(await sb.from('noclock_trials').select('photos').eq('id', id).single()); return r.photos || []; };
+  api.rate = async (trial_id, row) => { const saved = chk(await sb.from('noclock_trial_ratings').upsert({ trial_id, user_id: S.me.id, ...row }, { onConflict: 'trial_id,user_id' }).select().single());
+    S.trialRatings = S.trialRatings.filter(r => !(r.trial_id === trial_id && r.user_id === S.me.id)); S.trialRatings.push(saved); };
   api.presence = async () => { const r = await sb.from('noclock_presence').select('*'); return r.error ? [] : r.data; };
   api.menuMedia = async id => { const r = chk(await sb.from('noclock_menus').select('photos,illusts').eq('id', id).single()); return { photos: r.photos || [], illusts: r.illusts || [] }; };
   api.like = async (menu_id, on) => { if (on) { chk(await sb.from('noclock_menu_likes').insert({ menu_id, user_id: S.me.id })); S.menuLikes.push({ menu_id, user_id: S.me.id }); }
@@ -740,7 +838,7 @@ if (!DEMO) {
   api.changePassword = async pw => { const r = await sb.auth.updateUser({ password: pw }); if (r.error) throw r.error; };
   api.live = () => { let t = null; const again = () => { clearTimeout(t); t = setTimeout(async () => { try { await api.loadAll(); if (!$('.veil')) render(); } catch (e) {} }, 500); };
     const ch = sb.channel('noclock');
-    ['noclock_tasks', 'noclock_decisions', 'noclock_settings', 'noclock_rooms', 'noclock_notes', 'noclock_shifts', 'noclock_meetings', 'noclock_menus', 'noclock_menu_comments', 'noclock_menu_likes', 'noclock_folders', 'noclock_files'].forEach(tb => ch.on('postgres_changes', { event: '*', schema: 'public', table: tb }, again));
+    ['noclock_tasks', 'noclock_decisions', 'noclock_settings', 'noclock_rooms', 'noclock_notes', 'noclock_shifts', 'noclock_meetings', 'noclock_menus', 'noclock_menu_comments', 'noclock_menu_likes', 'noclock_folders', 'noclock_files', 'noclock_trials', 'noclock_trial_ratings', 'noclock_ingredients'].forEach(tb => ch.on('postgres_changes', { event: '*', schema: 'public', table: tb }, again));
     ch.on('postgres_changes', { event: '*', schema: 'public', table: 'noclock_members' }, async () => { const m = await api.me(); if (!m) { await api.logout(); location.reload(); return; } S.me = m; setHeader(); again(); });
     ch.subscribe();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); }); };
@@ -780,8 +878,16 @@ if (!DEMO) {
       const ln = DEDUPE.LINK[x.title]; if (ln && !(x.dec_ids || []).length) x.dec_ids = D.decisions.filter(d => ln.includes(d.title)).map(d => d.id); });
     D.dedupe12 = true; }
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
-  const T = { noclock_tasks: 'tasks', noclock_decisions: 'decisions', noclock_notes: 'notes', noclock_shifts: 'shifts', noclock_meetings: 'meetings', noclock_menus: 'menus', noclock_folders: 'folders', noclock_files: 'files' };
+  const T = { noclock_tasks: 'tasks', noclock_decisions: 'decisions', noclock_notes: 'notes', noclock_shifts: 'shifts', noclock_meetings: 'meetings', noclock_menus: 'menus', noclock_folders: 'folders', noclock_files: 'files', noclock_trials: 'trials', noclock_ingredients: 'ingredients' };
   if (!D.shifts) D.shifts = [];
+  if (!D.trials) { const d0 = n => { const x = new Date(Date.now() - n * 864e5); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; }, now = new Date().toISOString();
+    D.ingredients = [['グラニュー糖', 300, 1000, 'g'], ['生クリーム35%', 650, 1000, 'ml'], ['生クリーム45%', 850, 1000, 'ml'], ['無塩バター', 1100, 450, 'g'], ['牛乳', 250, 1000, 'ml'], ['卵黄', 30, 1, '個'], ['塩', 400, 1000, 'g'], ['エスプレッソ豆', 3500, 1000, 'g']].map(([name, pack_price, pack_qty, unit], i) => ({ id: i + 1, name, pack_price, pack_qty, unit, note: '仮の価格', created_at: now }));
+    const base = [{ name: 'グラニュー糖', qty: '100', unit: 'g' }, { name: '生クリーム35%', qty: '120', unit: 'ml' }, { name: '無塩バター', qty: '15', unit: 'g' }, { name: '塩', qty: '1', unit: 'g' }];
+    D.trials = [{ id: 1, menu_id: 1, version: 1, made_on: d0(12), made_by: 'u2', author: 'u2', status: '試作', yield_qty: 6, yield_unit: '杯分', ingredients: base, params: [{ k: '焦がし温度', v: '175℃' }, { k: '焦がし時間', v: '4分' }], changed: '最初の基本レシピ', notes: '甘さが強め。焦がしの香りが弱い', next_action: '温度を上げてみる', created_at: now, updated_at: now },
+      { id: 2, menu_id: 1, version: 2, made_on: d0(6), made_by: 'u2', author: 'u2', status: '良い', yield_qty: 6, yield_unit: '杯分', ingredients: base.map(r => r.name === '塩' ? { ...r, qty: '2' } : r), params: [{ k: '焦がし温度', v: '180℃' }, { k: '焦がし時間', v: '4分30秒' }], changed: '焦がし温度を175℃→180℃、塩を1g→2g', notes: '香りが立った。後味の塩がいい', next_action: '185℃も試す', created_at: now, updated_at: now }];
+    D.trialRatings = [{ trial_id: 1, user_id: 'u3', scores: { sweet: 4, bitter: 2, aroma: 3, texture: 3, look: 3, overall: 3 }, pay: 650, comment: '甘すぎるかも', created_at: now },
+      { trial_id: 2, user_id: 'u3', scores: { sweet: 3, bitter: 3, aroma: 4, texture: 4, look: 4, overall: 4 }, pay: 780, comment: '香りがすごくいい', created_at: now },
+      { trial_id: 2, user_id: 'u1', scores: { sweet: 3, bitter: 3, aroma: 5, texture: 4, look: 4, overall: 5 }, pay: 800, comment: '', created_at: now }]; }
   if (!D.folders) { const now = new Date().toISOString(); D.folders = ['事業計画書', 'お金・融資', '物件', 'メニュー・レシピ', 'デザイン・ロゴ', '契約・届出', '議事録・資料', 'その他'].map((name, i) => ({ id: i + 1, name, parent_id: null, created_by: null, created_at: now }));
     D.files = [{ id: 1, folder_id: 1, kind: 'link', name: '事業計画書（最新版）', url: 'https://example.com/', note: '12/6版。数字は仮', uploaded_by: 'u1', created_at: now }]; }
   if (!D.menus) { const now = Date.now(), ago = h => new Date(now - h * 3600e3).toISOString();
@@ -796,12 +902,14 @@ if (!DEMO) {
       { id: 2, title: '第2回 お金と物件', meet_date: f(5), start_time: '19:00', end_time: '20:30', place: '新宿のカフェ', status: '予定', attendees: ['u1', 'u2'], agenda: '・出資額のすり合わせ\n・物件エリアを決める', minutes: '', decided: '', next_actions: '', updated_at: new Date().toISOString() }]; }
   api.session = async () => true; api.login = async () => {}; api.logout = async () => {};
   api.me = async () => { const m = D.members[0]; return { ...m, id: m.user_id }; };
-  api.loadAll = async () => { S.tasks = D.tasks; S.decisions = D.decisions; S.openDate = D.openDate; S.members = D.members; S.rooms = D.rooms; S.notes = D.notes.filter(n => n.user_id === 'u1' || n.shared); S.duties = D.duties; S.shifts = D.shifts; S.meetings = D.meetings; S.menus = D.menus; S.menuComments = D.menuComments; S.menuLikes = D.menuLikes; S.folders = D.folders; S.files = D.files; };
+  api.loadAll = async () => { S.tasks = D.tasks; S.decisions = D.decisions; S.openDate = D.openDate; S.members = D.members; S.rooms = D.rooms; S.notes = D.notes.filter(n => n.user_id === 'u1' || n.shared); S.duties = D.duties; S.shifts = D.shifts; S.meetings = D.meetings; S.menus = D.menus; S.menuComments = D.menuComments; S.menuLikes = D.menuLikes; S.folders = D.folders; S.files = D.files; S.trials = D.trials; S.trialRatings = D.trialRatings; S.ingredients = D.ingredients; };
   api.save = async (table, id, patch) => { const r = D[T[table]].find(x => x.id === id); Object.assign(r, patch, { updated_at: new Date().toISOString() }, table !== 'noclock_notes' ? { updated_by: S.me.name } : {}); store(); return r; };
   api.add = async (table, row) => { const arr = D[T[table]]; row.id = Math.max(0, ...arr.map(x => x.id)) + 1; row.updated_at = new Date().toISOString(); if (table === 'noclock_notes') row.user_id = 'u1'; else row.updated_by = S.me.name; arr.push(row); store(); return row; };
   api.del = async (table, id) => { D[T[table]] = D[T[table]].filter(x => x.id !== id); store(); await api.loadAll(); };
   api.setSetting = async (key, value) => { if (key === 'open_date') D.openDate = value; if (key === 'duties') D.duties = JSON.parse(value); store(); };
   api.setMyName = async name => { D.members[0].name = name; store(); };
+  api.trialMedia = async id => (D.trials.find(x => x.id === id) || {}).photos || [];
+  api.rate = async (trial_id, row) => { D.trialRatings = D.trialRatings.filter(r => !(r.trial_id === trial_id && r.user_id === 'u1')); D.trialRatings.push({ trial_id, user_id: 'u1', ...row, created_at: new Date().toISOString() }); S.trialRatings = D.trialRatings; store(); };
   api.touch = async () => {}; api.presence = async () => [{ user_id: 'u1', last_seen: new Date().toISOString() }];
   api.menuMedia = async id => { const x = D.menus.find(y => y.id === id) || {}; return { photos: x.photos || [], illusts: x.illusts || [] }; };
   api.like = async (menu_id, on) => { D.menuLikes = D.menuLikes.filter(l => !(l.menu_id === menu_id && l.user_id === 'u1')); if (on) D.menuLikes.push({ menu_id, user_id: 'u1' }); S.menuLikes = D.menuLikes; store(); };
@@ -835,7 +943,7 @@ function go(v, opts = {}) { S.view = v; if (v !== 'rooms') S.roomId = null; if (
 
 function render() {
   const v = S.view;
-  $('#fab').classList.toggle('hidden', !(v === 'menu' || ((v === 'tasks' || v === 'decisions' || (v === 'schedule' && S.sch === 'meet')) && can.edit()) || (v === 'rooms' && S.roomId === S.me.id)));
+  $('#fab').classList.toggle('hidden', !((v === 'menu' && S.mtab !== 'study') || ((v === 'tasks' || v === 'decisions' || (v === 'schedule' && S.sch === 'meet')) && can.edit()) || (v === 'rooms' && S.roomId === S.me.id)));
   $('#view').innerHTML = v === 'home' ? home() : v === 'schedule' ? schedule() : v === 'tasks' ? tasksView() : v === 'decisions' ? decView() : v === 'menu' ? menuView() : v === 'files' ? filesView() : v === 'rooms' ? (S.roomId ? roomView(S.roomId) : roomsView()) : settingsView();
   bind();
   FX.theme(v);
@@ -849,6 +957,7 @@ const BI = {
   dec: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v46M18 56h28M12 18h40"/><path d="M16 18 8 36a8 8 0 0 0 16 0zM48 18l-8 18a8 8 0 0 0 16 0z" fill="rgba(255,255,255,.18)"/><circle cx="32" cy="10" r="3" fill="#fff"/></svg>',
   sch: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="8" y="12" width="48" height="44" rx="8" fill="rgba(255,255,255,.18)"/><path d="M8 24h48M20 6v10M44 6v10"/><path d="M16 34h14M22 42h18M30 50h14" stroke-width="5"/></svg>',
   room: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30 32 10l24 20v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="rgba(255,255,255,.18)"/><circle cx="32" cy="34" r="6"/><path d="M22 52c2-6 6-9 10-9s8 3 10 9"/></svg>',
+  study: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M8 14a3 3 0 0 1 3-3h17v42H11a3 3 0 0 1-3-3zM56 14a3 3 0 0 0-3-3H36v42h17a3 3 0 0 0 3-3z" fill="rgba(255,255,255,.18)"/><path d="M28 11c2 0 4 1 4 4v38M36 11c-2 0-4 1-4 4"/></svg>',
   files: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M8 18a4 4 0 0 1 4-4h12l5 6h23a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="rgba(255,255,255,.18)"/><path d="M8 28h48"/></svg>',
   menu: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 26h32v12a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z" fill="rgba(255,255,255,.18)"/><path d="M44 30h4a6.5 6.5 0 0 1 0 13h-5M22 10c-2 3 2 5 0 9M30 8c-2 3 2 5 0 9M38 10c-2 3 2 5 0 9"/></svg>',
   set: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="32" r="9" fill="rgba(255,255,255,.18)"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/></svg>' };
@@ -1295,13 +1404,23 @@ const BUBBLE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stro
 const CUP = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24h30v14a13 13 0 0 1-13 13h-4a13 13 0 0 1-13-13z"/><path d="M44 28h4a6 6 0 0 1 0 12h-5M22 10c-2 3 2 5 0 8M30 8c-2 3 2 5 0 8M38 10c-2 3 2 5 0 8"/></svg>';
 function menuThumb(m, cls = '') { return photoOk(m.thumb) ? `<span class="mph ${cls}"><img src="${m.thumb}" alt="" loading="lazy"></span>` : `<span class="mph ${cls} none">${CUP}</span>`; }
 function menuView() {
+  const tab = S.mtab || 'menus';
+  if (tab === 'study') return `<button class="stback" data-mtab="menus">‹ メニューに戻る</button>
+    ${banner('b-study', 'study', 'キャラメル学', 'キャラメルのことを、仕組みから歴史までまとめて学ぶ', STUDY.length, '章', null)}${studyView()}`;
+  const rd = studyRead().size;
+  return `<button class="sttop" data-mtab="study"><span class="sti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>
+      <span class="stx"><b>キャラメル学</b><small>仕組み・温度・失敗と対策・歴史まで全${STUDY.length}章</small></span><span class="stpr"><span class="stbar"><i style="width:${rd / STUDY.length * 100}%"></i></span><small>${rd}/${STUDY.length}</small></span><span class="chev">›</span></button>
+    ${banner('b-menu', 'menu', 'メニュー', tab === 'trials' ? '試作を記録して、みんなで食べて、比べて、良くしていく' : tab === 'study' ? 'キャラメルのことを、仕組みから歴史までまとめて学ぶ' : tab === 'ings' ? '材料の値段を入れると、試作の原価が自動で出ます' : '考えたメニューを、写真とレシピで投稿しよう', tab === 'trials' ? S.trials.length : tab === 'study' ? STUDY.length : tab === 'ings' ? S.ingredients.length : S.menus.length, tab === 'trials' ? '回の試作' : tab === 'study' ? '章' : tab === 'ings' ? '種類の材料' : '品の案', null)}
+    <div class="seg pick" style="margin-top:12px" id="mtabSeg">${[['menus', 'メニュー案'], ['trials', '試作ノート'], ['ings', '材料と単価']].map(([k, l]) => `<button data-mtab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    ${tab === 'trials' ? trialsView() : tab === 'ings' ? ingsView() : tab === 'study' ? studyView() : menuListView()}`;
+}
+function menuListView() {
   const f = S.mf; const q = (f.q || '').trim();
   const list = S.menus.filter(m => (!f.cat || m.category === f.cat) && (!f.st || m.status === f.st) && (!f.mine || m.author === S.me.id) &&
     (!q || [m.name, m.description, m.ingredients, m.note].join(' ').includes(q)))
     .sort((a, b) => f.sort === 'like' ? likesOf(b.id).length - likesOf(a.id).length || (a.created_at < b.created_at ? 1 : -1) : (a.created_at < b.created_at ? 1 : -1));
   const cnt = s => S.menus.filter(m => m.status === s).length;
-  return `${banner('b-menu', 'menu', 'メニュー', '考えたメニューを、写真とレシピで投稿しよう', S.menus.length, '品の案', null)}
-    <div class="kpis"><div class="kpi"><div class="k">試作中</div><div class="v">${cnt('試作中') + cnt('試食待ち')}<small>品</small></div></div>
+  return `<div class="kpis"><div class="kpi"><div class="k">試作中</div><div class="v">${cnt('試作中') + cnt('試食待ち')}<small>品</small></div></div>
       <div class="kpi"><div class="k">採用</div><div class="v">${cnt('採用')}<small>品</small></div></div>
       <div class="kpi"><div class="k">自分の投稿</div><div class="v">${S.menus.filter(m => m.author === S.me.id).length}<small>品</small></div></div></div>
     <button class="btn wide" id="menuAdd" style="margin-top:12px">＋ メニューを投稿</button>
@@ -1598,6 +1717,336 @@ function folderSheet(id) {
   });
 }
 
+/* ---------- 試作ノート ---------- */
+const AX = [['sweet', '甘さ', '弱い', '強い'], ['bitter', '苦味・焦がし', '弱い', '強い'], ['aroma', '香り', 'いまいち', 'すごくいい'], ['texture', '食感・口当たり', 'いまいち', 'すごくいい'], ['look', '見た目', 'いまいち', 'すごくいい'], ['overall', '総合', 'いまいち', 'また食べたい']];
+const TRST = ['試作', '良い', '採用', 'ボツ'];
+const UNITS = ['g', 'ml', '個', '本', '枚', '小さじ', '大さじ', 'kg', 'L', '適量'];
+const PARAM_KEYS = ['焦がし温度', '焦がし時間', '加熱時間', 'オーブン温度', '焼き時間', '冷やし時間', '抽出量', '抽出時間', '室温・湿度', '使った鍋'];
+const nrm = s => String(s || '').replace(/\s+/g, '').toLowerCase();
+const ingOf = name => S.ingredients.find(i => nrm(i.name) === nrm(name));
+const conv = (q, from, to) => { if (from === to) return q; const k = { kg: ['g', 1000], L: ['ml', 1000], '小さじ': ['ml', 5], '大さじ': ['ml', 15] };
+  if (k[from] && k[from][0] === to) return q * k[from][1]; if (k[to] && k[to][0] === from) return q / k[to][1]; return null; };
+const unitPrice = i => i && i.pack_price > 0 && i.pack_qty > 0 ? i.pack_price / i.pack_qty : null;
+function rowCost(r) { const i = ingOf(r.name), up = unitPrice(i), q = parseFloat(r.qty); if (up == null || isNaN(q)) return null; const c = conv(q, r.unit || i.unit, i.unit); return c == null ? null : c * up; }
+function trialCost(t) { let sum = 0; const miss = []; (t.ingredients || []).forEach(r => { if (!r.name || r.unit === '適量') return; const c = rowCost(r); if (c == null) miss.push(r.name); else sum += c; }); return { sum, miss }; }
+const groupKey = t => t.menu_id ? 'm' + t.menu_id : 't' + nrm(t.title);
+const groupName = t => (t.menu_id && S.menus.find(m => m.id === t.menu_id)?.name) || t.title || '（名前なし）';
+const groupOf = t => S.trials.filter(x => groupKey(x) === groupKey(t)).sort((a, b) => a.version - b.version);
+const prevOf = t => groupOf(t).filter(x => x.version < t.version).pop();
+const ratingsOf = id => S.trialRatings.filter(r => r.trial_id === id);
+const avgOf = (id, k) => { const v = ratingsOf(id).map(r => +r.scores?.[k]).filter(x => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const fmtQ = q => { const n = parseFloat(q); if (isNaN(n)) return q ?? ''; return String(Math.round(n * 10) / 10); };
+const stars = v => v == null ? '<span class="nost">未評価</span>' : `<span class="stv">${v.toFixed(1)}</span><span class="stb"><i style="width:${v / 5 * 100}%"></i></span>`;
+function spark(vals) { const pts = vals.map((v, i) => [i, v]).filter(p => p[1] != null); if (pts.length < 2) return '';
+  const w = 90, h = 26, n = vals.length - 1 || 1, xy = pts.map(([i, v]) => [i / n * w, h - (v - 1) / 4 * (h - 4) - 2]);
+  return `<svg class="spark" viewBox="-3 -3 ${w + 6} ${h + 6}" width="${w + 6}" height="${h + 6}"><polyline fill="none" stroke="var(--caramel)" stroke-width="2" points="${xy.map(p => p.join(',')).join(' ')}"/>${xy.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="var(--caramel)"/>`).join('')}</svg>`; }
+function trialThumb(t, cls = '') { return photoOk(t.thumb) ? `<span class="mph ${cls}"><img src="${t.thumb}" alt="" loading="lazy"></span>` : `<span class="mph ${cls} none">${CUP}</span>`; }
+
+/* タイマー（調理中に複数動かせる） */
+let TIMERS = (() => { try { return JSON.parse(localStorage.getItem('noclock_timers') || '[]'); } catch (e) { return []; } })(), actx = null, ttick = null;
+const saveTimers = () => { try { localStorage.setItem('noclock_timers', JSON.stringify(TIMERS)); } catch (e) {} };
+function beep() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(d => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(actx.destination);
+  g.gain.setValueAtTime(.0001, actx.currentTime + d); g.gain.exponentialRampToValueAtTime(.4, actx.currentTime + d + .02); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d + .28); o.start(actx.currentTime + d); o.stop(actx.currentTime + d + .3); }); } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) {} }
+function addTimer(label, sec) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume && actx.resume(); } catch (e) {}
+  TIMERS.push({ id: Date.now() + Math.random(), label: label || `${Math.round(sec / 60 * 10) / 10}分`, end: Date.now() + sec * 1000, total: sec, done: false }); saveTimers(); drawTimers(); }
+const mmss = s => { s = Math.max(0, Math.ceil(s)); const m = Math.floor(s / 60); return `${m}:${String(s % 60).padStart(2, '0')}`; };
+function drawTimers() {
+  let bar = $('#timerbar'); if (!bar) { bar = document.createElement('div'); bar.id = 'timerbar'; document.body.appendChild(bar); }
+  bar.classList.toggle('hidden', !TIMERS.length);
+  bar.innerHTML = TIMERS.map(t => { const left = (t.end - Date.now()) / 1000; return `<button type="button" class="tmr ${t.done ? 'done' : ''}" data-tmr="${t.id}"><span class="tlab">${esc(t.label)}</span><b>${t.done ? '完了' : mmss(left)}</b><i style="width:${t.done ? 100 : Math.min(100, (1 - left / t.total) * 100)}%"></i></button>`; }).join('');
+  bar.querySelectorAll('[data-tmr]').forEach(b => b.onclick = () => { TIMERS = TIMERS.filter(t => String(t.id) !== b.dataset.tmr); saveTimers(); drawTimers(); });
+  clearInterval(ttick); if (TIMERS.some(t => !t.done)) ttick = setInterval(() => { let fin = false; TIMERS.forEach(t => { if (!t.done && Date.now() >= t.end) { t.done = true; fin = true; toast(`タイマー「${t.label}」が終わりました`); } }); if (fin) { beep(); saveTimers(); } drawTimers(); }, 500);
+}
+function timerSheet() {
+  openSheet(`<h3>キッチンタイマー</h3><div class="note" style="margin-top:0">いくつでも同時に動かせます。動いているタイマーは画面の下に出て、押すと止まります。</div>
+    <label class="field"><span>名前（なくてもOK）</span><input id="tm_l" placeholder="例：キャラメル焦がし"></label>
+    <div class="tquick">${[[30, '30秒'], [60, '1分'], [180, '3分'], [300, '5分'], [600, '10分'], [900, '15分'], [1800, '30分'], [3600, '60分']].map(([s, l]) => `<button type="button" class="btn ghost" data-tq="${s}">${l}</button>`).join('')}</div>
+    <div class="row2" style="margin-top:10px"><label class="field"><span>分</span><input id="tm_m" inputmode="numeric" placeholder="4"></label><label class="field"><span>秒</span><input id="tm_s" inputmode="numeric" placeholder="30"></label></div>
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button><button class="btn" id="tmGo">スタート</button></div>`, () => {
+    $('#cancel').onclick = closeSheet;
+    document.querySelectorAll('[data-tq]').forEach(b => b.onclick = () => { addTimer($('#tm_l').value.trim(), +b.dataset.tq); closeSheet(); toast('タイマーを始めました'); });
+    $('#tmGo').onclick = () => { const sec = (+$('#tm_m').value || 0) * 60 + (+$('#tm_s').value || 0); if (!sec) { toast('時間を入れてください'); return; } addTimer($('#tm_l').value.trim(), sec); closeSheet(); toast('タイマーを始めました'); };
+  });
+}
+
+function trialsView() {
+  const groups = new Map(); S.trials.slice().sort((a, b) => a.version - b.version).forEach(t => { const k = groupKey(t); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); });
+  const q = (S.tq || '').trim();
+  const list = [...groups.values()].filter(g => !q || g.some(t => [groupName(t), t.changed, t.notes, (t.ingredients || []).map(r => r.name).join(' ')].join(' ').includes(q)))
+    .sort((a, b) => (a[a.length - 1].made_on || a[a.length - 1].created_at) < (b[b.length - 1].made_on || b[b.length - 1].created_at) ? 1 : -1);
+  const week = S.trials.filter(t => t.made_on && (today() - parse(t.made_on)) / DAY < 7).length;
+  const unrated = S.trials.filter(t => !ratingsOf(t.id).some(r => r.user_id === S.me.id) && t.author !== S.me.id).length;
+  return `<div class="kpis"><div class="kpi"><div class="k">試作の記録</div><div class="v">${S.trials.length}<small>回</small></div></div>
+      <div class="kpi"><div class="k">この7日</div><div class="v">${week}<small>回</small></div></div>
+      <div class="kpi ${unrated ? 'bad' : ''}"><div class="k">自分が未評価</div><div class="v">${unrated}<small>件</small></div></div></div>
+    <div class="tbtns"><button class="btn" id="trAdd">＋ 試作を記録</button><button class="btn ghost" id="trTimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>タイマー</button></div>
+    <div class="toolbar"><input class="search" id="tq" placeholder="さがす（メニュー名・材料・メモ）" value="${esc(S.tq || '')}"></div>
+    ${list.length ? list.map(g => { const last = g[g.length - 1], ov = g.map(t => avgOf(t.id, 'overall')), best = g.filter(t => avgOf(t.id, 'overall') != null).sort((a, b) => avgOf(b.id, 'overall') - avgOf(a.id, 'overall'))[0];
+      return `<div class="tgroup"><div class="tgh"><div><div class="tgn">${esc(groupName(last))}</div><div class="tgs">${g.length}回の試作${best ? `・いちばん良いのは v${best.version}（${avgOf(best.id, 'overall').toFixed(1)}）` : ''}</div></div>${spark(ov)}</div>
+        ${g.slice().reverse().map(t => { const ov1 = avgOf(t.id, 'overall'), mine = ratingsOf(t.id).some(r => r.user_id === S.me.id);
+          return `<button class="trow" data-trial="${t.id}">${trialThumb(t, 'sm')}<span class="tb"><span class="tv">v${t.version}<span class="tst t-${esc(t.status)}">${esc(t.status)}</span>${!mine && t.author !== S.me.id ? '<span class="tst t-new">未評価</span>' : ''}</span>
+            <span class="tch">${esc(t.changed || '（変えたことの記録なし）')}</span>
+            <span class="tm">${avatar(t.made_by || t.author, 'xs')}<span>${t.made_on ? fmtS(parse(t.made_on)) : ''}</span><span class="tsc">${stars(ov1)}</span><span>${ratingsOf(t.id).length}人</span></span></span></button>`; }).join('')}</div>`; }).join('')
+      : `<div class="empty">${S.trials.length ? '見つかりませんでした' : 'まだ試作の記録はありません。「＋ 試作を記録」から始めよう'}</div>`}`;
+}
+
+function ingTable(t, scale = 1, prev) {
+  const rows = t.ingredients || [], pm = new Map((prev?.ingredients || []).map(r => [nrm(r.name), r]));
+  const body = rows.map(r => { const p = pm.get(nrm(r.name)); pm.delete(nrm(r.name)); const q = parseFloat(r.qty), c = rowCost(r);
+    let diff = ''; if (prev) { if (!p) diff = '<span class="df add">追加</span>'; else { const d = q - parseFloat(p.qty); if (!isNaN(d) && Math.abs(d) > 1e-9) diff = `<span class="df ${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${fmtQ(d)}</span>`; else if (p.unit !== r.unit) diff = '<span class="df up">単位</span>'; } }
+    return `<tr${diff ? ' class="chg"' : ''}><td>${esc(r.name)}</td><td class="q">${isNaN(q) ? esc(r.qty || '') : fmtQ(q * scale)}<small>${esc(r.unit || '')}</small>${diff}</td><td class="c">${c == null ? (r.unit === '適量' ? '' : '<small>単価なし</small>') : '¥' + Math.round(c * scale).toLocaleString()}</td></tr>`; }).join('')
+    + [...pm.values()].map(p => `<tr class="chg gone"><td>${esc(p.name)}</td><td class="q"><span class="df down">なくした</span></td><td></td></tr>`).join('');
+  return `<table class="itab"><tbody>${body || '<tr><td colspan="3" class="note">材料の記録がありません</td></tr>'}</tbody></table>`;
+}
+function paramList(t, prev) {
+  const pm = new Map((prev?.params || []).map(p => [nrm(p.k), p.v]));
+  return (t.params || []).filter(p => p.k || p.v).map(p => { const pv = pm.get(nrm(p.k)); const ch = prev && pv !== undefined && pv !== p.v, nw = prev && pv === undefined;
+    return `<div class="prm ${ch || nw ? 'chg' : ''}"><span>${esc(p.k)}</span><b>${esc(p.v)}</b>${ch ? `<small>前回 ${esc(pv)}</small>` : nw ? '<small>今回から</small>' : ''}</div>`; }).join('');
+}
+async function trialSheet(id, opts = {}) {
+  const t = S.trials.find(x => x.id === id); if (!t) return;
+  if (!t.media) { try { t.media = await api.trialMedia(id); } catch (e) { t.media = []; } }
+  const photos = (t.media || []).filter(photoOk), prev = prevOf(t), menu = S.menus.find(m => m.id === t.menu_id), g = groupOf(t);
+  const cost = trialCost(t), yq = parseFloat(t.yield_qty), per = yq > 0 ? cost.sum / yq : null, rate = menu?.price && per ? Math.round(per / menu.price * 1000) / 10 : null;
+  const rs = ratingsOf(id), mine = rs.find(r => r.user_id === S.me.id), cmp = opts.cmp ? S.trials.find(x => x.id === opts.cmp) : null;
+  const ed = t.author === S.me.id || can.edit(), del = t.author === S.me.id || can.del();
+  const sec = (h, b) => b ? `<div class="msec"><h5>${h}</h5><div class="mtxt">${linkify(b)}</div></div>` : '';
+  openSheet(`
+    ${photos.length ? `<div class="mgal">${photos.map(p => `<img src="${p}" alt="">`).join('')}</div>` : ''}
+    <div class="mhead"><span class="tst t-${esc(t.status)}">${esc(t.status)}</span>${menu ? `<span class="tag">${esc(menu.category || '')}</span>` : ''}</div>
+    <h3 style="margin-top:6px">${esc(groupName(t))} <span class="vbig">v${t.version}</span></h3>
+    <div class="mby">${avatar(t.made_by || t.author, 'sm')}<span>${esc(mem(t.made_by || t.author)?.name || '')}</span><span class="d">${t.made_on ? fmt(parse(t.made_on)) : ''}</span></div>
+    <div class="vers">${g.map(x => `<button type="button" class="vchip ${x.id === id ? 'on' : ''}" data-tv="${x.id}">v${x.version}${avgOf(x.id, 'overall') != null ? `<small>${avgOf(x.id, 'overall').toFixed(1)}</small>` : ''}</button>`).join('')}</div>
+    ${t.changed ? `<div class="chgbox"><small>今回変えたこと${prev ? `（v${prev.version}から）` : ''}</small>${esc(t.changed)}</div>` : ''}
+    <div class="mnums"><div><small>出来高</small><b>${t.yield_qty ? fmtQ(t.yield_qty) + esc(t.yield_unit || '') : '—'}</b></div><div><small>原価（1つあたり）</small><b>${per != null ? '¥' + Math.round(per).toLocaleString() : cost.sum ? '¥' + Math.round(cost.sum).toLocaleString() : '—'}</b></div><div><small>原価率</small><b class="rate ${rateCls(rate)}">${rate != null ? rate + '%' : '—'}</b></div></div>
+    ${cost.miss.length ? `<div class="note">単価が未登録の材料：${esc(cost.miss.join('、'))}（「材料と単価」で登録すると原価に入ります）</div>` : ''}
+    <div class="msec"><h5>材料と分量${prev ? `<span class="hsub">前回（v${prev.version}）との差を表示</span>` : ''}</h5>
+      <div class="scaler"><span>倍率</span>${[0.5, 1, 2, 3].map(k => `<button type="button" class="chip ${(opts.scale || 1) === k ? 'on' : ''}" data-scale="${k}">×${k}</button>`).join('')}<input id="scaleIn" inputmode="decimal" placeholder="×?" value="${[0.5, 1, 2, 3].includes(opts.scale || 1) ? '' : opts.scale}"></div>
+      <div id="itabWrap">${ingTable(t, opts.scale || 1, prev)}</div></div>
+    ${(t.params || []).some(p => p.k || p.v) ? `<div class="msec"><h5>条件（温度・時間など）</h5><div class="prms">${paramList(t, prev)}</div></div>` : ''}
+    ${sec('作り方', t.steps)}${sec('気づいたこと', t.notes)}${sec('次にやること', t.next_action)}
+    <div class="msec"><h5>試食の評価 ${rs.length}人</h5>
+      ${rs.length ? `<div class="axes">${AX.map(([k, l, lo, hi]) => { const v = avgOf(id, k); return `<div class="axr"><span class="axl">${l}</span><span class="axb"><i style="width:${v ? v / 5 * 100 : 0}%"></i></span><b>${v ? v.toFixed(1) : '—'}</b></div>`; }).join('')}</div>
+        ${rs.some(r => r.pay) ? `<div class="note">払ってもいい額の平均：¥${Math.round(rs.filter(r => r.pay).reduce((a, r) => a + r.pay, 0) / rs.filter(r => r.pay).length).toLocaleString()}${menu?.price ? `（予定価格 ${yen(menu.price)}）` : ''}</div>` : ''}
+        ${rs.filter(r => r.comment).map(r => `<div class="cmt">${avatar(r.user_id, 'sm')}<div class="cb"><div class="cn">${esc(mem(r.user_id)?.name || '')}<span>総合 ${r.scores?.overall || '—'}</span></div><div class="ct">${linkify(r.comment)}</div></div></div>`).join('')}` : '<div class="note" style="margin-top:0">まだ評価がありません。食べた人は「評価する」から点数をつけよう</div>'}
+      <div class="minibtns"><button type="button" class="btn sm" id="trRate">${mine ? '自分の評価を直す' : '評価する'}</button></div></div>
+    ${g.length > 1 ? `<div class="msec"><h5>ほかの版と比べる</h5><div class="vers">${g.filter(x => x.id !== id).map(x => `<button type="button" class="vchip ${cmp?.id === x.id ? 'on' : ''}" data-cmp="${x.id}">v${x.version}</button>`).join('')}</div>${cmp ? compareHtml(t, cmp) : ''}</div>` : ''}
+    <div class="minibtns" style="margin-top:16px"><button type="button" class="btn sm" id="trNext">この版をもとに次の試作</button>${menu && ed ? '<button type="button" class="btn ghost sm" id="trApply">この版をメニューのレシピに反映</button>' : ''}<button type="button" class="btn ghost sm" id="trCopy">共有用にコピー</button><button type="button" class="btn ghost sm" id="trTimer2">タイマー</button></div>
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button>${ed ? '<button class="btn" id="trEdit">編集</button>' : ''}</div>
+    ${del ? '<div class="actions"><button class="btn danger" id="del">この試作の記録を削除</button></div>' : ''}${wholine(t)}`, () => {
+    $('#cancel').onclick = closeSheet;
+    document.querySelectorAll('.mgal img').forEach((im, i) => im.onclick = () => zoomImg(photos, i));
+    document.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => trialSheet(+b.dataset.tv));
+    document.querySelectorAll('[data-cmp]').forEach(b => b.onclick = () => trialSheet(id, { ...opts, cmp: cmp?.id === +b.dataset.cmp ? null : +b.dataset.cmp }));
+    const setScale = k => { if (!(k > 0)) return; opts.scale = k; $('#itabWrap').innerHTML = ingTable(t, k, prev); document.querySelectorAll('[data-scale]').forEach(c => c.classList.toggle('on', +c.dataset.scale === k)); };
+    document.querySelectorAll('[data-scale]').forEach(b => b.onclick = () => { $('#scaleIn').value = ''; setScale(+b.dataset.scale); });
+    $('#scaleIn').oninput = e => setScale(parseFloat(e.target.value));
+    $('#trRate').onclick = () => rateSheet(id);
+    $('#trNext').onclick = () => trialEditSheet(null, t);
+    $('#trTimer2').onclick = () => timerSheet();
+    if ($('#trEdit')) $('#trEdit').onclick = () => trialEditSheet(id);
+    $('#trCopy').onclick = async () => { try { await navigator.clipboard.writeText(trialText(t)); toast('コピーしました'); } catch (e) { toast('コピーできませんでした'); } };
+    if ($('#trApply')) twoStepDelete($('#trApply'), async () => {
+      const row = { ingredients: (t.ingredients || []).map(r => `${r.name} ${fmtQ(r.qty)}${r.unit || ''}`).join('\n'), steps: t.steps || menu.steps || '' };
+      if (per != null) row.cost = Math.round(per);
+      Object.assign(menu, await api.save('noclock_menus', menu.id, row));
+      if (t.status !== '採用') Object.assign(t, await api.save('noclock_trials', id, { status: '採用' }));
+      render(); trialSheet(id); toast('メニューのレシピに反映しました'); }, '本当に反映する');
+    if ($('#del')) twoStepDelete($('#del'), async () => { await api.del('noclock_trials', id); S.trials = S.trials.filter(x => x.id !== id); S.trialRatings = S.trialRatings.filter(r => r.trial_id !== id); closeSheet(); render(); toast('削除しました'); });
+  });
+}
+function compareHtml(a, b) {
+  const [x, y] = a.version < b.version ? [a, b] : [b, a];
+  const names = [...new Set([...(x.ingredients || []), ...(y.ingredients || [])].map(r => r.name).filter(Boolean))];
+  const get = (t, n) => (t.ingredients || []).find(r => nrm(r.name) === nrm(n));
+  const keys = [...new Set([...(x.params || []), ...(y.params || [])].map(p => p.k).filter(Boolean))];
+  const gp = (t, k) => (t.params || []).find(p => nrm(p.k) === nrm(k))?.v ?? '';
+  const cell = r => r ? `${fmtQ(r.qty)}<small>${esc(r.unit || '')}</small>` : '<small>なし</small>';
+  const cx = trialCost(x).sum, cy = trialCost(y).sum;
+  return `<table class="ctab"><thead><tr><th></th><th>v${x.version}</th><th>v${y.version}</th></tr></thead><tbody>
+    ${names.map(n => { const p = get(x, n), q = get(y, n), same = p && q && fmtQ(p.qty) === fmtQ(q.qty) && p.unit === q.unit; return `<tr class="${same ? '' : 'chg'}"><td>${esc(n)}</td><td>${cell(p)}</td><td>${cell(q)}</td></tr>`; }).join('')}
+    ${keys.map(k => { const p = gp(x, k), q = gp(y, k); return `<tr class="${p === q ? '' : 'chg'}"><td>${esc(k)}</td><td>${esc(p) || '<small>なし</small>'}</td><td>${esc(q) || '<small>なし</small>'}</td></tr>`; }).join('')}
+    <tr class="sep"><td>原価合計</td><td>${cx ? '¥' + Math.round(cx).toLocaleString() : '—'}</td><td>${cy ? '¥' + Math.round(cy).toLocaleString() : '—'}</td></tr>
+    ${AX.map(([k, l]) => { const p = avgOf(x.id, k), q = avgOf(y.id, k); return `<tr><td>${l}</td><td>${p ? p.toFixed(1) : '—'}</td><td>${q ? q.toFixed(1) : '—'}${p && q && Math.abs(q - p) >= 0.05 ? `<span class="df ${q > p ? 'up' : 'down'}">${q > p ? '+' : ''}${(q - p).toFixed(1)}</span>` : ''}</td></tr>`; }).join('')}
+  </tbody></table>`;
+}
+function trialText(t) {
+  const prev = prevOf(t);
+  return [`■ ${groupName(t)} v${t.version}（${t.status}）${t.made_on ? ' ' + t.made_on : ''}`, t.changed ? `今回変えたこと${prev ? `（v${prev.version}から）` : ''}：${t.changed}` : '',
+    t.yield_qty ? `出来高：${fmtQ(t.yield_qty)}${t.yield_unit || ''}` : '', '\n【材料】', ...(t.ingredients || []).map(r => `${r.name} ${fmtQ(r.qty)}${r.unit || ''}`),
+    (t.params || []).length ? '\n【条件】\n' + t.params.filter(p => p.k).map(p => `${p.k}：${p.v}`).join('\n') : '', t.steps ? `\n【作り方】\n${t.steps}` : '', t.notes ? `\n【気づいたこと】\n${t.notes}` : '', t.next_action ? `\n【次にやること】\n${t.next_action}` : ''].filter(Boolean).join('\n');
+}
+function rateSheet(id) {
+  const t = S.trials.find(x => x.id === id); if (!t) return; const r = ratingsOf(id).find(x => x.user_id === S.me.id) || { scores: {}, pay: null, comment: '' };
+  openSheet(`<h3>${esc(groupName(t))} v${t.version} を評価</h3><div class="note" style="margin-top:0">甘さ・苦味は「ちょうどいい＝3」。ほかは高いほど良い。</div>
+    ${AX.map(([k, l, lo, hi]) => `<div class="rrow"><div class="rl"><span>${l}</span><b id="rv_${k}">${r.scores?.[k] || 3}</b></div><input type="range" min="1" max="5" step="1" id="r_${k}" value="${r.scores?.[k] || 3}"><div class="rlh"><span>${lo}</span><span>${hi}</span></div></div>`).join('')}
+    <label class="field"><span>いくらなら払う？（円）</span><input id="r_pay" inputmode="numeric" value="${r.pay ?? ''}" placeholder="例：800"></label>
+    <label class="field"><span>ひとこと</span><textarea id="r_cm" placeholder="例：焦がしはもう少し強くてもいい。後味の塩がいい">${esc(r.comment || '')}</textarea></label>
+    <div class="actions"><button class="btn ghost" id="cancel">やめる</button><button class="btn" id="save">評価を送る</button></div>`, () => {
+    AX.forEach(([k]) => { $('#r_' + k).oninput = e => $('#rv_' + k).textContent = e.target.value; });
+    $('#cancel').onclick = () => trialSheet(id);
+    $('#save').onclick = async () => { const scores = Object.fromEntries(AX.map(([k]) => [k, +$('#r_' + k).value])); const pay = parseInt(String($('#r_pay').value).replace(/[^\d]/g, '')) || null;
+      try { await api.rate(id, { scores, pay, comment: $('#r_cm').value.trim() }); render(); trialSheet(id); toast('評価を送りました'); } catch (e) { fail(e); } };
+  });
+}
+async function trialEditSheet(id, base) {
+  const src = id ? S.trials.find(x => x.id === id) : base; if (id && !src) return;
+  if (id && !src.media) src.media = await api.trialMedia(id).catch(() => []);
+  const t = id ? src : base ? { menu_id: base.menu_id, title: base.title, status: '試作', made_on: iso(today()), made_by: S.me.id, yield_qty: base.yield_qty, yield_unit: base.yield_unit,
+      ingredients: JSON.parse(JSON.stringify(base.ingredients || [])), params: JSON.parse(JSON.stringify(base.params || [])), steps: base.steps, changed: '', notes: '', next_action: '' }
+    : { menu_id: null, title: '', status: '試作', made_on: iso(today()), made_by: S.me.id, yield_qty: '', yield_unit: '個', ingredients: [{ name: '', qty: '', unit: 'g' }], params: [], steps: '', changed: '', notes: '', next_action: '' };
+  let ings = JSON.parse(JSON.stringify(t.ingredients || [])), prms = JSON.parse(JSON.stringify(t.params || []));
+  const photos = id ? (src.media || []).filter(photoOk) : [], MAXP = 4;
+  const menuOpts = S.menus.slice().sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+  openSheet(`<h3>${id ? '試作の記録を編集' : base ? `次の試作（v${groupOf(base).slice(-1)[0].version + 1}）` : '試作を記録'}</h3>
+    ${base && !id ? `<div class="note" style="margin-top:0">v${base.version} の材料と条件をコピーしました。変えた所だけ直して、「今回変えたこと」に書いてください。</div>` : ''}
+    <label class="field"><span>どのメニューの試作？</span><select id="t_menu"><option value="">メニューに登録していない（名前を書く）</option>${menuOpts.map(m => `<option value="${m.id}" ${t.menu_id === m.id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
+    <label class="field" id="t_titleW"><span>試作の名前</span><input id="t_title" value="${esc(t.title || '')}" placeholder="例：キャラメルソース"></label>
+    <div class="field"><span>状態</span>${seg('tst', TRST, t.status || '試作')}</div>
+    <div class="row2"><label class="field"><span>作った日</span><input type="date" id="t_date" value="${esc(t.made_on || '')}"></label>
+      <label class="field"><span>作った人</span><select id="t_by">${S.members.map(m => `<option value="${m.user_id}" ${(t.made_by || S.me.id) === m.user_id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label></div>
+    <label class="field"><span>今回変えたこと（1つだけ変えると、効果が分かりやすい）</span><input id="t_chg" value="${esc(t.changed || '')}" placeholder="例：焦がし温度を175℃→180℃に"></label>
+    <div class="field"><span>材料と分量</span><div id="ingRows"></div>
+      <div class="minibtns"><button type="button" class="btn ghost sm" id="ingAdd">＋ 材料を追加</button><button type="button" class="btn ghost sm" data-mul="0.5">全部×0.5</button><button type="button" class="btn ghost sm" data-mul="2">全部×2</button></div>
+      <div class="note" id="costLive"></div></div>
+    <div class="row2"><label class="field"><span>出来高</span><input id="t_yq" inputmode="decimal" value="${esc(t.yield_qty ?? '')}" placeholder="例：6"></label>
+      <label class="field"><span>単位</span><input id="t_yu" value="${esc(t.yield_unit || '')}" placeholder="個・杯・g"></label></div>
+    <div class="field"><span>条件（温度・時間など）</span><div id="prmRows"></div><div class="minibtns"><button type="button" class="btn ghost sm" id="prmAdd">＋ 条件を追加</button></div></div>
+    <label class="field"><span>作り方</span><textarea id="t_steps">${esc(t.steps || '')}</textarea></label>
+    <label class="field"><span>気づいたこと（味・食感・失敗したこと）</span><textarea id="t_notes">${esc(t.notes || '')}</textarea></label>
+    <label class="field"><span>次にやること</span><textarea id="t_next" placeholder="例：次は185℃も試す">${esc(t.next_action || '')}</textarea></label>
+    <div class="field"><span>写真（${MAXP}枚まで）</span><div class="pgrid" id="tpgrid"></div><input type="file" id="tpfile" accept="image/*" multiple class="hidden"></div>
+    <datalist id="ingList">${S.ingredients.map(i => `<option value="${esc(i.name)}">`).join('')}</datalist><datalist id="prmList">${PARAM_KEYS.map(k => `<option value="${esc(k)}">`).join('')}</datalist>
+    <div class="actions"><button class="btn ghost" id="cancel">やめる</button><button class="btn" id="save">${id ? '保存' : '記録する'}</button></div>`, () => {
+    bindSeg();
+    const syncTitle = () => $('#t_titleW').classList.toggle('hidden', !!$('#t_menu').value); syncTitle(); $('#t_menu').onchange = syncTitle;
+    const readIngs = () => { ings = [...document.querySelectorAll('.irow')].map(r => ({ name: r.querySelector('.in').value.trim(), qty: r.querySelector('.iq').value.trim(), unit: r.querySelector('.iu').value })); };
+    const live = () => { readIngs(); const c = trialCost({ ingredients: ings }), yq = parseFloat($('#t_yq').value);
+      $('#costLive').innerHTML = c.sum ? `原価合計 <b>¥${Math.round(c.sum).toLocaleString()}</b>${yq > 0 ? `（1つあたり ¥${Math.round(c.sum / yq).toLocaleString()}）` : ''}${c.miss.length ? `<br>単価が未登録：${esc(c.miss.join('、'))}` : ''}` : c.miss.length ? `単価が未登録：${esc(c.miss.join('、'))}` : ''; };
+    const drawIngs = () => { $('#ingRows').innerHTML = ings.map((r, i) => `<div class="irow"><input class="in" list="ingList" placeholder="材料" value="${esc(r.name)}"><input class="iq" inputmode="decimal" placeholder="量" value="${esc(r.qty ?? '')}"><select class="iu">${UNITS.map(u => `<option ${u === (r.unit || 'g') ? 'selected' : ''}>${u}</option>`).join('')}</select><button type="button" class="ix" data-ix="${i}" aria-label="消す">×</button></div>`).join('');
+      document.querySelectorAll('[data-ix]').forEach(b => b.onclick = () => { readIngs(); ings.splice(+b.dataset.ix, 1); drawIngs(); live(); });
+      document.querySelectorAll('.irow input,.irow select').forEach(el => el.addEventListener('input', live)); live(); };
+    const readPrms = () => { prms = [...document.querySelectorAll('.prow')].map(r => ({ k: r.querySelector('.pk').value.trim(), v: r.querySelector('.pv').value.trim() })); };
+    const drawPrms = () => { $('#prmRows').innerHTML = prms.map((p, i) => `<div class="prow"><input class="pk" list="prmList" placeholder="例：焦がし温度" value="${esc(p.k)}"><input class="pv" placeholder="例：180℃" value="${esc(p.v)}"><button type="button" class="ix" data-px2="${i}" aria-label="消す">×</button></div>`).join('');
+      document.querySelectorAll('[data-px2]').forEach(b => b.onclick = () => { readPrms(); prms.splice(+b.dataset.px2, 1); drawPrms(); }); };
+    drawIngs(); drawPrms();
+    $('#t_yq').oninput = live;
+    $('#ingAdd').onclick = () => { readIngs(); ings.push({ name: '', qty: '', unit: 'g' }); drawIngs(); const all = document.querySelectorAll('.irow .in'); all[all.length - 1].focus(); };
+    $('#prmAdd').onclick = () => { readPrms(); prms.push({ k: '', v: '' }); drawPrms(); };
+    document.querySelectorAll('[data-mul]').forEach(b => b.onclick = () => { readIngs(); const k = +b.dataset.mul; ings.forEach(r => { const q = parseFloat(r.qty); if (!isNaN(q)) r.qty = fmtQ(q * k); }); const y = parseFloat($('#t_yq').value); if (!isNaN(y)) $('#t_yq').value = fmtQ(y * k); drawIngs(); });
+    const drawP = () => { $('#tpgrid').innerHTML = photos.map((p, i) => `<div class="pcell"><img src="${p}" alt="">${i === 0 ? '<span class="pcover">表紙</span>' : ''}<button type="button" class="px" data-tpx="${i}" aria-label="外す">×</button></div>`).join('') + (photos.length < MAXP ? '<button type="button" class="padd" id="tpadd"><b>＋</b>写真を追加</button>' : '');
+      document.querySelectorAll('[data-tpx]').forEach(b => b.onclick = () => { photos.splice(+b.dataset.tpx, 1); drawP(); }); if ($('#tpadd')) $('#tpadd').onclick = () => $('#tpfile').click(); };
+    drawP(); $('#tpfile').onchange = async e => { const fs = [...e.target.files].slice(0, MAXP - photos.length); e.target.value = ''; for (const f of fs) { try { photos.push(await fitPhoto(f, 1200)); } catch (er) { toast('読み込めない写真がありました'); } } drawP(); };
+    $('#cancel').onclick = () => id ? trialSheet(id) : base ? trialSheet(base.id) : closeSheet();
+    $('#save').onclick = async () => {
+      readIngs(); readPrms();
+      const menu_id = $('#t_menu').value ? +$('#t_menu').value : null, title = $('#t_title').value.trim();
+      if (!menu_id && !title) { toast('メニューを選ぶか、試作の名前を入れてください'); return; }
+      const row = { menu_id, title: menu_id ? null : title, status: segVal('tst'), made_on: $('#t_date').value || null, made_by: $('#t_by').value || S.me.id, changed: $('#t_chg').value.trim(),
+        ingredients: ings.filter(r => r.name || r.qty), params: prms.filter(p => p.k || p.v), yield_qty: parseFloat($('#t_yq').value) || null, yield_unit: $('#t_yu').value.trim(),
+        steps: $('#t_steps').value, notes: $('#t_notes').value, next_action: $('#t_next').value, photos };
+      const btn = $('#save'); btn.disabled = true; btn.textContent = '保存中…';
+      try { row.thumb = photos[0] ? await squareFromData(photos[0], 300) : null;
+        let saved;
+        if (id) { const moved = groupKey({ menu_id, title }) !== groupKey(src); if (moved) row.version = Math.max(0, ...S.trials.filter(x => x.id !== id && groupKey(x) === groupKey({ menu_id, title })).map(x => x.version)) + 1;
+          saved = await api.save('noclock_trials', id, row); Object.assign(src, saved, { media: [...photos] }); if (!DEMO) delete src.photos; saved = src; }
+        else { row.version = Math.max(0, ...S.trials.filter(x => groupKey(x) === groupKey({ menu_id, title })).map(x => x.version)) + 1; row.author = S.me.id; if (DEMO) row.created_at = new Date().toISOString();
+          saved = await api.add('noclock_trials', row); saved.media = [...photos]; if (!S.trials.includes(saved)) S.trials.push(saved); }
+        render(); trialSheet(saved.id); toast(id ? '保存しました' : `v${saved.version} を記録しました`);
+      } catch (e) { btn.disabled = false; btn.textContent = id ? '保存' : '記録する'; fail(e); }
+    };
+  });
+}
+
+function ingsView() {
+  const q = (S.iq || '').trim(), list = S.ingredients.filter(i => !q || [i.name, i.supplier, i.note].join(' ').includes(q)).sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+  return `<div class="note" style="margin-top:12px">ここに材料の値段を登録すると、試作の原価が自動で計算されます。試作で書く材料名と同じ名前にしてください。</div>
+    <button class="btn wide" id="ingNew" style="margin-top:10px">＋ 材料を登録</button>
+    <div class="toolbar"><input class="search" id="iq" placeholder="さがす" value="${esc(S.iq || '')}"></div>
+    ${list.length ? `<div class="flist">${list.map(i => { const up = unitPrice(i); return `<button class="frow" data-ing="${i.id}"><span class="fb"><span class="fn">${esc(i.name)}</span>
+      <span class="fm"><span>${i.pack_price ? `¥${(+i.pack_price).toLocaleString()} / ${fmtQ(i.pack_qty)}${esc(i.unit)}` : '価格未登録'}</span>${i.supplier ? `<span>${esc(i.supplier)}</span>` : ''}${i.note ? `<span class="fw">${esc(i.note)}</span>` : ''}</span></span>
+      <span class="iup">${up != null ? `¥${up < 1 ? up.toFixed(2) : up < 10 ? up.toFixed(1) : Math.round(up)}<small>/${esc(i.unit)}</small>` : '—'}</span></button>`; }).join('')}</div>` : '<div class="empty">まだ材料がありません</div>'}`;
+}
+function ingSheet(id) {
+  const i = id ? S.ingredients.find(x => x.id === id) : { name: '', pack_price: '', pack_qty: '', unit: 'g', supplier: '', note: '' }; if (!i) return;
+  const used = id ? S.trials.filter(t => (t.ingredients || []).some(r => nrm(r.name) === nrm(i.name))).length : 0;
+  openSheet(`<h3>${id ? '材料を編集' : '材料を登録'}</h3>
+    <label class="field"><span>材料名（試作で書く名前と同じに）</span><input id="g_n" value="${esc(i.name)}" placeholder="例：生クリーム35%"></label>
+    <div class="row2"><label class="field"><span>買った値段（円）</span><input id="g_p" inputmode="numeric" value="${esc(i.pack_price ?? '')}" placeholder="例：650"></label>
+      <label class="field"><span>内容量</span><input id="g_q" inputmode="decimal" value="${esc(i.pack_qty ?? '')}" placeholder="例：1000"></label></div>
+    <div class="field"><span>単位</span>${seg('g_u', ['g', 'ml', '個', '本', '枚'], i.unit || 'g')}</div>
+    <div class="note" id="g_up"></div>
+    <label class="field"><span>仕入先</span><input id="g_s" value="${esc(i.supplier || '')}" placeholder="例：〇〇製菓材料店"></label>
+    <label class="field"><span>メモ</span><input id="g_m" value="${esc(i.note || '')}" placeholder="例：業務用・12/1の見積"></label>
+    ${used ? `<div class="note">${used}回の試作で使われています</div>` : ''}
+    <div class="actions"><button class="btn ghost" id="cancel">やめる</button><button class="btn" id="save">保存</button></div>
+    ${id ? '<div class="actions"><button class="btn danger" id="del">この材料を削除</button></div>' : ''}`, () => {
+    bindSeg();
+    const sh = () => { const up = unitPrice({ pack_price: +$('#g_p').value, pack_qty: +$('#g_q').value }); $('#g_up').textContent = up != null ? `1${segVal('g_u')}あたり ¥${up < 10 ? up.toFixed(2) : Math.round(up)}` : '値段と内容量を入れると、1gあたりの値段が出ます'; };
+    $('#g_p').oninput = sh; $('#g_q').oninput = sh; document.querySelector('[data-seg="g_u"]').addEventListener('click', () => setTimeout(sh)); sh();
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => { const row = { name: $('#g_n').value.trim(), pack_price: parseInt($('#g_p').value) || null, pack_qty: parseFloat($('#g_q').value) || null, unit: segVal('g_u'), supplier: $('#g_s').value.trim(), note: $('#g_m').value.trim() };
+      if (!row.name) { toast('材料名を入れてください'); return; }
+      if (S.ingredients.some(x => x.id !== id && nrm(x.name) === nrm(row.name))) { toast('同じ名前の材料がもうあります'); return; }
+      try { if (id) Object.assign(i, await api.save('noclock_ingredients', id, row)); else { row.created_by = S.me.id; if (DEMO) row.created_at = new Date().toISOString(); const s2 = await api.add('noclock_ingredients', row); if (!S.ingredients.includes(s2)) S.ingredients.push(s2); }
+        closeSheet(); render(); toast('保存しました'); } catch (e) { fail(e); } };
+    if ($('#del')) twoStepDelete($('#del'), async () => { await api.del('noclock_ingredients', id); S.ingredients = S.ingredients.filter(x => x.id !== id); closeSheet(); render(); toast('削除しました'); });
+  });
+}
+
+/* ---------- キャラメル学（勉強ページ） ---------- */
+const STUDY = [{"id": "basic", "title": "キャラメルとカラメルの違い", "lead": "まずは言葉と仕組みの整理から", "body": "【カラメル】\n・砂糖だけ（または砂糖と水）を加熱して、茶色く色づかせたもの\n・苦味と香ばしさが主役。プリンのカラメルソース、ブリュレの表面など\n・起きているのは「カラメル化」：砂糖そのものが熱で分解・結びつき直して、色と香りができる\n【キャラメル】\n・砂糖に、生クリーム・牛乳・バターなどの乳製品や油脂を加えて煮詰めたもの\n・ミルクのコクとまろやかさがある。ソース、生キャラメル、粒キャラメルなど\n・カラメル化に加えて「メイラード反応」（糖と乳のたんぱく質の反応）が起き、ミルキーで香ばしい香りが生まれる\n【N o'clockで覚えておきたいこと】\n・同じ「キャラメル味」でも、苦味寄り（カラメル寄り）か、ミルク寄りか、で印象が大きく変わる\n・味の設計は「甘い ⇔ 苦い」「軽い ⇔ 濃厚」の2つの軸で考えると、試作の方向を決めやすい"}, {"id": "temp", "title": "温度と状態のものさし", "lead": "何℃で何になるか。キャラメルは温度がすべて", "body": "【砂糖を煮詰めた時の段階（目安）】\n・106〜112℃：糸状。シロップ、ジャム\n・112〜116℃：ソフトボール。ファッジ、やわらかいキャラメル\n・118〜120℃：ファームボール。ソフトキャラメル（粒）\n・121〜130℃：ハードボール。ヌガー、かためのキャラメル\n・132〜143℃：ソフトクラック。トフィー\n・146〜154℃：ハードクラック。べっこう飴、ブリトル（ナッツ入り飴）\n・160〜170℃：薄い色のカラメル。甘さが強く、香りはやさしい\n・170〜180℃：琥珀〜こげ茶。苦味と香ばしさが増える「焦がしキャラメル」の領域\n・185℃〜：苦味が強くなり、190℃を超えると焦げの味が勝ちやすい\n【使い方のコツ】\n・数字はあくまで目安。乳製品の量や鍋の大きさで、同じ温度でも仕上がりが変わる\n・1〜2℃の違いで、粒キャラメルのかたさは大きく変わる。試作では必ず温度を記録する\n・火を止めても、鍋の余熱で温度は上がり続ける。狙いの温度の少し手前で火を止める\n・温度計は使う前に、沸騰したお湯で100℃前後を指すか確かめる"}, {"id": "science", "title": "キャラメルの科学", "lead": "色・香り・かたさは、どうやって生まれるのか", "body": "【カラメル化】\n・砂糖（ショ糖）が熱で分解して、ブドウ糖と果糖に分かれ、さらに壊れたり結びついたりして、茶色い色と数百種類の香りの成分ができる\n・ショ糖は160℃前後から急に色づく。果糖はもっと低い温度で色づきやすい\n・バターのような香り、ナッツのような香り、焦げた苦味などが、温度が上がるほど増える\n【メイラード反応】\n・糖と、たんぱく質（アミノ酸）が反応して、茶色い色と香ばしい香りができる\n・ミルクキャラメル特有の「ミルキーで香ばしい」香りは、主にこれ\n・カラメル化より低い温度でも、時間をかけると進む（生キャラメルやダルセ・デ・レチェがゆっくり色づくのはこのため）\n【結晶化（ジャリジャリの正体）】\n・煮詰めた砂糖は、きっかけがあると元の砂糖の結晶に戻ろうとする\n・きっかけ：鍋のふちに残った砂糖の粒、混ぜすぎ、ほこり・不純物\n・防ぐもの：水あめ・ブドウ糖（ほかの糖が混ざると結晶しにくい）、レモン汁などの酸（砂糖が分解されて結晶しにくくなる＝転化）\n【かたさを決めるもの】\n・最後に残った水分の量。温度が高いほど水分が少なく、かたくなる\n・乳脂肪やバターが多いほど、口どけがやわらかくなる"}, {"id": "methods", "title": "作り方の基本", "lead": "ドライ製法とウェット製法、ソースの基本の比率", "body": "【ドライ製法】\n・砂糖だけを鍋に入れて、直接溶かして色づける\n＋ 早い。色と香りが濃く出やすい\n− 焦げやすく、ムラになりやすい。慣れが必要\n【ウェット製法】\n・砂糖に少量の水（砂糖の3割前後）を加えて煮溶かしてから色づける\n＋ 温度が均一に上がり、失敗しにくい。量産や同じ味の再現に向く\n− 水を飛ばす分、時間がかかる。混ぜると結晶しやすいので、鍋を回して混ぜる\n【キャラメルソースの基本の比率（目安）】\n・砂糖100：生クリーム100〜150：バター10〜30、塩は全体の0.5〜1%\n・生クリームが多いほど、ゆるく軽く、少ないほど、濃く固まりやすい\n【基本の手順】\n1. 生クリームを温めておく（冷たいと急に固まり、はねて危ない）\n2. 砂糖を色づける（狙いの色の少し手前で火を弱める）\n3. 火を止めて、温めた生クリームを少しずつ加えて混ぜる（大きく沸き上がる）\n4. バターと塩を加えて混ぜ、必要なら弱火で煮詰めて濃さを調整する\n5. こして、清潔な容器に移し、冷ます\n【生キャラメルと粒キャラメル】\n・材料は似ていて、違いは主に煮詰める温度（＝残る水分）\n・生キャラメルはやわらかく水分が多い（要冷蔵のものが多い）。粒キャラメルはさらに高い温度まで煮詰めて固める"}, {"id": "ingredients", "title": "材料の役割", "lead": "同じレシピでも、材料を1つ変えるだけで別物になる", "body": "【砂糖】\n・グラニュー糖：雑味がなく、色と香りがきれいに出る。基本はこれ\n・きび糖・てんさい糖：コクとミネラルの風味。色が早くつく\n・黒糖・ブラウンシュガー：強いコク。バタースコッチのような味に\n【水あめ・ブドウ糖】\n・結晶化を防ぎ、つやと粘りを出す。粒キャラメルや生キャラメルでよく使う\n【生クリーム】\n・乳脂肪35%前後：軽くて口どけがいい。ソース向き\n・乳脂肪45%前後：コクが強く濃厚。生キャラメル向き\n・植物性クリームは味と乳化の安定が違うので、置き換えると別物になる\n【牛乳・練乳】\n・乳たんぱくが多いと、メイラード反応でミルキーな香りが強くなる\n【バター】\n・香り、口どけ、つや。発酵バターは香りが華やか。有塩バターで塩キャラメルにもできる\n【塩】\n・甘さを引き締め、香りを立たせる。量を少し変えるだけで印象が大きく変わる\n・ゲランドの塩など粒の大きい塩を最後に散らすと、食感のアクセントになる\n【酸（レモン汁など）】\n・少量で結晶化を防ぐ。入れすぎると酸味が出る\n【香りづけ】\n・バニラ、コーヒー、ラム・ウイスキー、スパイスなど。キャラメルが温かいうちに入れると香りが飛びやすい"}, {"id": "types", "title": "キャラメルの種類", "lead": "お店で出せる・売れる形をひととおり知る", "body": "【ソース】\n・キャラメルソース：ラテ、パンケーキ、アイスにかける。生クリームでゆるめる\n・塩バターキャラメルソース：有塩バターや塩を効かせた、甘じょっぱい味\n【食べるキャラメル】\n・生キャラメル：やわらかく、口の中ですぐ溶ける。要冷蔵が多い\n・ソフトキャラメル（粒キャラメル）：噛むとやわらかく伸びる\n・ハードキャラメル：高温で煮詰めた、かたい飴のようなもの\n・トフィー：バターを多く使い、高温で煮詰めた、かためのキャラメル\n・バタースコッチ：ブラウンシュガーとバターで作る、コクの強い味\n・ファッジ：あえて細かく結晶させた、ほろっと崩れる食感\n・ブリトル：ナッツを入れて固めた、パリパリの飴\n【ほかの素材と合わせたもの】\n・ダルセ・デ・レチェ：牛乳と砂糖をじっくり煮詰めた、中南米のミルクジャム\n・キャラメリゼ：ナッツや果物、ブリュレの表面などを、砂糖で焦がしてコーティングすること\n・クレーム・ブリュレ：表面の砂糖をバーナーで焦がして、パリッと割る\n・プリンのカラメル：砂糖と水だけのカラメル。苦味が主役"}, {"id": "history", "title": "キャラメルの歴史", "lead": "世界と日本で、キャラメルはどう広まったか", "body": "【塩バターキャラメル（フランス・ブルターニュ）】\n・ブルターニュ地方は有塩バターの文化で知られる地域\n・塩バターキャラメル（Caramel au Beurre Salé、略してCBS）は、ブルターニュのキブロンで1977年に店を開いた菓子職人アンリ・ル・ルーが生み出したとされる\n・1980年にフランスの菓子の賞を受け、世界に広まった\n【日本のミルクキャラメル】\n・森永製菓が、1913年6月10日に「ミルクキャラメル」を発売（6月10日は「ミルクキャラメルの日」）\n・当初はバラ売りで、日本の湿気の多い気候に合わず溶けやすいなどの課題があった\n・1914年の東京大正博覧会で、紙のサックに20粒入りで売り出したことが人気のきっかけになった\n【生キャラメルブーム】\n・北海道の花畑牧場が2007年に「生キャラメル」を発売し、2008〜2009年ごろに大きなブームになった\n・ブームは急に広がり、急に落ち着いた。話題性だけに頼らず、長く選ばれる理由を作ることが大事という学びにもなる\n【N o'clockにとってのヒント】\n・塩バターキャラメルは「土地の素材」から生まれた。自分たちの店も、何を軸にするかで物語が作れる\n・定番になったキャラメルは、味だけでなく「持ち歩ける形」「手土産になる形」で広まった"}, {"id": "trouble", "title": "失敗と対策", "lead": "よくある失敗は、ほとんど原因が決まっている", "body": "【ジャリジャリする（結晶化）】\n・原因：鍋のふちの砂糖の粒、混ぜすぎ、不純物\n・対策：水でぬらした刷毛で鍋のふちを落とす／ウェット製法では混ぜずに鍋を回す／水あめやレモン汁を少し入れる\n【苦すぎる・焦げた】\n・原因：温度の上げすぎ、余熱、鍋が薄い\n・対策：狙いより5〜10℃手前で火を止める／厚手の鍋を使う／色見本の写真と見比べる\n【油が分離する】\n・原因：急な温度変化、バターや生クリームの温度差、煮詰めすぎ\n・対策：材料を温めてから加える／少量のお湯や生クリームを加えて混ぜ直す／ハンドブレンダーで乳化させる\n【かたすぎる・やわらかすぎる】\n・原因：最後の温度が1〜2℃違う、温度計のずれ、測る位置\n・対策：温度計を沸騰したお湯で確かめる／鍋の中心を測る／冷水に少し落として固さを見る\n【生クリームを入れたら固まった・はねた】\n・原因：冷たい生クリームを一気に入れた\n・対策：生クリームは温めて、少しずつ加える。長いへらと手袋を使う\n【色ムラ・一部だけ焦げる】\n・原因：火が強すぎる、鍋の一部だけ熱い\n・対策：中火〜弱火で、鍋を回して均一にする"}, {"id": "tools", "title": "道具", "lead": "そろえておくと、試作の再現性がぐっと上がる", "body": "【必須】\n・厚手の鍋（多層のステンレスや銅）：熱が均一に回り、焦げにくい\n・デジタル温度計（差し込むタイプ）：0.1℃単位で、鍋の中心の温度を測る\n・はかり（0.1g単位）：塩や香料など少量の材料を正確に\n・耐熱のゴムべら、ぬれ刷毛\n・耐熱手袋・長袖\n【あると便利】\n・ハンドブレンダー：分離した時の乳化に\n・赤外線温度計：表面の温度しか測れないので、仕上げの確認用に\n・シリコンの型・クッキングシート：粒キャラメルを固める\n・ガスバーナー：ブリュレの表面を焦がす\n・色見本カード：狙いの色を写真で並べておくと、人による差が減る\n・キッチンタイマー（このアプリの試作ノートにもある）"}, {"id": "safety", "title": "安全と衛生", "lead": "キャラメルは、お湯よりはるかに熱い", "body": "【やけどを防ぐ】\n・煮詰めたキャラメルは170℃前後になり、肌に付くとはがれにくく、重いやけどになりやすい\n・長袖、耐熱手袋、長いへらを使う。生クリームを加える時は顔を近づけない\n・すぐ冷やせるように、冷水を用意しておく\n・作業中に味見をしない（冷ましてから）\n【衛生】\n・水分の多いキャラメル（生キャラメル・ソース）は傷みやすい。冷蔵で保存し、作った日を書く\n・容器は清潔なものを使い、使う分だけ取り出す\n・乳製品が入るので、アレルゲンは「乳」の表示が必要。ナッツ入りはナッツも\n・お店の衛生管理計画（HACCP）に、温度・日付・担当の記録を入れる"}, {"id": "storage", "title": "保存と日持ち", "lead": "売るなら、日持ちの根拠が必要", "body": "【水分と日持ちの関係】\n・水分が多いほど、日持ちは短くなる（生キャラメル・ソース ＜ ソフトキャラメル ＜ ハードキャラメル）\n・かたいキャラメルは湿気を吸うとべたつく。個包装と乾燥剤で守る\n【保存の目安の考え方】\n・生キャラメル・ソース：冷蔵が基本。お店では作った日と使い切る日を決める\n・ソフトキャラメル：常温で売る商品も多いが、レシピと包装しだい\n・数字は商品ごとに違うので、物販にするなら検査機関の保存試験で決める\n【包装】\n・個包装は湿気を防ぎ、衛生的で、手土産にもしやすい\n・包装した商品には、名称・原材料・アレルゲン・内容量・期限・保存方法・製造者の表示が必要"}, {"id": "pairing", "title": "味の組み合わせ", "lead": "キャラメルは「合わせる相手」で表情が変わる", "body": "【定番の相性】\n・塩：甘さを引き締める。塩バターキャラメル\n・コーヒー：苦味どうしがなじむ。焦がしキャラメルラテ\n・ナッツ（アーモンド・ヘーゼルナッツ・くるみ）：香ばしさが重なる\n・バナナ・りんご・洋なし：果物の甘酸っぱさが合う\n・チョコレート：コクが増える\n・バニラ：香りが丸くなる\n【意外な相性】\n・ウイスキー・ラム：樽の香りとキャラメルの香りが近い。夜のカクテルに\n・チーズ（ブルーチーズ・クリームチーズ）：塩気とコク\n・味噌・しょうゆ：日本らしい甘じょっぱさ（みたらしの考え方）\n・ほうじ茶・紅茶：香ばしさが合う\n・柑橘（オレンジ・ゆず）：苦味と香りがさわやかに\n・スパイス（シナモン・カルダモン・黒こしょう）：大人っぽい味に\n【味を設計する2つの軸】\n・甘い ⇔ 苦い（焦がしの強さ）\n・軽い ⇔ 濃厚（乳脂肪・バターの量）\n・看板商品が、この地図のどこにあるかを全員で共有しておくと、試作がぶれない"}, {"id": "trial", "title": "試作のチェックリスト", "lead": "試作ノートに何を書けば、次につながるか", "body": "【毎回記録すること】\n・材料と分量（g単位）、メーカー・ロット\n・温度（火を止めた温度、仕上がりの温度）と時間\n・鍋の種類と大きさ、火の強さ\n・室温・湿度（湿気でかたさが変わる）\n・仕上がりの写真（色見本と並べて）\n【試作のルール】\n1. 1回に変えるのは1つだけ（温度か、塩か、生クリームか）\n2. 「今回変えたこと」を必ず書く\n3. 試食は、できれば何を変えたか知らせずに（目隠しで）\n4. 評価は数字で（甘さ・苦味・香り・食感・見た目・総合）\n5. 「次にやること」を書いて終わる\n【いいレシピの条件】\n・誰が作っても同じ味になる（手順書だけで再現できる）\n・お店のピーク時のスピードで作れる\n・原価率が目標（25%以下）に収まる\n・日持ちとオペレーションに無理がない"}, {"id": "words", "title": "用語集", "lead": "メンバーで言葉をそろえるために", "body": "【用語】\n・カラメル化：砂糖が熱で分解して、色と香りができること\n・メイラード反応：糖とたんぱく質が反応して、色と香りができること\n・転化糖：ショ糖がブドウ糖と果糖に分かれたもの。結晶しにくい\n・結晶化：煮詰めた砂糖が、元の砂糖の粒に戻ってジャリジャリすること\n・ドライ製法／ウェット製法：砂糖だけで溶かすか、水を加えて溶かすか\n・キャラメリゼ：砂糖で焦がしてコーティングすること\n・デグラッセ：色づいた砂糖に液体（生クリームなど）を加えて溶きのばすこと\n・乳化：油と水分がなめらかに混ざった状態\n・CBS：Caramel au Beurre Salé（塩バターキャラメル）の略\n・ダルセ・デ・レチェ：牛乳と砂糖を煮詰めた中南米のミルクジャム\n・水分活性：食品の中で菌が使える水の量の目安。低いほど日持ちしやすい"}];
+const QUIZ = [{"q": "キャラメルとカラメルの一番の違いは？", "a": ["キャラメルには乳製品や油脂が入る", "カラメルの方が甘い", "キャラメルは焦がさない", "使う砂糖の種類"], "ok": 0, "why": "カラメルは砂糖（と水）だけ。キャラメルは乳製品や油脂を加えて煮詰めたもの。"}, {"q": "ミルクキャラメルの「ミルキーで香ばしい」香りを主に生む反応は？", "a": ["メイラード反応", "発酵", "酸化", "結晶化"], "ok": 0, "why": "糖と乳のたんぱく質が反応するメイラード反応。カラメル化と一緒に起きる。"}, {"q": "キャラメルがジャリジャリになる原因として正しいのは？", "a": ["鍋のふちに残った砂糖の粒", "生クリームを温めたこと", "厚手の鍋を使ったこと", "塩を入れたこと"], "ok": 0, "why": "残った砂糖の粒や混ぜすぎが、結晶化のきっかけになる。"}, {"q": "生クリームを加える前にやるべきことは？", "a": ["温めておく", "冷やしておく", "泡立てておく", "塩を混ぜておく"], "ok": 0, "why": "冷たいと急に固まり、はねて危ない。温めて少しずつ加える。"}, {"q": "焦がしキャラメルの苦味と香ばしさが増えてくる温度帯は？", "a": ["170〜180℃", "106〜112℃", "118〜120℃", "132〜143℃"], "ok": 0, "why": "160〜170℃はまだ甘さが主役。170〜180℃で苦味と香ばしさが増える。"}, {"q": "試作で一番大事なルールは？", "a": ["1回に変えるのは1つだけ", "毎回レシピを大きく変える", "温度は記録しなくていい", "作った人だけで試食する"], "ok": 0, "why": "何が効いたかを分かるようにするため、変えるのは1回に1つ。"}, {"q": "塩バターキャラメルが生まれたとされるフランスの地方は？", "a": ["ブルターニュ", "プロヴァンス", "アルザス", "ノルマンディー"], "ok": 0, "why": "有塩バターの文化があるブルターニュ。キブロンの菓子職人アンリ・ル・ルーが生み出したとされる。"}, {"q": "森永製菓が「ミルクキャラメル」を発売したのは何年？", "a": ["1913年", "1899年", "1945年", "1964年"], "ok": 0, "why": "1913年6月10日。翌1914年の東京大正博覧会で紙サック入りが人気になった。"}];
+const TEMPS = [[106, 112, '糸状', 'シロップ・ジャム', '#fbf3df'], [112, 116, 'ソフトボール', 'ファッジ・やわらかいキャラメル', '#f8e9c4'], [118, 120, 'ファームボール', 'ソフトキャラメル（粒）', '#f4dca3'], [121, 130, 'ハードボール', 'ヌガー・かためのキャラメル', '#efcd84'],
+  [132, 143, 'ソフトクラック', 'トフィー', '#e8b965'], [146, 154, 'ハードクラック', 'べっこう飴・ブリトル', '#dfa24a'], [160, 170, '薄い色のカラメル', '甘さが主役・香りはやさしい', '#c98232'], [170, 180, '琥珀〜こげ茶', '焦がしキャラメルの領域', '#9c5a1e'], [185, 195, '濃いこげ茶', '苦味が強い・焦げに注意', '#5e3110']];
+const studyKey = () => 'noclock_study_' + (S.me?.id || 'me');
+const studyRead = () => { try { return new Set(JSON.parse(localStorage.getItem(studyKey()) || '[]')); } catch (e) { return new Set(); } };
+const studySave = set => { try { localStorage.setItem(studyKey(), JSON.stringify([...set])); } catch (e) {} };
+const tempRuler = () => `<div class="truler">${TEMPS.map(([a, b, n, u, col]) => `<div class="tband" style="--tc:${col}"><span class="tt">${a}〜${b}℃</span><span class="tn">${n}</span><span class="tu">${u}</span></div>`).join('')}</div>`;
+function studyView() {
+  const read = studyRead(), q = (S.sq || '').trim();
+  const list = STUDY.filter(c => !q || (c.title + c.lead + c.body).includes(q));
+  return `<div class="stintro"><div><div class="stp">${read.size}<small> / ${STUDY.length}章</small></div><div class="stpl">読んだ章</div></div>
+      <div class="stbar"><i style="width:${read.size / STUDY.length * 100}%"></i></div>
+      <button class="btn sm" id="quizGo">理解度チェック（${QUIZ.length}問）</button></div>
+    <div class="toolbar"><input class="search" id="sq" placeholder="キャラメル学からさがす（例：結晶、塩、180℃）" value="${esc(S.sq || '')}"></div>
+    ${q ? `<div class="count">「${esc(q)}」が出てくる章：${list.length}</div>` : ''}
+    <div class="stlist">${list.map((c, i) => `<button class="stc ${read.has(c.id) ? 'read' : ''}" data-study="${c.id}"><span class="stn">${String(STUDY.indexOf(c) + 1).padStart(2, '0')}</span><span class="stb2"><span class="stt">${esc(c.title)}</span><span class="stl">${esc(c.lead)}</span></span>${read.has(c.id) ? '<span class="stok">読んだ</span>' : '<span class="chev">›</span>'}</button>`).join('') || '<div class="empty">見つかりませんでした</div>'}</div>
+    <div class="note" style="margin-top:14px">温度や比率は一般的な目安です。お店のレシピは、試作ノートで実際に確かめて決めましょう。</div>`;
+}
+function studySheet(id) {
+  const i = STUDY.findIndex(c => c.id === id); if (i < 0) return; const c = STUDY[i], read = studyRead(), q = (S.sq || '').trim();
+  let body = discHtml(c.body); if (q) { const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'); body = body.replace(/>([^<]+)</g, (m0, tx) => '>' + tx.replace(re, m => `<mark>${m}</mark>`) + '<'); }
+  openSheet(`<div class="sthead"><span class="stn big">${String(i + 1).padStart(2, '0')}</span><div><h3 style="margin:0">${esc(c.title)}</h3><div class="stl">${esc(c.lead)}</div></div></div>
+    ${c.id === 'temp' ? tempRuler() : ''}
+    <div class="disc study">${body}</div>
+    <div class="minibtns" style="margin-top:14px"><button type="button" class="btn ${read.has(c.id) ? 'ghost' : ''} sm" id="stRead">${read.has(c.id) ? '読んだ（取り消す）' : '読んだ'}</button>${['methods', 'trouble', 'trial', 'ingredients', 'temp'].includes(c.id) ? '<button type="button" class="btn ghost sm" id="stTrial">試作ノートで試す</button>' : ''}<button type="button" class="btn ghost sm" id="stCopy">共有用にコピー</button></div>
+    <div class="actions">${i > 0 ? `<button class="btn ghost" data-stgo="${STUDY[i - 1].id}">‹ 前の章</button>` : '<span></span>'}${i < STUDY.length - 1 ? `<button class="btn" data-stgo="${STUDY[i + 1].id}">次の章 ›</button>` : '<button class="btn" id="cancel">閉じる</button>'}</div>`, () => {
+    if ($('#cancel')) $('#cancel').onclick = closeSheet;
+    $('#stRead').onclick = () => { const r = studyRead(); r.has(c.id) ? r.delete(c.id) : r.add(c.id); studySave(r); render(); studySheet(id); };
+    if ($('#stTrial')) $('#stTrial').onclick = () => { closeSheet(); S.mtab = 'trials'; render(); };
+    $('#stCopy').onclick = async () => { try { await navigator.clipboard.writeText(`■ ${c.title}\n${c.body}`); toast('コピーしました'); } catch (e) { toast('コピーできませんでした'); } };
+    document.querySelectorAll('[data-stgo]').forEach(b => b.onclick = () => { const r = studyRead(); r.add(c.id); studySave(r); render(); studySheet(b.dataset.stgo); document.querySelector('.sheet')?.scrollTo?.(0, 0); });
+  });
+}
+function quizSheet() {
+  const qs = QUIZ.map(x => ({ ...x, order: x.a.map((_, i) => i).sort(() => Math.random() - .5) })).sort(() => Math.random() - .5); let n = 0, score = 0;
+  const draw = () => { if (n >= qs.length) { openSheet(`<h3>結果</h3><div class="qres"><b>${score}</b><small> / ${qs.length}問 正解</small></div><div class="note" style="text-align:center">${score === qs.length ? '全問正解。キャラメル博士です' : score >= qs.length * 0.7 ? 'よくできました。間違えた所の章を読み直そう' : '章を読んでから、もう一度挑戦しよう'}</div>
+      <div class="actions"><button class="btn ghost" id="cancel">閉じる</button><button class="btn" id="qAgain">もう一度</button></div>`, () => { $('#cancel').onclick = closeSheet; $('#qAgain').onclick = quizSheet; if (score === qs.length) FX.confetti(); }); return; }
+    const x = qs[n];
+    openSheet(`<div class="qnum">第${n + 1}問 / ${qs.length}</div><h3 style="margin-top:4px">${esc(x.q)}</h3><div class="qopts">${x.order.map(i => `<button type="button" class="qo" data-qo="${i}">${esc(x.a[i])}</button>`).join('')}</div><div id="qwhy"></div>
+      <div class="actions"><button class="btn ghost" id="cancel">やめる</button><button class="btn hidden" id="qNext">${n === qs.length - 1 ? '結果を見る' : '次の問題'}</button></div>`, () => {
+      $('#cancel').onclick = closeSheet;
+      document.querySelectorAll('[data-qo]').forEach(b => b.onclick = () => { if ($('.qo.ok,.qo.ng')) return; const ok = +b.dataset.qo === x.ok; if (ok) score++;
+        b.classList.add(ok ? 'ok' : 'ng'); document.querySelector(`[data-qo="${x.ok}"]`).classList.add('ok');
+        $('#qwhy').innerHTML = `<div class="qwhy ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>${esc(x.why)}</div>`; $('#qNext').classList.remove('hidden'); });
+      $('#qNext').onclick = () => { n++; draw(); };
+    });
+  };
+  draw();
+}
+
 /* ---------- 部屋 ---------- */
 function roomsView() {
   const order = [...S.members].sort((a, b) => (b.user_id === S.me.id) - (a.user_id === S.me.id));
@@ -1676,7 +2125,7 @@ const multiVal = n => [...document.querySelectorAll(`[data-seg="${n}"] button.on
 const sel = (id, arr, cur) => `<select id="${id}">${arr.map(x => `<option ${x === cur ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
 const wholine = r => r.updated_by ? `<div class="wholine">最終更新：${esc(r.updated_by)}　${r.updated_at ? new Date(r.updated_at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}</div>` : '';
 function lockSheet() { document.querySelectorAll('.sheet input, .sheet select, .sheet textarea').forEach(el => el.disabled = true); document.querySelectorAll('.sheet .seg').forEach(el => el.classList.add('ro')); }
-function twoStepDelete(btn, fn) { btn.onclick = async () => { if (btn.dataset.sure !== '1') { btn.dataset.sure = '1'; btn.textContent = 'もう一度押すと削除します'; return; } try { await fn(); } catch (e) { fail(e); } }; }
+function twoStepDelete(btn, fn, msg = 'もう一度押すと削除します') { btn.onclick = async () => { if (btn.dataset.sure !== '1') { btn.dataset.sure = '1'; btn.textContent = msg; return; } try { await fn(); } catch (e) { fail(e); } }; }
 
 function taskSheet(id) {
   const t = id ? S.tasks.find(x => x.id === id) : { phase: S.f.phase || PHASES[0], status: '未着手', category: S.f.cat || CATS[0].k, sub: S.f.sub || '', owner: '', title: '', detail: '', cost: '', note: '', memo: '', start_days: null, due_days: null, assignees: S.f.member && S.f.member !== 'none' ? [S.f.member] : [] };
@@ -1914,6 +2363,15 @@ function bind() {
   all('[data-goview]', el => { window.scrollTo(0, 0); go(el.dataset.goview); });
   all('[data-meet]', el => meetingSheet(+el.dataset.meet));
   all('[data-menu]', el => menuSheet(+el.dataset.menu));
+  all('[data-mtab]', el => { S.mtab = el.dataset.mtab; render(); });
+  all('[data-trial]', el => trialSheet(+el.dataset.trial));
+  all('[data-study]', el => studySheet(el.dataset.study));
+  on('#quizGo', 'click', () => quizSheet());
+  all('[data-ing]', el => ingSheet(+el.dataset.ing));
+  on('#trAdd', 'click', () => trialEditSheet(null));
+  on('#trTimer', 'click', () => timerSheet());
+  on('#ingNew', 'click', () => ingSheet(null));
+  [['#tq', 'tq'], ['#iq', 'iq'], ['#sq', 'sq']].forEach(([sel, key]) => { const q = $(sel); if (!q) return; q.oninput = () => { S[key] = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; render(); const n = $(sel); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }, 350); }; });
   all('[data-folder]', el => { S.folderId = el.dataset.folder ? +el.dataset.folder : null; S.fq = ''; render(); window.scrollTo(0, 0); });
   all('[data-file]', el => fileSheet(+el.dataset.file));
   all('[data-fsort]', el => { S.fsort = el.dataset.fsort; render(); });
@@ -1989,7 +2447,7 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
 $('#meBtn').addEventListener('click', () => { S.roomTab = 'members'; go('rooms', { room: S.me.id }); });
 $('#gearBtn').addEventListener('click', () => go('settings'));
 $('#filesBtn').addEventListener('click', () => { S.fq = ''; go('files'); });
-$('#fab').addEventListener('click', () => S.view === 'menu' ? menuEditSheet(null) : S.view === 'schedule' ? meetingSheet(null) : S.view === 'tasks' ? taskSheet(null) : S.view === 'decisions' ? decSheet(null) : noteSheet(null));
+$('#fab').addEventListener('click', () => S.view === 'menu' ? (S.mtab === 'trials' ? trialEditSheet(null) : S.mtab === 'ings' ? ingSheet(null) : menuEditSheet(null)) : S.view === 'schedule' ? meetingSheet(null) : S.view === 'tasks' ? taskSheet(null) : S.view === 'decisions' ? decSheet(null) : noteSheet(null));
 
 
 
@@ -2166,7 +2624,7 @@ async function enter() {
   await api.loadAll();
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
   $('#demoBar').classList.toggle('hidden', !DEMO);
-  setHeader(); go('home'); api.live(); touchSeen();
+  setHeader(); go('home'); api.live(); touchSeen(); drawTimers();
 }
 let lastTouch = 0;
 function touchSeen() { const now = Date.now(); if (now - lastTouch < 5 * 60e3) return; lastTouch = now; api.touch(); }
