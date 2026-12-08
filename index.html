@@ -383,6 +383,8 @@ nav.tabs button.on svg{color:#fff;stroke:#fff}
 .relc .chev{font-size:18px}
 details.relEdit{margin-top:8px}details.relEdit summary{font-size:13px;color:var(--sub);cursor:pointer;padding:4px 0}
 .disc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.durtag{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--sub);white-space:nowrap}
+.durwarn{display:inline-flex;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;background:var(--amberbg);color:var(--amber);white-space:nowrap}
 .donetag{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--greenbg);color:var(--green);white-space:nowrap}
 .donetag.late{background:var(--amberbg);color:var(--amber)}
 /* files */
@@ -421,11 +423,11 @@ body.has3d .flist{background:color-mix(in srgb,var(--card) 82%,transparent);-web
 .btn[disabled]{opacity:.45}
 /* キャラメル学 */
 #mtabSeg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#mtabSeg button{padding:0 2px;white-space:nowrap}
-.sttop{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;padding:12px 14px;margin-bottom:12px;color:#fbefdf;background:linear-gradient(120deg,#3a2414,#6b3f1d 55%,#b7712f);box-shadow:0 8px 22px rgba(58,36,20,.25)}
-.sttop .sti{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.14)}.sttop .sti svg{width:24px;height:24px}
-.sttop .stx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.sttop .stx b{font-family:"Shippori Mincho","Zen Kaku Gothic New",serif;font-size:17px;letter-spacing:.06em}.sttop .stx small{font-size:11.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sttop .stpr{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;width:52px}.sttop .stpr .stbar{width:100%;height:5px;background:rgba(255,255,255,.22)}.sttop .stpr small{font-size:11px;opacity:.85}
-.sttop .chev{color:#fbefdf;opacity:.7}
+.sttop{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:999px;padding:5px 12px 5px 6px;margin-bottom:10px;color:var(--ink);background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line);box-shadow:none}
+.sttop .sti{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--caramel)}.sttop .sti svg{width:15px;height:15px}
+.sttop .stx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.sttop .stx b{font-size:13px;font-weight:700;letter-spacing:.04em}
+.sttop .stpr{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;width:52px}.sttop .stpr .stbar{width:100%;height:4px}.sttop .stpr small{font-size:10.5px;color:var(--sub)}
+.sttop .chev{color:var(--sub)}
 .stback{border:0;background:none;color:var(--sub);font-weight:700;font-size:14px;padding:4px 2px;margin-bottom:8px}
 .b-study{--bg1:linear-gradient(135deg,#3a2414,#6b3f1d 55%,#c8823a);--sh:#3a2414}
 .stintro{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
@@ -658,6 +660,70 @@ a.alink{color:#b5651d;text-decoration:underline;text-underline-offset:2px;word-b
 .dutyedit{display:flex;flex-wrap:wrap;gap:8px}
 .dutyedit .badge{gap:6px;padding-right:6px}
 .dutyedit .badge button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;padding:0}
+
+/* ===== デザイン調整：枠線を減らして、余白・面・影で区切る ===== */
+:root{--soft-shadow:0 1px 2px rgba(74,42,20,.04),0 8px 24px rgba(74,42,20,.07)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--soft-shadow:0 1px 2px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.25)}}
+/* カード類：枠線をなくし、やわらかい影だけに */
+.card,.item,.ring,.cat,.kpi,.mini,.mcard,.flist,.tgroup,.stc,.stintro,.mt,.note-c,.room,.duty,.month,.gwrap,.relc,.qo,.door .frame{border-color:transparent!important}
+.card,.item,.ring,.cat,.kpi,.mini,.mcard,.flist,.tgroup,.stc,.stintro,.mt,.note-c{box-shadow:var(--soft-shadow)}
+.item{border-radius:16px}
+/* 一覧の区切り線はうすく */
+.mini li,.frow,.trow,.fpick{border-bottom-color:color-mix(in srgb,var(--line) 55%,transparent)!important}
+.tgh{border-bottom:0!important}
+/* 入力欄：枠線ではなく、うすい面で */
+.field input,.field select,.field textarea,.search,.scaler input,.irow input,.irow select,.prow input,.toolbar select,.sbar select,.needrow select{border:0!important;background:color-mix(in srgb,var(--soft) 60%,var(--card))!important;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s ease,background .15s ease}
+.field input:focus,.field select:focus,.field textarea:focus,.search:focus,.scaler input:focus,.irow input:focus,.irow select:focus,.prow input:focus{background:var(--card)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--caramel) 55%,transparent)}
+body.has3d .search{background:color-mix(in srgb,var(--card) 75%,transparent)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+/* チップ・切り替え：枠なしの面に */
+.chip{border:0!important;background:color-mix(in srgb,var(--card) 80%,transparent)}
+body.has3d .chip:not(.on){background:color-mix(in srgb,var(--card) 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.seg button{border:0!important;background:color-mix(in srgb,var(--soft) 70%,var(--card))}
+.seg button.on{box-shadow:inset 0 0 0 1.5px currentColor}
+.sheet .seg.pick button:not(.on),.sheet .seg button:not(.on){background:color-mix(in srgb,var(--soft) 70%,var(--card))!important}
+.seg.pick button:not(.on),#mtabSeg button:not(.on){background:color-mix(in srgb,var(--card) 75%,transparent)}
+.vchip{border:0!important;background:var(--soft)}
+.qo{background:var(--soft)}.qo.ok{box-shadow:inset 0 0 0 2px var(--green)}.qo.ng{box-shadow:inset 0 0 0 2px var(--red)}
+/* 中の小さな箱は、背景を控えめに */
+.memo,.mtxt,.fmeta2>div,.mnums>div,.prm,.itab,.ctab,.relc,.cmt .cb,.disc{background:color-mix(in srgb,var(--soft) 70%,transparent)}
+.disc{border-radius:14px}
+.addnote,.padd{border-width:1.5px!important;border-color:color-mix(in srgb,var(--line) 80%,transparent)!important}
+.sttop{border-color:transparent!important;background:color-mix(in srgb,var(--card) 60%,transparent)!important}
+.toolbar select{box-shadow:var(--soft-shadow)}
+body.has3d .toolbar select{background:color-mix(in srgb,var(--card) 75%,transparent)!important}
+/* 見出しまわりに余白 */
+h2.sec{margin-top:30px}
+.toolbar{margin-top:12px}
+
+/* ===== すっきりレイアウト：形（箱）を減らす ===== */
+/* ページ内の切り替え（メニュー案／試作ノート、ガント／月ごと／打ち合わせ、部屋／シフト）は下線タブに */
+#mtabSeg,#schSeg,#roomSeg{display:flex!important;gap:0;margin:14px 0 4px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--line) 80%,transparent)!important;overflow-x:auto;scrollbar-width:none}
+#mtabSeg::-webkit-scrollbar,#schSeg::-webkit-scrollbar,#roomSeg::-webkit-scrollbar{display:none}
+#mtabSeg button,#schSeg button,#roomSeg button{flex:1 0 auto;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:10px 6px 11px!important;min-height:0!important;font-size:14px!important;font-weight:700;color:var(--sub)!important;position:relative}
+#mtabSeg button.on,#schSeg button.on,#roomSeg button.on{color:var(--ink)!important}
+#mtabSeg button.on:after,#schSeg button.on:after,#roomSeg button.on:after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:2.5px;border-radius:2px;background:var(--caramel)}
+/* 数字のまとめ（KPI）は箱をやめて、1行の数字に */
+.kpis{gap:0!important;margin-top:14px!important;padding:2px 0}
+.kpis .kpi{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0;padding:2px 14px!important}
+.kpis .kpi:first-child{padding-left:2px!important}
+.kpis .kpi+.kpi{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--line) 85%,transparent)!important}
+.kpis .kpi .v{font-size:22px}
+/* 右下の＋ボタンと同じ働きの大きなボタンは隠す（＋で追加できる） */
+#menuAdd,#trAdd,#ingNew,#meetAdd{display:none!important}
+.tbtns{display:flex!important;justify-content:flex-end;margin-top:6px!important}
+.tbtns .btn{min-height:36px;padding:6px 12px;font-size:13px;background:none!important;color:var(--caramel)!important}
+/* 検索：細い下線だけ。虫めがねの印つき */
+.search{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a08a76' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4 4'/%3E%3C/svg%3E") no-repeat 4px center/18px!important;border-radius:0!important;padding:10px 6px 10px 30px!important;font-size:15px!important;box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--line) 90%,transparent)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.search:focus{box-shadow:inset 0 -2px 0 var(--caramel)!important}
+.toolbar{border-bottom:0!important}
+/* 絞り込みのチップ：選んでいないものは文字だけ */
+.toolbar .chip:not(.on),.chips .chip:not(.on){background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;color:var(--sub);padding-left:10px;padding-right:10px}
+.chips .chip{min-height:34px;padding:6px 13px;font-size:13px}
+.chips{gap:2px!important}
+/* キャラメル学への入口：文字のリンクだけ */
+.sttop{background:none!important;box-shadow:none!important;border:0!important;padding:2px 0!important;margin:0 0 8px!important;width:auto;justify-content:flex-end;gap:6px;color:var(--caramel)!important;display:flex;margin-left:auto!important}
+.sttop .sti{width:auto;height:auto;background:none!important}.sttop .stx b{font-size:13px}.sttop .stx b small{display:none}
+.sttop .stpr{display:none}.sttop .chev{color:var(--caramel)!important;font-size:16px}
 </style>
 </head>
 <body>
@@ -795,7 +861,7 @@ if (!DEMO) {
       sb.from('noclock_notes').select('*').order('pinned', { ascending: false }).order('updated_at', { ascending: false }),
       sb.from('noclock_shifts').select('*').order('id'),
       sb.from('noclock_meetings').select('*').order('meet_date').order('start_time'),
-      sb.from('noclock_menus').select('id,name,category,status,price,cost,description,ingredients,steps,allergens,slots,note,author,thumb,created_at,updated_at,updated_by').order('created_at', { ascending: false }),
+      sb.from('noclock_menus').select('id,name,category,status,price,cost,description,ingredients,steps,allergens,slots,note,author,creator,thumb,created_at,updated_at,updated_by').order('created_at', { ascending: false }),
       sb.from('noclock_menu_comments').select('*').order('created_at'),
       sb.from('noclock_menu_likes').select('*'),
       sb.from('noclock_folders').select('*').order('id'),
@@ -872,11 +938,15 @@ if (!DEMO) {
   D.decisions.forEach(x => { if (!x.discussion && DEMO_DISC[x.title]) x.discussion = DEMO_DISC[x.title]; });
   const DEMO_GUIDE = {"共有フォルダと議事録の置き場を作る": "【手順】\n1. このアプリの「共有フォルダ」に、事業計画書・お金・物件・メニュー・デザイン・契約・議事録のフォルダがあるか確認する（なければ作る）\n2. 事業計画書（最新版のPDF）と、今ある資料を置く\n3. ファイル名のルールを決める（例：2026-12-08_事業計画書_v3.pdf）\n4. 打ち合わせは「予定」タブの「打ち合わせ」に記録し、決まったことは「決める」タブにも反映する\n【つまずきやすい点】\n・置き場がバラバラ（LINE・個人のスマホ・メール）になると、最新版がどれか分からなくなる\n・議事録は「その日のうちに」書く。翌日以降だと半分は忘れる\n【終わったと言える状態】\n全員がアプリから最新の事業計画書を開けて、次の打ち合わせの日程が登録されている\n【話し合いの観点】\n・ルール：ファイル名・置き場所のルールを全員が守れるか\n・議事録：誰が書くか、その日のうちに書けるか\n・頻度：メンバーの打ち合わせを月何回、何曜日にするか", "出資額と毎月の積立額を決める": "【手順】\n1. 各メンバーに、出せる金額と時期を聞く（無記名アンケートにすると本音が出やすい）\n2. 合計が1,000万円に届くかを確認し、足りなければ誰が・いつまでに・どう補うかを話し合う\n3. 開業予定日までの月数で割り、1人ごとの毎月の積立額を決める\n4. 積立用の口座を1つ決め、毎月同じ日に振り込む（給料日の翌日など）\n【目安】\n・例：残り24か月で1人あたり200万円なら、毎月約8.4万円\n・公庫は通帳で6か月〜1年分の「毎月コツコツ貯めた跡」を見ることが多い\n【つまずきやすい点】\n・現金で手渡し・まとめて入金すると、出どころを説明しにくくなる\n・「出資」か「貸し付け」かをはっきりさせておく（「決める」タブの出資額の項目と合わせる）\n【終わったと言える状態】\n全員の出資額・積立額・振込日が表になっていて、1回目の振り込みが済んでいる\n【話し合いの観点】\n・無理のなさ：各自が生活に無理のない額か\n・遅れた時：積立が遅れた人が出たらどうするか\n・証明：融資の審査で見せられる形（同じ日・同じ額）になっているか", "食品衛生責任者の資格を取る": "【手順】\n1. 東京都食品衛生協会の「食品衛生責任者養成講習会」の日程を確認して申し込む\n2. 1日（約6時間）の講習を受け、修了証を受け取る（オンライン講習の日程もある）\n3. 修了証のコピーを共有フォルダに保存する（営業許可の申請で使う）\n【目安】\n・受講料は1万円前後。1日で取れる\n・調理師・製菓衛生師・栄養士などの資格がある人は講習なしでなれる\n【つまずきやすい点】\n・人気の日程はすぐ埋まる。2〜3か月先の枠を早めに取る\n・1店舗に1人必要。休みや退職に備えて、2人以上取っておくと安心\n【終わったと言える状態】\n2人以上が修了証を持っている\n【話し合いの観点】\n・人数：誰が取るか（2人以上）\n・時期：いつまでに取るか、日程を誰が押さえるか", "キャラメルの基本レシピを数値で決める": "【手順】\n1. 試作の記録表を作る：砂糖の量、焦がす温度と時間、生クリーム・バターの量、塩、仕上がりの色・香り・苦味・甘さ\n2. 温度計とスケールを使い、条件を1つずつ変えて試作する\n3. 味を「甘い⇔苦い」「軽い⇔濃厚」の2軸で評価し、自店の味を決める\n4. 決めたレシピを、誰が作っても同じになる手順書にする\n【目安】\n・温度は1〜2℃、時間は秒単位で記録する。色見本の写真も残す\n【つまずきやすい点】\n・「感覚」で作ると、人によって味がばらつく\n・湿度や鍋の大きさでも変わるので、量産するサイズでも試す\n【終わったと言える状態】\n基本のキャラメルソースのレシピが数値で決まり、2人以上が同じ味で作れる\n【話し合いの観点】\n・味の方向：甘さ寄りか、苦味・焦がし寄りか\n・再現性：誰が作っても同じ味になるか\n・競合との差：NUMBER SUGARなどと比べて、どこが違うか", "飲食店で働いて現場を覚える": "【手順】\n1. 働きたい店の条件を決める：繁盛しているカフェかバー、仕込みから閉店まで経験できる\n2. 週2〜3回、アルバイトで入る（副業ルールを確認してから）\n3. 覚えることのリストを作り、できたら消す：仕込み、発注、ピークのさばき方、レジ締め、清掃、クレーム対応\n4. 学んだことを共有フォルダにメモする\n【目安】\n・1年以上の現場経験があると、融資の審査でも評価されやすい\n【つまずきやすい点】\n・ホールだけ・キッチンだけにならないよう、両方経験させてもらえる店を選ぶ\n【終わったと言える状態】\n覚えることのリストがほぼ全部できるようになっている\n【話し合いの観点】\n・誰が：全員か、キッチン担当・ホール担当で分けるか\n・学ぶこと：自分たちの店に足りないスキルは何か", "東京都の創業助成事業に申請する": "【手順】\n1. その年度の募集要項を読み、申請期間と要件（創業ステーションの支援修了など）を確認する\n2. 申請書を2〜3週間かけて作る：事業計画、経費の内訳と見積書\n3. 期間内にオンラインで申請し、書類審査・面接に備える\n4. 交付が決まるまで、助成の対象にしたい物（物件・内装・機器）の契約や支払いをしない\n【目安】\n・申請期間は例年春と秋の各10日ほど\n・助成金は後払い。先に自分たちで払い、終わってから受け取る\n【つまずきやすい点】\n・交付決定より前に契約・支払ったものは対象外になる\n・審査に通らないこともある。通らなくても開業できる資金計画にしておく\n【終わったと言える状態】\n申請が終わり、結果（交付決定日）が分かっている\n【話し合いの観点】\n・時期：交付決定と物件・内装の契約の順番が守れるか\n・書類：誰が申請書を書き、誰が見直すか", "公庫の融資を申し込む": "【手順】\n1. 創業計画書、見積書、通帳、借入の状況、物件の資料をそろえて申し込む\n2. 面談を受ける（1時間前後。お店の予定地を見に来ることもある）\n3. 追加の書類を求められたらすぐ出す\n4. 結果を待ち、契約・実行（入金）の手続きをする\n【目安】\n・申込から実行まで1〜2か月程度\n・新規開業・スタートアップ支援資金：返済は設備20年・運転10年以内\n【つまずきやすい点】\n・融資の目処が立つまで、賃貸の本契約や内装の発注はしない\n【終わったと言える状態】\n融資の決定が出て、入金の日が決まっている\n【話し合いの観点】\n・減額された時：希望額に届かなかったら、どこを削るか", "賃貸契約を結ぶ": "【手順】\n1. 融資の目処が立ったことを確認する\n2. 契約書の最終版を確認し、署名・押印する\n3. 保証金・礼金・仲介手数料・前家賃を払う\n4. 鍵を受け取り、物件の状態を写真に残す（退去の時のため）\n【目安】\n・家賃月80万円なら、契約時に1,000万円前後の現金が出ることもある\n【つまずきやすい点】\n・助成金を使うなら、交付決定より後の日付で契約する\n【終わったと言える状態】\n契約が済み、鍵を受け取っている\n【話し合いの観点】\n・最終確認：融資・助成金・工事の日程と、契約日の順番が合っているか", "内装工事": "【手順】\n1. 着工前に工程表をもらう\n2. 週1回は現場に行き、コンセント・照明・手洗い・棚の位置を確認する\n3. 変更や追加は必ず書面（見積）で確認してから頼む\n4. 完成したら、図面どおりか、傷・不具合がないかを全員で確認する（引き渡し）\n【目安】\n・居抜きで約1か月、スケルトンで2〜3か月\n【つまずきやすい点】\n・現場で口頭で頼んだ変更は、追加費用でもめやすい\n・工期の遅れはオープン日に直結する。遅れの兆しは早めに相談\n【終わったと言える状態】\n引き渡しが終わり、不具合のリストが直っている\n【話し合いの観点】\n・現場担当：誰が週1回現場に行くか\n・変更の決め方：工事中の変更を誰の判断で決めるか", "Googleマップ・グルメサイトに店を登録する": "【手順】\n1. Googleビジネスプロフィールに店を登録し、確認の手続きをする\n2. 写真・メニュー（英語・韓国語）・営業時間・開業日を入れる\n3. 食べログなどのグルメサイトにも登録する\n4. Instagramで開業日を告知する\n【目安】\n・店を探す人の多くがGoogleマップを使う\n【つまずきやすい点】\n・確認の手続き（はがき・動画など）に時間がかかることがある。早めに始める\n・営業時間を変えたら、すべてのサイトを直す\n【終わったと言える状態】\nGoogleマップで店名を検索すると、写真と営業時間が出る\n【話し合いの観点】\n・管理：誰が情報を更新し、口コミに返信するか", "グランドオープン": "【手順】\n1. 開店前の最終チェックリストを全員で確認する：衛生、釣り銭、QR注文、BGM、看板、照明、トイレ\n2. 朝礼で役割と目標を確認する\n3. 閉店後に振り返りをする（良かったこと、直すこと）\n【つまずきやすい点】\n・初日は想定外のことが起きる前提で、判断役を決めておく\n【終わったと言える状態】\nオープンし、初日の振り返りができている\n【話し合いの観点】\n・目標：初日・1週目の目標（客数、口コミ）"};
   D.tasks.forEach(x => { if (!x.guide && DEMO_GUIDE[x.title]) x.guide = DEMO_GUIDE[x.title]; });
+  const DUR = {"T": {"共有フォルダと議事録の置き場を作る": ["1日", 1], "出資の積立を始める": ["準備1〜2週間（積立は開業まで続く）", 14], "今の勤務先の副業ルールを確認する": ["1〜3日（届出・許可が要るなら1〜2週間）", 14], "SNSのアカウント名とドメインを押さえる": ["1日", 1], "創業メンバーで決めごとを書面にする": ["2〜4週間（話し合い2〜3回）", 28], "家族の理解を得る": ["1〜4週間", 28], "自分の信用情報を確認して整える": ["開示は1日〜1週間（整えるのは半年〜）", 7], "店名の商標を調べる": ["調べるのは1日。出願から登録までは半年〜1年以上", 1], "食品衛生責任者の資格を取る": ["講習は1日（予約は1〜3か月先が多い）", 90], "創業相談に行く（無料）": ["1回1〜2時間。予約から1〜2週間", 14], "共同創業の契約書を作る": ["3〜6週間（専門家の確認を含む）", 42], "簿記3級でお金の基礎を学ぶ": ["2〜3か月（勉強50〜100時間）", 90], "開業セミナー・業界の情報を集める": ["継続（月1回以上）", 365], "開業後の生活費を自己資金とは別に貯める": ["6か月〜2年（生活費6か月分）", 730], "製菓・バリスタの講座を受ける": ["短期講座は1日〜数日、社会人コースは数か月", 180], "競合店を10店以上回って記録する": ["1〜2か月", 60], "TOKYO創業ステーションの事業計画書策定支援を受ける": ["2〜3か月（面談数回）", 90], "キャラメルの基本レシピを数値で決める": ["1〜3か月（試作10〜30回）", 90], "看板2品を試作して試食してもらう": ["2〜4か月（各30回以上の試作と試食会）", 120], "材料の銘柄を比べて決める": ["2〜6週間", 42], "フォロワーにアンケートを取る": ["1回1〜3日（3回以上なら1〜2か月）", 60], "ロゴとブランドデザインを作る": ["1〜3か月", 90], "不動産サイトに登録して新着通知を受ける": ["登録は1日。物件探しは3か月〜1年", 1], "候補エリアを歩いて調べる": ["2〜4週間（平日・週末・朝昼夜）", 28], "飲食店で働いて現場を覚える": ["6か月〜1年以上", 365], "SNSの運用ルールと投稿カレンダーを作る": ["1〜2週間", 14], "全メニューのレシピカードを作る": ["1〜2か月（24品）", 60], "器・カトラリー・グラスを選ぶ": ["1〜2か月（取り寄せを含む）", 60], "試作の実際の分量で原価を計算し直す": ["1〜2週間", 14], "社員6人をそろえる": ["3〜12か月", 365], "仕入先の候補を探して見積を取る": ["1〜2か月", 60], "物販用キャラメルの日持ちを検査する": ["1〜3か月（試験の日数＋結果待ち）", 90], "コーヒー豆を飲み比べる": ["2〜6週間", 42], "カクテル・ノンアルのレシピと原価を作る": ["1〜2か月", 60], "物販の包装とギフト箱をデザインする": ["2〜3か月（デザイン＋製造）", 90], "エスプレッソマシンを試す": ["2〜4週間", 28], "店名アカウントで発信を始める": ["開始は1日。続けるのは開業まで", 1], "東京都の創業助成事業に申請する": ["申請書づくり2〜3週間、結果まで約3〜4か月", 120], "公庫に事前相談する": ["予約から1〜2週間。相談は1〜2時間", 14], "東京都の制度融資や信用金庫も比べる": ["2〜4週間", 28], "自己資金を確定させる": ["1〜2か月", 60], "ほかの補助金を調べる": ["1〜2週間", 14], "事業計画書を実績で更新する": ["1〜2週間", 14], "物件の区の特定創業支援等事業を受ける": ["1〜4か月（区によって違う）", 120], "物件の比較表を作る": ["1日〜1週間（内見のたびに更新）", 7], "物件を内見してチェックする": ["1件あたり1〜2時間＋再訪問", 7], "保健所に図面で相談する": ["予約から1〜2週間", 14], "内装・厨房業者に相見積を取る": ["3〜6週間", 42], "資金繰り表を作る": ["1〜2週間", 14], "税理士の無料相談で2〜3人と会う": ["2〜4週間", 28], "居抜きの造作譲渡の条件を交渉する": ["1〜3週間", 21], "間借り営業・ポップアップを始める": ["準備1〜2か月、その後は月1回以上", 60], "間借り営業の結果を集計する": ["1回ごとに1〜2時間", 3], "人手が足りない時の採用準備": ["準備1〜2週間（採用までは1〜2か月）", 60], "開業前の支出の領収書をすべて保管する": ["継続（開業まで）", 365], "代表者の実印を登録する": ["1日", 1], "定款に入れる事業目的を決める": ["1〜2週間", 14], "会社の印鑑を作る": ["数日〜1週間", 7], "公庫の創業計画書の様式に書き写す": ["1〜2週間", 14], "物件に申し込む": ["申込から審査結果まで1〜2週間", 14], "会社を設立する（法人の場合）": ["2〜4週間（自分でやる場合）", 28], "融資の面談の練習をする": ["1〜2週間", 14], "公庫の融資を申し込む": ["申込から融資の実行まで1〜2か月", 60], "賃貸契約書を専門家に見てもらう": ["1〜2週間", 14], "会社の銀行口座を作る": ["2〜4週間（審査）", 28], "賃貸契約を結ぶ": ["1〜2週間", 14], "インボイス・消費税の届出を出す": ["1〜2週間（登録まではさらに1か月前後）", 45], "税務署・都税事務所に届出をする": ["1〜2週間（設立から2か月以内）", 14], "源泉所得税の納期の特例を申請する": ["1日（承認まで数週間）", 30], "店舗の設計を確定する": ["1〜2か月", 60], "厨房機器・什器のリストと見積をそろえる": ["2〜4週間", 28], "QR注文・レジ・決済を契約して設定する": ["1〜2か月（審査・メニュー登録を含む）", 60], "創業助成の交付決定を待ってから発注する": ["交付決定後すぐ（発注から納品は数週間〜）", 30], "メニュー表を作る（3か国語・アレルゲン・税込）": ["2〜4週間", 28], "英語・韓国語のメニューをネイティブに確認してもらう": ["1〜2週間", 14], "工事請負契約を結ぶ": ["1〜2週間", 14], "管理会社に工事と営業の内容を申請する": ["1〜4週間（承認まで）", 28], "電気・ガスの容量を増やす手配をする": ["1〜3か月（工事を含む）", 90], "消防署に内装工事の届出をする": ["工事開始の7日前までに提出", 7], "物販のラベル（食品表示）を作る": ["2〜4週間", 28], "雇用契約書を交わす": ["1〜2週間", 14], "消防設備を確認する": ["1〜2週間", 14], "厨房機器を発注する": ["発注から納品まで2〜8週間", 56], "近隣と管理会社にあいさつする（工事前）": ["1日", 1], "ホームページを作る": ["自分で作るなら2〜4週間、依頼なら1〜3か月", 90], "家具・什器を発注する": ["発注から納品まで2〜8週間（受注生産はもっと）", 56], "看板の許可と承諾を取る": ["2週間〜1か月", 30], "価格表示と表示のルールを確認する": ["1〜3日", 3], "アレルゲン一覧表を作る": ["1週間", 7], "会員アプリの利用規約とプライバシーポリシーを作る": ["1〜2週間", 14], "チラシ・ショップカード・名刺を作る": ["デザイン1〜2週間＋印刷数日", 21], "保健所に営業許可を申請する": ["申請から許可証まで約2週間（検査を含む）", 14], "防火管理者が必要か消防署に確認する": ["確認は1日。講習が要るなら1〜2日＋予約待ち", 30], "社会保険・労働保険の手続きをする": ["1〜2週間", 14], "内装工事": ["居抜き約1か月、スケルトン2〜3か月", 90], "電気・ガス・水道・ネットを手配する": ["2〜4週間（ネットの開通待ちが長い）", 28], "会員アプリ・サブスクを準備する": ["1〜2か月", 60], "事業ごみ・廃油の回収業者と契約する": ["1〜2週間", 14], "清掃・害虫駆除・レンタル用品の業者を決める": ["1〜2週間", 14], "防犯カメラ・金庫・セキュリティを入れる": ["1〜3週間", 21], "お客さん用のWi-Fiと電源を用意する": ["1〜2週間", 14], "HACCPの衛生管理計画と記録表を作る": ["1〜2週間", 14], "Googleマップ・グルメサイトに店を登録する": ["登録は1日。確認の手続きで1〜2週間", 14], "メディア・インフルエンサーを招待する": ["準備2〜4週間", 28], "健康診断と検便を全員受ける": ["1〜2週間（結果待ちを含む）", 14], "給与計算・勤怠管理の仕組みを入れる": ["1〜2週間", 14], "発注・在庫表と売上日報の様式を作る": ["1週間", 7], "事故・トラブルの対応手順を決める": ["1週間", 7], "メニュー写真を撮影する": ["準備1週間＋撮影1日", 10], "営業マニュアルとシフト表を作る": ["2〜4週間", 28], "備品・消耗品をそろえる": ["2〜3週間", 21], "菓子製造業の許可を申請する（物販用）": ["申請から許可まで約2週間", 14], "深夜の酒類提供の届出が要るか確認する": ["確認は1日。届出は営業開始の10日前まで", 10], "プレスリリースを出す": ["準備1〜2週間", 14], "店舗の保険に入る": ["1〜2週間", 14], "店内BGMを契約する": ["1日〜1週間", 7], "屋内禁煙の表示をする": ["1日", 1], "36協定を労働基準監督署に出す": ["1日〜1週間", 7], "消防署に使用開始の届出をする": ["使い始める7日前までに提出", 7], "スタッフ研修": ["2〜4週間", 28], "オープン日の役割分担とシフトを決める": ["1週間", 7], "近隣にあいさつする（開業前）": ["1日", 1], "初回の仕入れと仕込み": ["3日〜1週間", 7], "試食会・プレオープン": ["2〜5日", 5], "釣り銭を準備する": ["1〜3日", 3], "グランドオープン": ["1日（オープン後1か月は様子見）", 1], "口コミに返信する（毎週）": ["毎週30分ほど", 7], "1か月目の振り返り": ["半日〜1日", 1], "毎月の数字を確認する（毎月）": ["毎月1〜2時間", 30], "検便を毎月受ける（毎月）": ["毎月（結果まで数日）", 30], "季節メニューを入れ替える（3か月ごと）": ["準備1〜2か月", 60], "労働保険の年度更新・社会保険の算定基礎届": ["1〜2週間（6〜7月）", 14], "源泉所得税を納める（年2回）": ["1日（7月と1月）", 1], "6か月目の見直し": ["1〜2週間", 14], "年末調整をする": ["2〜4週間（12月〜1月）", 28], "償却資産の申告をする（毎年1月）": ["1日〜1週間", 7], "創業助成事業の実績報告": ["書類づくり2〜4週間＋検査", 45], "1年目の決算と2年目の計画": ["決算2か月以内＋計画づくり2〜4週間", 60], "物販のオンライン販売を準備する（2年目）": ["2〜3か月", 90]}, "D": {"法人にするか個人事業にするか": ["2〜4週間（税理士の相談を含む）", 28], "各メンバーの出資額と株の持ち分": ["1〜2か月（話し合い2〜3回）", 60], "代表者と役員を誰にするか": ["2〜4週間", 28], "意思決定のルール": ["1〜2週間", 14], "途中で辞める人の出資金・株の扱い": ["1〜2か月（契約書づくりを含む）", 60], "チーフを誰にするか": ["1〜3か月", 90], "SNS担当を誰にするか": ["2〜4週間", 28], "社員の人数": ["1〜2週間（決定済み）", 14], "給与": ["2〜4週間（決定済み）", 28], "役員報酬の額": ["1〜2週間（設立から3か月以内）", 14], "アルバイトを入れるか": ["1〜2週間（決定済み）", 14], "今の勤務先を辞める時期": ["1〜2か月（退職の申し出は1〜3か月前）", 60], "自己資金の総額": ["2〜4週間（決定済み）", 28], "借入額と借入先": ["1〜2か月（公庫の相談を含む）", 60], "返済期間": ["1〜2週間（決定済み）", 14], "据置期間をつけるか": ["1〜2週間", 14], "東京都の創業助成事業に申請するか、どの回か": ["2〜4週間", 28], "運転資金をいくら手元に残すか": ["1〜2週間（資金繰り表と一緒に）", 14], "税理士": ["3〜6週間（2〜3人と面談）", 42], "決算月": ["1〜2週間（税理士と相談）", 14], "インボイス登録をするか": ["1〜2週間（税理士と試算）", 14], "会計ソフト": ["1週間", 7], "出店エリア": ["1〜3か月（決定済み）", 90], "家賃の上限": ["2〜4週間", 28], "広さと席数": ["2〜4週間（決定済み）", 28], "1階にこだわるか": ["1〜2週間（決定済み）", 14], "居抜きかスケルトンか": ["物件探しと並行して1〜3か月", 90], "どの物件に決めるか": ["物件探し3か月〜1年。候補が出たら数日で判断", 365], "内装のデザインと色": ["1〜2か月", 60], "テラス席・持ち帰り窓口をつくるか": ["物件が決まってから1〜2週間", 14], "内装業者": ["3〜6週間（相見積を含む）", 42], "厨房機器を買うかリースか": ["2〜4週間", 28], "開業日": ["物件の契約後1〜2週間で確定", 14], "営業時間": ["2〜4週間（シフトで確かめる）", 28], "定休日": ["2〜4週間（シフトで確かめる）", 28], "QR注文・レジのサービス": ["3〜6週間（デモ・比較）", 42], "使える決済": ["1〜2週間", 14], "予約を受けるか": ["1〜2週間", 14], "席の時間制限": ["1週間", 7], "テイクアウトの範囲": ["2〜4週間（保健所の確認を含む）", 28], "子連れ・ペットの可否": ["1週間", 7], "Wi-Fi・電源を開放するか": ["1週間", 7], "メニューの品目と価格": ["2〜4か月（試作・原価計算と並行）", 120], "看板商品": ["1〜3か月（決定済み）", 90], "キャラメルを自家製にするか外注するか": ["1〜3か月（委託先の試作を含む）", 90], "焦がし具合を選べるようにするか": ["1〜2か月（間借り営業で試す）", 60], "ノンアルコールドリンクの品数": ["2〜4週間", 28], "物販の品目と価格": ["1〜3か月（日持ち検査の結果を待つ）", 90], "仕入先": ["1〜2か月（見積・試作）", 60], "コーヒー豆（焙煎所とブレンド）": ["1〜2か月（飲み比べ）", 60], "季節メニューの入れ替え頻度": ["1週間（決定済み）", 7], "ロゴ": ["1〜3か月（デザイナーとのやり取り）", 90], "サブスクの内容と月額": ["2〜4週間", 28], "会員アプリのサービス": ["2〜4週間", 28], "オープン記念の特典": ["1〜2週間", 14], "クラウドファンディングをやるか": ["2〜4週間（やるなら準備1〜2か月）", 28], "グルメサイトの有料プランを使うか": ["1〜2週間（試すなら3か月で判断）", 14], "広告費": ["1〜2週間", 14], "2号店の場所と時期": ["開業1〜2年後から検討。決めるまで3〜6か月", 180]}};
+  D.tasks.forEach(x => { const v = DUR.T[x.title]; if (v && !x.dur_text) { x.dur_text = v[0]; x.dur_days = v[1]; } });
+  D.decisions.forEach(x => { const v = DUR.D[x.title]; if (v && !x.dur_text) { x.dur_text = v[0]; x.dur_days = v[1]; } });
   const DEDUPE = {"DEL": ["法人か個人事業かを決める", "決算月と役員報酬を決める", "定休日と営業時間を最終決定する", "オープン記念の特典を決める"], "REN": {"出資額と毎月の積立額を決める": ["出資の積立を始める", "「決める」タブで決めた出資額をもとに、積立用の口座を作り、毎月の振り込みを始める", "【手順】\n1. 「決める」タブの「各メンバーの出資額と株の持ち分」で、各自の出資額が決まっているか確認する\n2. 開業予定日までの月数で割り、1人ごとの毎月の積立額を出す\n3. 積立用の口座を1つ作る（代表者名義など。誰の名義かも全員で確認）\n4. 毎月同じ日に振り込む（給料日の翌日など）。振り込んだら記録をつける\n【目安】\n・例：残り24か月で1人あたり200万円なら、毎月約8.4万円\n・公庫は通帳で6か月〜1年分の「毎月コツコツ貯めた跡」を見ることが多い\n【つまずきやすい点】\n・現金で手渡し・まとめて入金すると、出どころを説明しにくくなる\n・「出資」か「貸し付け」かは「決める」タブで先に決めておく\n【終わったと言える状態】\n全員の積立額・振込日が表になっていて、1回目の振り込みが済んでいる\n【話し合いの観点】\n・口座：誰の名義の口座に集めるか、通帳を誰が管理するか\n・遅れた時：積立が遅れた人が出たらどうするか\n・証明：融資の審査で見せられる形（同じ日・同じ額）になっているか", ["各メンバーの出資額と株の持ち分", "自己資金の総額"]], "コーヒー豆の焙煎所を決める": ["コーヒー豆を飲み比べる", "焙煎所3〜5社のサンプル豆を取り寄せ、キャラメルラテにした時の相性で飲み比べる。結果は「決める」タブの「コーヒー豆」で決める", "【手順】\n1. 候補の焙煎所を3〜5社選び、サンプル豆を取り寄せる\n2. エスプレッソ・キャラメルラテ・ブラックの3つで飲み比べる（できれば目隠しで）\n3. 条件を表にする：1kgあたりの価格、最低注文量、配送の頻度、焙煎日から届くまでの日数、マシンの貸し出し・研修の有無\n4. 結果を「決める」タブの「コーヒー豆（焙煎所とブレンド）」に書き、全員で決める\n【目安】\n・エスプレッソ1杯で豆約15〜20g。1kgで約50〜60杯\n【つまずきやすい点】\n・キャラメルとミルクに負けない、深めの焙煎が合うことが多い\n【終わったと言える状態】\n飲み比べの結果と条件の比較表がある\n【話し合いの観点】\n・味：キャラメルラテに一番合うのはどれか\n・打ち出し方：焙煎所の名前を出すか、オリジナルブレンドにするか", ["コーヒー豆（焙煎所とブレンド）"]], "酒類の仕入先とカクテルのレシピを決める": ["カクテル・ノンアルのレシピと原価を作る", "キャラメルカクテル・ノンアルコールカクテルのレシピを試作し、1杯ごとの原価を出す。酒販店の見積も取る", "【手順】\n1. 出すお酒のリストを作る（ウイスキー、ビール、サワー、キャラメルカクテル用のリキュールなど）\n2. キャラメルカクテル・ノンアルコールカクテルを試作し、レシピを数値で残す\n3. 1杯ごとの原価を計算する\n4. 業務用の酒販店2社の見積を取る（価格・配送・ビールサーバーの貸し出し）\n5. 品数は「決める」タブの「ノンアルコールドリンクの品数」、仕入先は「仕入先」で決める\n【目安】\n・ドリンクの原価率は20〜25%前後に収まることが多い\n【つまずきやすい点】\n・店内で出すだけなら酒類販売の免許は不要。瓶のまま持ち帰り販売するなら免許が要る\n【終わったと言える状態】\n夜のドリンクのレシピと原価、酒販店の見積がそろっている\n【話し合いの観点】\n・夜の顔：夜の看板ドリンクをどれにするか\n・品数：お酒・ノンアルを何種類置くか（在庫と回転）", ["ノンアルコールドリンクの品数", "仕入先"]], "エスプレッソマシンを試して選ぶ": ["エスプレッソマシンを試す", "業者のショールームで2〜3機種を試し、抽出量・スチームの力・メンテナンス・費用を比べる。買うかリースかは「決める」タブで決める", "【手順】\n1. 必要な能力を決める：1時間に何杯作るか（ピーク時）、グループ数（抽出口の数）、スチームの強さ\n2. 業者のショールームで2〜3機種を実際に試す\n3. 費用を表にする：新品購入・中古・リース、毎月の保守、故障時の対応（代替機の有無）\n4. 電気の容量（200Vが必要か）と給排水の条件を、物件・内装業者と確認する\n【目安】\n・業務用は新品で数十万〜100万円以上。グラインダー（豆を挽く機械）も別に必要\n【つまずきやすい点】\n・ピークに足りない機械を選ぶと、ラテの提供が遅れる\n【終わったと言える状態】\n候補の機種と、購入・リースの費用の比較表がある\n【話し合いの観点】\n・能力：ピーク時の杯数に足りるか\n・費用：買うかリースか（「決める」タブの「厨房機器を買うかリースか」で決める）", ["厨房機器を買うかリースか"]], "税理士を選ぶ": ["税理士の無料相談で2〜3人と会う", "飲食店に慣れた税理士2〜3人の無料相談を受け、頼める範囲・料金・相性を比べる。誰にするかは「決める」タブの「税理士」で決める", "【手順】\n1. 候補を2〜3人探す（創業相談での紹介、飲食店に強い事務所）\n2. 無料相談で聞く：飲食店の顧問の実績、頼める範囲（設立・役員報酬・消費税・記帳・給与計算・決算）、月額と決算料、使う会計ソフト、連絡の取りやすさ\n3. 聞いた内容を比較表にして、「決める」タブの「税理士」に貼る\n【目安】\n・顧問料は月1.5〜5万円、決算料は顧問料の4〜6か月分が多い\n【つまずきやすい点】\n・会社を作る前から相談すると、決算月・役員報酬・インボイスを一緒に決められる\n【終わったと言える状態】\n2〜3人と会い、比較表がある\n【話し合いの観点】\n・任せる範囲：記帳まで任せるか\n・相性：質問しやすい人か、返事が速いか", ["税理士", "会計ソフト", "決算月", "役員報酬の額"]], "インボイス登録と消費税の届出を決める": ["インボイス・消費税の届出を出す", "「決める」タブで決めた結論に合わせて、インボイスの登録申請や消費税の届出を税理士と出す", "【手順】\n1. 「決める」タブの「インボイス登録をするか」の結論を確認する\n2. 税理士と、必要な届出（インボイスの登録申請、簡易課税の届出など）と期限を確認する\n3. 届出を出し、控えを共有フォルダに保存する\n【つまずきやすい点】\n・届出には期限があるものが多い。会社を作ったらすぐ税理士と確認する\n【終わったと言える状態】\n必要な届出が済み、控えが共有フォルダにある\n【話し合いの観点】\n・期限：いつまでに何を出すかを、誰が管理するか", ["インボイス登録をするか", "決算月"]], "QR注文・レジ・決済を選ぶ": ["QR注文・レジ・決済を契約して設定する", "「決める」タブで選んだサービスと契約し、端末の手配とメニューの登録をする", "【手順】\n1. 「決める」タブの「QR注文・レジのサービス」「使える決済」の結論を確認する\n2. 契約し、端末・レシートプリンター・キッチン用の画面を手配する\n3. メニュー（写真・3か国語・オプション・アレルゲン）を登録する\n4. テスト注文・テスト決済をして、キッチンとドリンクへの伝わり方を確かめる\n【目安】\n・決済手数料は3%前後が一般的\n【つまずきやすい点】\n・メニューの登録には時間がかかる。開業の1か月前には始める\n【終わったと言える状態】\nテスト注文とテスト決済ができる\n【話し合いの観点】\n・お客さん：誰でも迷わず注文できるか\n・現場：注文がキッチン・ドリンクにどう伝わるか", ["QR注文・レジのサービス", "使える決済"]], "メニューと価格を確定し、メニュー表を作る": ["メニュー表を作る（3か国語・アレルゲン・税込）", "「決める」タブで決めた品目と価格で、日本語・英語・韓国語のメニュー表を作る。アレルゲンと税込価格を表示し、QR注文にも登録する", "【手順】\n1. 「決める」タブの「メニューの品目と価格」の結論を確認する\n2. 日本語・英語・韓国語のメニュー表を作る（写真つき）\n3. アレルゲン（乳・卵・小麦・ナッツなど）と税込価格を表示する\n4. QR注文の登録データも同時に作る\n【つまずきやすい点】\n・価格は税込の総額表示が必要\n・店内と持ち帰りで税率が違う（10%と8%）\n【終わったと言える状態】\nメニュー表が印刷でき、QR注文にも登録されている\n【話し合いの観点】\n・見せ方：看板商品が一番目に入る配置になっているか\n・品数：迷わない量になっているか", ["メニューの品目と価格", "看板商品"]], "厨房機器と什器を選ぶ": ["厨房機器・什器のリストと見積をそろえる", "オーブン、冷蔵・冷凍庫、製氷機、エスプレッソマシン、食洗機、ショーケース、テーブル・椅子などのリストを作り、新品・中古・リースの見積をそろえる", "【手順】\n1. 必要な機器のリストを作る：オーブン、冷蔵・冷凍庫、製氷機、エスプレッソマシン、グラインダー、食洗機、ショーケース、ブリュレ用バーナー、テーブル・椅子\n2. メニューと仕込み量から、必要な大きさ・能力を決める\n3. 新品・中古・リースの見積を比べる（どれにするかは「決める」タブの「厨房機器を買うかリースか」で決める）\n4. 電気・ガス・給排水の条件を内装業者と合わせる\n【つまずきやすい点】\n・冷蔵庫・製氷機は小さすぎると後で困る\n【終わったと言える状態】\n機器の品番・価格・見積のリストができている\n【話し合いの観点】\n・優先：お金をかける機器と、抑える機器の線引き", ["厨房機器を買うかリースか"]]}, "LINK": {"創業メンバーで決めごとを書面にする": ["各メンバーの出資額と株の持ち分", "代表者と役員を誰にするか", "意思決定のルール", "途中で辞める人の出資金・株の扱い", "給与"], "共同創業の契約書を作る": ["各メンバーの出資額と株の持ち分", "途中で辞める人の出資金・株の扱い", "法人にするか個人事業にするか"], "今の勤務先の副業ルールを確認する": ["今の勤務先を辞める時期"], "SNSのアカウント名とドメインを押さえる": ["SNS担当を誰にするか"], "SNSの運用ルールと投稿カレンダーを作る": ["SNS担当を誰にするか"], "店名アカウントで発信を始める": ["SNS担当を誰にするか"], "ロゴとブランドデザインを作る": ["ロゴ", "内装のデザインと色"], "看板2品を試作して試食してもらう": ["看板商品", "焦がし具合を選べるようにするか"], "キャラメルの基本レシピを数値で決める": ["焦がし具合を選べるようにするか", "キャラメルを自家製にするか外注するか"], "材料の銘柄を比べて決める": ["仕入先"], "全メニューのレシピカードを作る": ["メニューの品目と価格"], "試作の実際の分量で原価を計算し直す": ["メニューの品目と価格"], "社員6人をそろえる": ["社員の人数", "給与", "チーフを誰にするか", "SNS担当を誰にするか"], "人手が足りない時の採用準備": ["アルバイトを入れるか"], "雇用契約書を交わす": ["給与", "アルバイトを入れるか"], "仕入先の候補を探して見積を取る": ["仕入先"], "物販用キャラメルの日持ちを検査する": ["キャラメルを自家製にするか外注するか", "物販の品目と価格"], "物販の包装とギフト箱をデザインする": ["物販の品目と価格", "ロゴ"], "菓子製造業の許可を申請する（物販用）": ["キャラメルを自家製にするか外注するか", "テイクアウトの範囲"], "TOKYO創業ステーションの事業計画書策定支援を受ける": ["東京都の創業助成事業に申請するか、どの回か"], "東京都の創業助成事業に申請する": ["東京都の創業助成事業に申請するか、どの回か"], "創業助成の交付決定を待ってから発注する": ["東京都の創業助成事業に申請するか、どの回か"], "公庫に事前相談する": ["借入額と借入先", "据置期間をつけるか"], "東京都の制度融資や信用金庫も比べる": ["借入額と借入先"], "公庫の融資を申し込む": ["借入額と借入先", "返済期間", "据置期間をつけるか"], "自己資金を確定させる": ["自己資金の総額", "各メンバーの出資額と株の持ち分"], "資金繰り表を作る": ["運転資金をいくら手元に残すか"], "会社を設立する（法人の場合）": ["法人にするか個人事業にするか", "代表者と役員を誰にするか", "決算月"], "定款に入れる事業目的を決める": ["法人にするか個人事業にするか"], "不動産サイトに登録して新着通知を受ける": ["出店エリア", "家賃の上限", "広さと席数", "1階にこだわるか"], "候補エリアを歩いて調べる": ["出店エリア"], "物件の比較表を作る": ["どの物件に決めるか", "家賃の上限", "居抜きかスケルトンか"], "物件を内見してチェックする": ["どの物件に決めるか", "居抜きかスケルトンか"], "物件に申し込む": ["どの物件に決めるか"], "居抜きの造作譲渡の条件を交渉する": ["居抜きかスケルトンか"], "内装・厨房業者に相見積を取る": ["内装業者", "居抜きかスケルトンか"], "店舗の設計を確定する": ["内装のデザインと色", "テラス席・持ち帰り窓口をつくるか", "広さと席数"], "工事請負契約を結ぶ": ["内装業者"], "会員アプリ・サブスクを準備する": ["サブスクの内容と月額", "会員アプリのサービス"], "会員アプリの利用規約とプライバシーポリシーを作る": ["会員アプリのサービス"], "お客さん用のWi-Fiと電源を用意する": ["Wi-Fi・電源を開放するか"], "深夜の酒類提供の届出が要るか確認する": ["営業時間"], "営業マニュアルとシフト表を作る": ["営業時間", "定休日", "席の時間制限", "予約を受けるか", "子連れ・ペットの可否"], "Googleマップ・グルメサイトに店を登録する": ["グルメサイトの有料プランを使うか", "予約を受けるか"], "メディア・インフルエンサーを招待する": ["広告費", "オープン記念の特典"], "チラシ・ショップカード・名刺を作る": ["オープン記念の特典", "ロゴ"], "試食会・プレオープン": ["オープン記念の特典"], "グランドオープン": ["開業日", "オープン記念の特典"], "季節メニューを入れ替える（3か月ごと）": ["季節メニューの入れ替え頻度"], "6か月目の見直し": ["営業時間", "定休日", "メニューの品目と価格"], "物販のオンライン販売を準備する（2年目）": ["物販の品目と価格"], "1年目の決算と2年目の計画": ["2号店の場所と時期"], "社会保険・労働保険の手続きをする": ["役員報酬の額"], "出資の積立を始める": ["各メンバーの出資額と株の持ち分", "自己資金の総額"], "コーヒー豆を飲み比べる": ["コーヒー豆（焙煎所とブレンド）"], "カクテル・ノンアルのレシピと原価を作る": ["ノンアルコールドリンクの品数", "仕入先"], "エスプレッソマシンを試す": ["厨房機器を買うかリースか"], "税理士の無料相談で2〜3人と会う": ["税理士", "会計ソフト", "決算月", "役員報酬の額"], "インボイス・消費税の届出を出す": ["インボイス登録をするか", "決算月"], "QR注文・レジ・決済を契約して設定する": ["QR注文・レジのサービス", "使える決済"], "メニュー表を作る（3か国語・アレルゲン・税込）": ["メニューの品目と価格", "看板商品"], "厨房機器・什器のリストと見積をそろえる": ["厨房機器を買うかリースか"]}};
   if (!D.dedupe12) { D.tasks = D.tasks.filter(x => !DEDUPE.DEL.includes(x.title));
     D.tasks.forEach(x => { const r = DEDUPE.REN[x.title]; if (r) { x.title = r[0]; x.detail = r[1]; x.guide = r[2]; }
       const ln = DEDUPE.LINK[x.title]; if (ln && !(x.dec_ids || []).length) x.dec_ids = D.decisions.filter(d => ln.includes(d.title)).map(d => d.id); });
     D.dedupe12 = true; }
+  D.tasks.forEach(x => { const v = DUR.T[x.title]; if (v && !x.dur_text) { x.dur_text = v[0]; x.dur_days = v[1]; } });
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
   const T = { noclock_tasks: 'tasks', noclock_decisions: 'decisions', noclock_notes: 'notes', noclock_shifts: 'shifts', noclock_meetings: 'meetings', noclock_menus: 'menus', noclock_folders: 'folders', noclock_files: 'files', noclock_trials: 'trials', noclock_ingredients: 'ingredients' };
   if (!D.shifts) D.shifts = [];
@@ -1331,7 +1401,7 @@ function tasksView() {
       html += `<div class="item ${done ? 'done' : ''}" style="--cc:${cc.c}">
         <div class="ttl" data-task="${t.id}">${esc(t.title)}</div>
         ${can.edit() ? `<button class="pill s-${esc(t.status)}" data-cycle="${t.id}">${esc(t.status)}</button>` : `<span class="pill s-${esc(t.status)}" data-task="${t.id}">${esc(t.status)}</span>`}
-        <div class="meta" data-task="${t.id}"><span class="due ${dueClass(d, done)}">${d ? fmt(d) : '期限なし'}</span>${t.status === '完了' && t.done_date ? doneTag(t) : ''}${catTag(t)}${(t.dec_ids || []).length ? `<span class="tag" style="--cb:var(--greenbg);--cc:var(--green)">決める ${(t.dec_ids || []).length}</span>` : ''}${avs(t) || (t.owner ? `<span>${esc(t.owner)}</span>` : '')}</div>
+        <div class="meta" data-task="${t.id}"><span class="due ${dueClass(d, done)}">${d ? fmt(d) : '期限なし'}</span>${t.status === '完了' && t.done_date ? doneTag(t) : ''}${catTag(t)}${(t.dec_ids || []).length ? `<span class="tag" style="--cb:var(--greenbg);--cc:var(--green)">決める ${(t.dec_ids || []).length}</span>` : ''}${done ? '' : durTag(t)}${durWarn(t)}${avs(t) || (t.owner ? `<span>${esc(t.owner)}</span>` : '')}</div>
         ${t.memo ? `<div class="memo" data-task="${t.id}">${esc(t.memo)}</div>` : ''}</div>`;
     }
     html += '</div>';
@@ -1339,6 +1409,11 @@ function tasksView() {
   return html;
 }
 
+/* ---------- 期間の目安 ---------- */
+const durTag = x => x.dur_text ? `<span class="durtag" title="完了までの一般的な目安">目安 ${esc(x.dur_text.replace(/（.*?）/g, ''))}</span>` : '';
+const planDays = t => t.start_days != null && t.due_days != null ? t.start_days - t.due_days : null;
+const durWarn = t => { const p = planDays(t); return p != null && t.dur_days && p > 0 && p < t.dur_days * 0.5 && !isDone(t) ? `<span class="durwarn">予定${p}日は目安より短め</span>` : ''; };
+const parseDurDays = txt => { const m = String(txt || '').match(/(\d+)(?:〜(\d+))?\s*(日|週間|か月|ヶ月|年)/); if (!m) return null; const n = +(m[2] || m[1]); return Math.round(n * ({ '日': 1, '週間': 7, 'か月': 30, 'ヶ月': 30, '年': 365 }[m[3]])); };
 /* ---------- ToDo と決めることのつながり ---------- */
 const relDecs = t => (t.dec_ids || []).map(id => S.decisions.find(d => d.id === +id)).filter(Boolean);
 const relTasks = d => S.tasks.filter(t => (t.dec_ids || []).some(x => +x === d.id));
@@ -1381,7 +1456,7 @@ function decView() {
     const x = fromDays(d.due_days), fin = d.status === '決定', txt = fin ? (d.result || d.current_plan) : d.current_plan;
     html += `<div class="item" style="--cc:${fin ? 'var(--green)' : 'var(--caramel)'}">
       <div class="ttl" data-dec="${d.id}">${esc(d.title)}</div><span class="pill s-${esc(d.status)}" data-dec="${d.id}">${esc(d.status)}</span>
-      <div class="meta" data-dec="${d.id}"><span class="due ${dueClass(x, fin)}">${fmt(x)}</span><span class="tag">${esc(d.category || '')}</span>${d.discussion ? '<span class="tag" style="--cb:var(--bluebg);--cc:var(--blue)">議論の資料</span>' : ''}<span>${esc(d.decider || '')}</span></div>
+      <div class="meta" data-dec="${d.id}"><span class="due ${dueClass(x, fin)}">${fmt(x)}</span><span class="tag">${esc(d.category || '')}</span>${fin ? '' : durTag(d)}${d.discussion ? '<span class="tag" style="--cb:var(--bluebg);--cc:var(--blue)">議論の資料</span>' : ''}<span>${esc(d.decider || '')}</span></div>
       ${txt ? `<div class="memo" data-dec="${d.id}">${fin ? '決定：' : '今の案：'}${esc(txt)}</div>` : ''}</div>`;
   }
   return html + '</div>';
@@ -1392,6 +1467,7 @@ const MCATS = ['ドリンク', 'スイーツ', 'ごはん', 'アルコール', '
 const MSTS = ['アイデア', '試作中', '試食待ち', '採用', '見送り'];
 const MSLOTS = ['朝', '昼', '夜', '持ち帰り'];
 const ALLERGENS = ['卵', '乳', '小麦', 'えび', 'かに', 'くるみ', 'そば', '落花生', 'アーモンド', '大豆', 'ごま', 'ゼラチン'];
+const creatorOf = m => m.creator || m.author;
 const canEditMenu = m => m && (m.author === S.me.id || can.edit());
 const canDelMenu = m => m && (m.author === S.me.id || can.del());
 const likesOf = id => S.menuLikes.filter(l => l.menu_id === id);
@@ -1409,36 +1485,36 @@ function menuView() {
     ${banner('b-study', 'study', 'キャラメル学', 'キャラメルのことを、仕組みから歴史までまとめて学ぶ', STUDY.length, '章', null)}${studyView()}`;
   const rd = studyRead().size;
   return `<button class="sttop" data-mtab="study"><span class="sti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>
-      <span class="stx"><b>キャラメル学</b><small>仕組み・温度・失敗と対策・歴史まで全${STUDY.length}章</small></span><span class="stpr"><span class="stbar"><i style="width:${rd / STUDY.length * 100}%"></i></span><small>${rd}/${STUDY.length}</small></span><span class="chev">›</span></button>
+      <span class="stx"><b>キャラメル学<small style="opacity:.7;font-weight:500;margin-left:6px">全${STUDY.length}章</small></b></span><span class="stpr"><span class="stbar"><i style="width:${rd / STUDY.length * 100}%"></i></span><small>${rd}/${STUDY.length}</small></span><span class="chev">›</span></button>
     ${banner('b-menu', 'menu', 'メニュー', tab === 'trials' ? '試作を記録して、みんなで食べて、比べて、良くしていく' : tab === 'study' ? 'キャラメルのことを、仕組みから歴史までまとめて学ぶ' : tab === 'ings' ? '材料の値段を入れると、試作の原価が自動で出ます' : '考えたメニューを、写真とレシピで投稿しよう', tab === 'trials' ? S.trials.length : tab === 'study' ? STUDY.length : tab === 'ings' ? S.ingredients.length : S.menus.length, tab === 'trials' ? '回の試作' : tab === 'study' ? '章' : tab === 'ings' ? '種類の材料' : '品の案', null)}
-    <div class="seg pick" style="margin-top:12px" id="mtabSeg">${[['menus', 'メニュー案'], ['trials', '試作ノート'], ['ings', '材料と単価']].map(([k, l]) => `<button data-mtab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="segm" id="mtabSeg">${[['menus', 'メニュー案'], ['trials', '試作ノート'], ['ings', '材料と単価']].map(([k, l]) => `<button data-mtab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     ${tab === 'trials' ? trialsView() : tab === 'ings' ? ingsView() : tab === 'study' ? studyView() : menuListView()}`;
 }
 function menuListView() {
   const f = S.mf; const q = (f.q || '').trim();
-  const list = S.menus.filter(m => (!f.cat || m.category === f.cat) && (!f.st || m.status === f.st) && (!f.mine || m.author === S.me.id) &&
+  const list = S.menus.filter(m => (!f.cat || m.category === f.cat) && (!f.st || m.status === f.st) && (!f.mine || creatorOf(m) === S.me.id) &&
     (!q || [m.name, m.description, m.ingredients, m.note].join(' ').includes(q)))
     .sort((a, b) => f.sort === 'like' ? likesOf(b.id).length - likesOf(a.id).length || (a.created_at < b.created_at ? 1 : -1) : (a.created_at < b.created_at ? 1 : -1));
   const cnt = s => S.menus.filter(m => m.status === s).length;
   return `<div class="kpis"><div class="kpi"><div class="k">試作中</div><div class="v">${cnt('試作中') + cnt('試食待ち')}<small>品</small></div></div>
       <div class="kpi"><div class="k">採用</div><div class="v">${cnt('採用')}<small>品</small></div></div>
-      <div class="kpi"><div class="k">自分の投稿</div><div class="v">${S.menus.filter(m => m.author === S.me.id).length}<small>品</small></div></div></div>
+      <div class="kpi"><div class="k">自分の案</div><div class="v">${S.menus.filter(m => creatorOf(m) === S.me.id).length}<small>品</small></div></div></div>
     <button class="btn wide" id="menuAdd" style="margin-top:12px">＋ メニューを投稿</button>
     <div class="toolbar"><input class="search" id="mq" placeholder="さがす（名前・材料など）" value="${esc(f.q || '')}">
       <div class="chips">${[['', 'すべて'], ...MCATS.map(c => [c, c])].map(([v, l]) => `<button class="chip ${f.cat === v ? 'on' : ''}" data-mcat="${esc(v)}">${esc(l)}</button>`).join('')}</div>
       <div class="chips">${[['', 'どの状態も'], ...MSTS.map(s => [s, `${s} ${cnt(s)}`])].map(([v, l]) => `<button class="chip ${f.st === v ? 'on' : ''}" data-mst="${esc(v)}">${esc(l)}</button>`).join('')}</div>
-      <div class="chips"><button class="chip ${f.mine ? 'on' : ''}" id="mMine">自分の投稿だけ</button><button class="chip ${f.sort === 'like' ? 'on' : ''}" id="mSort">いいねが多い順</button></div></div>
+      <div class="chips"><button class="chip ${f.mine ? 'on' : ''}" id="mMine">自分の案だけ</button><button class="chip ${f.sort === 'like' ? 'on' : ''}" id="mSort">いいねが多い順</button></div></div>
     <div class="count">${list.length}品</div>
     ${list.length ? `<div class="mgrid">${list.map(m => { const lk = likesOf(m.id), liked = lk.some(l => l.user_id === S.me.id), cm = commentsOf(m.id).length, r = costRate(m);
       return `<button class="mcard" data-menu="${m.id}">${menuThumb(m)}<span class="mst m-${esc(m.status)}">${esc(m.status)}</span>
         <span class="mb"><span class="mn">${esc(m.name || '（名前なし）')}</span>
           <span class="mp">${m.price ? yen(m.price) : '<span style="color:var(--sub);font-weight:500">価格未定</span>'}${r != null ? `<span class="rate ${rateCls(r)}">原価率 ${r}%</span>` : ''}</span>
-          <span class="mfoot">${avatar(m.author, 'xs')}<span class="mcat">${esc(m.category || '')}</span><span class="mic ${liked ? 'on' : ''}">${HEART(liked)}${lk.length}</span><span class="mic">${BUBBLE}${cm}</span></span></span></button>`; }).join('')}</div>`
+          <span class="mfoot">${avatar(creatorOf(m), 'xs')}<span class="mcat">${esc(m.category || '')}</span><span class="mic ${liked ? 'on' : ''}">${HEART(liked)}${lk.length}</span><span class="mic">${BUBBLE}${cm}</span></span></span></button>`; }).join('')}</div>`
       : `<div class="empty">${S.menus.length ? '該当するメニューはありません' : 'まだメニューはありません。右下の＋から最初の1品を投稿しよう'}</div>`}`;
 }
 function menuText(m) {
   const r = costRate(m);
-  return [`■ ${m.name}（${m.category || ''}・${m.status}）`, `考えた人：${mem(m.author)?.name || ''}`, m.price ? `価格：${yen(m.price)}${m.cost ? `　原価：${yen(m.cost)}${r != null ? `（原価率 ${r}%）` : ''}` : ''}` : '',
+  return [`■ ${m.name}（${m.category || ''}・${m.status}）`, `考えた人：${mem(creatorOf(m))?.name || ''}`, m.price ? `価格：${yen(m.price)}${m.cost ? `　原価：${yen(m.cost)}${r != null ? `（原価率 ${r}%）` : ''}` : ''}` : '',
     (m.slots || []).length ? `出す時間：${m.slots.join('・')}` : '', (m.allergens || []).length ? `アレルゲン：${m.allergens.join('・')}` : '',
     m.description ? `\n【どんなメニュー？】\n${m.description}` : '', m.ingredients ? `\n【材料と分量】\n${m.ingredients}` : '', m.steps ? `\n【作り方】\n${m.steps}` : '', m.note ? `\n【メモ】\n${m.note}` : ''].filter(Boolean).join('\n');
 }
@@ -1452,7 +1528,7 @@ async function menuSheet(id) {
     ${photos.length ? `<div class="mgal">${photos.map(p => `<img src="${p}" alt="">`).join('')}</div>${photos.length > 1 ? `<div class="mdots">${photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}` : illusts.length ? '' : `<div class="mgal none">${CUP}</div>`}
     <div class="mhead"><span class="mst m-${esc(m.status)}">${esc(m.status)}</span><span class="tag">${esc(m.category || '分類なし')}</span>${(m.slots || []).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
     <h3 style="margin-top:6px">${esc(m.name || '（名前なし）')}</h3>
-    <div class="mby">${avatar(m.author, 'sm')}<span>${esc(mem(m.author)?.name || '退会したメンバー')}</span><span class="d">${m.created_at ? new Date(m.created_at).toLocaleDateString('ja-JP') : ''}</span></div>
+    <div class="mby">${avatar(creatorOf(m), 'sm')}<span>考案：${esc(mem(creatorOf(m))?.name || '退会したメンバー')}</span><span class="d">${m.created_at ? new Date(m.created_at).toLocaleDateString('ja-JP') : ''}</span></div>
     <div class="mnums"><div><small>価格</small><b>${m.price ? yen(m.price) : '未定'}</b></div><div><small>原価</small><b>${m.cost ? yen(m.cost) : '未定'}</b></div><div><small>原価率</small><b class="rate ${rateCls(r)}">${r != null ? r + '%' : '—'}</b></div></div>
     ${illusts.length ? `<div class="msec"><h5>イラスト・イメージ画 ${illusts.length}</h5><div class="ilist">${illusts.map((p, i) => `<button type="button" class="ill" data-zoom="${i}"><img src="${p}" alt=""></button>`).join('')}</div></div>` : ''}
     ${(m.allergens || []).length ? `<div class="msec"><h5>アレルゲン</h5><div class="mhead">${m.allergens.map(a => `<span class="tag" style="--cb:var(--amberbg);--cc:var(--amber)">${esc(a)}</span>`).join('')}</div></div>` : ''}
@@ -1510,6 +1586,7 @@ async function menuEditSheet(id) {
       <input type="file" id="ifile" accept="image/*" multiple class="hidden">
       <div class="note" style="margin-top:6px">手描きのスケッチは写真に撮って、デジタルのイラストは画像のまま選んでください。写真がない時は、1枚目のイラストが一覧の表紙になります。</div></div>
     <label class="field"><span>メニュー名</span><input id="m_name" value="${esc(m.name)}" placeholder="例：焦がしキャラメルラテ"></label>
+    <label class="field"><span>考案した人</span><select id="m_creator">${S.members.map(x => `<option value="${x.user_id}" ${(creatorOf(m) || S.me.id) === x.user_id ? 'selected' : ''}>${esc(x.name)}${x.user_id === S.me.id ? '（自分）' : ''}</option>`).join('')}</select></label>
     <div class="field"><span>分類</span>${seg('mcat', MCATS, m.category || 'ドリンク')}</div>
     <div class="field"><span>状態</span>${seg('mst', MSTS, m.status || 'アイデア', 'mstseg')}</div>
     <div class="row2"><label class="field"><span>価格（税込・円）</span><input id="m_price" inputmode="numeric" value="${m.price ?? ''}" placeholder="例：780"></label>
@@ -1542,7 +1619,7 @@ async function menuEditSheet(id) {
     $('#cancel').onclick = () => id ? menuSheet(id) : closeSheet();
     $('#save').onclick = async () => {
       const row = { name: $('#m_name').value.trim(), category: segVal('mcat'), status: segVal('mst'), price: num($('#m_price')), cost: num($('#m_cost')), slots: multiVal('mslot'), allergens: multiVal('malg'),
-        description: $('#m_desc').value, ingredients: $('#m_ing').value, steps: $('#m_steps').value, note: $('#m_note').value, photos, illusts };
+        description: $('#m_desc').value, ingredients: $('#m_ing').value, steps: $('#m_steps').value, note: $('#m_note').value, photos, illusts, creator: $('#m_creator')?.value || creatorOf(m) || S.me.id };
       if (!row.name) { toast('メニュー名を入れてください'); return; }
       const btn = $('#save'); btn.disabled = true; btn.textContent = '保存中…';
       try { row.thumb = photos[0] ? await squareFromData(photos[0], 360) : illusts[0] ? await squareFromData(illusts[0], 360, true) : null;
@@ -2153,6 +2230,8 @@ function taskSheet(id) {
     <div class="field"><span>関係する決めること</span>
       ${relDecs(t).length ? `<div class="rel">${relDecs(t).map(d => relChip('dec', d.id, d.status, d.title)).join('')}</div>` : '<div class="note" style="margin-top:0">つながっている決めることはありません</div>'}
       ${ro || !S.decisions.length ? '' : `<details class="relEdit"><summary>つなげる決めることを変える</summary>${multi('tdec', S.decisions.slice().sort((a, b) => (a.sort ?? a.id) - (b.sort ?? b.id)).map(d => [String(d.id), d.title]), (t.dec_ids || []).map(String))}</details>`}</div>
+    <label class="field"><span>完了までの期間の目安（一般的に）</span><input id="e_dur" value="${esc(t.dur_text || '')}" placeholder="例：2〜4週間"></label>
+    ${durWarn(t) ? `<div class="note" style="margin-top:-6px;color:var(--amber)">着手日から期限までが${planDays(t)}日で、目安（${esc(t.dur_text)}）より短めです。着手を早めるか、期限を見直しましょう。</div>` : ''}
     <label class="field"><span>費用の目安</span><input id="e_cost" value="${esc(t.cost)}"></label>
     <label class="field"><span>一般的な目安・注意</span><textarea id="e_note">${esc(t.note)}</textarea></label>
     ${ro ? '<div class="lock">閲覧のみの権限なので、編集はできません</div>' : ''}
@@ -2169,7 +2248,7 @@ function taskSheet(id) {
     if ($('#save')) $('#save').onclick = async () => {
       const row = { title: $('#e_title').value.trim(), status: segVal('st'), start_days: toDays($('#e_start').value), due_days: toDays($('#e_due').value),
         owner: $('#e_owner').value.trim(), phase: $('#e_phase').value, category: $('#e_cat').value, sub: $('#e_sub').value === '—' ? null : $('#e_sub').value,
-        assignees: S.members.length ? multiVal('asg') : (t.assignees || []), memo: $('#e_memo').value, detail: $('#e_detail').value, cost: $('#e_cost').value, note: $('#e_note').value, guide: $('#e_guide').value, dec_ids: document.querySelector('[data-seg="tdec"]') ? multiVal('tdec').map(Number) : (t.dec_ids || []),
+        assignees: S.members.length ? multiVal('asg') : (t.assignees || []), dur_text: $('#e_dur').value.trim(), dur_days: $('#e_dur').value.trim() === (t.dur_text || '') ? (t.dur_days ?? null) : parseDurDays($('#e_dur').value), memo: $('#e_memo').value, detail: $('#e_detail').value, cost: $('#e_cost').value, note: $('#e_note').value, guide: $('#e_guide').value, dec_ids: document.querySelector('[data-seg="tdec"]') ? multiVal('tdec').map(Number) : (t.dec_ids || []),
         done_date: segVal('st') === '完了' ? ($('#e_done').value || iso(today())) : null };
       if (!row.title) { toast('やることを入力してください'); return; }
       const justDone = row.status === '完了' && t.status !== '完了'; if (justDone) FX.confetti();
@@ -2196,6 +2275,7 @@ function decSheet(id) {
     <div class="row2"><label class="field"><span>決める期限</span><input type="date" id="g_due" value="${x ? iso(x) : ''}"></label>
       <label class="field"><span>分類</span>${sel('g_cat', DCATS, d.category)}</label></div>
     <label class="field"><span>決める人</span><input id="g_decider" value="${esc(d.decider)}"></label>
+    <label class="field"><span>決めるまでの期間の目安（一般的に）</span><input id="g_dur" value="${esc(d.dur_text || '')}" placeholder="例：2〜4週間"></label>
     <label class="field"><span>決定した内容</span><textarea id="g_result" placeholder="決まったらここに書いて、状態を「決定」に">${esc(d.result)}</textarea></label>
     <label class="field"><span>今の案・決まっていること</span><textarea id="g_plan">${esc(d.current_plan)}</textarea></label>
     <label class="field"><span>選択肢</span><textarea id="g_opt">${esc(d.options)}</textarea></label>
@@ -2213,7 +2293,7 @@ function decSheet(id) {
     $('#cancel').onclick = closeSheet;
     if ($('#save')) $('#save').onclick = async () => {
       const row = { title: $('#g_title').value.trim(), status: segVal('dst'), discussion: $('#g_disc').value, due_days: toDays($('#g_due').value), category: $('#g_cat').value,
-        decider: $('#g_decider').value.trim(), result: $('#g_result').value, current_plan: $('#g_plan').value, options: $('#g_opt').value, point: $('#g_point').value };
+        decider: $('#g_decider').value.trim(), dur_text: $('#g_dur').value.trim(), dur_days: $('#g_dur').value.trim() === (d.dur_text || '') ? (d.dur_days ?? null) : parseDurDays($('#g_dur').value), result: $('#g_result').value, current_plan: $('#g_plan').value, options: $('#g_opt').value, point: $('#g_point').value };
       if (!row.title) { toast('決めることを入力してください'); return; }
       if (row.status === '決定' && d.status !== '決定') FX.confetti();
       try { if (id) Object.assign(d, await api.save('noclock_decisions', id, row)); else { row.sort = 9000 + S.decisions.length; S.decisions.push(await api.add('noclock_decisions', row)); }
