@@ -104,6 +104,8 @@ h2.sec .more{margin-left:auto;font-size:13px;color:var(--caramel);background:non
 .hero .phase{position:relative;z-index:1;margin-top:14px;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:13px}
 .hero .phase b{display:block;font-size:15px}
 .rings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ring[data-goview]{cursor:pointer;transition:transform .15s}.ring[data-goview]:active{transform:scale(.97)}
+.rgo{margin-left:4px;opacity:.5}
 .ring{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
 .ring svg{width:56px;height:56px;flex:0 0 auto}
 .ring .k{font-size:12px;color:var(--sub)}
@@ -370,6 +372,7 @@ nav.tabs button.on svg{color:#fff;stroke:#fff}
 .disc ul{list-style:none;margin:0;padding:0}
 .disc li{position:relative;padding-left:20px;margin:2px 0}
 .disc li:before{content:"・";position:absolute;left:4px;color:var(--sub)}
+.disc li.num{padding-left:24px}.disc li.num:before{content:none}.disc li.num i{position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--caramel);color:#fff;font:700 11px/18px sans-serif;text-align:center;font-style:normal}
 .disc li.pro:before{content:"＋";left:2px;color:var(--green);font-weight:700}
 .disc li.con:before{content:"−";left:3px;color:var(--red);font-weight:700}
 .disc p{margin:2px 0}
@@ -382,8 +385,9 @@ nav.tabs button.on svg{color:#fff;stroke:#fff}
 .crumbs button{border:0;background:none;padding:4px 6px;border-radius:8px;color:var(--sub);font-weight:700}
 .crumbs button:last-child{color:var(--ink);background:var(--soft)}
 .crumbs i{font-style:normal;color:var(--sub)}
-.fbtns{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:8px}
-.fbtns .btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;font-size:13px;min-height:46px}
+.fbtns{display:grid;grid-template-columns:1.25fr 1.15fr 1fr;gap:8px;margin-top:8px}
+.fbtns .btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;font-size:13px;height:46px;min-height:46px;white-space:nowrap;overflow:hidden}
+.fbtns+input+.toolbar,.fbtns~.toolbar{margin-top:12px}
 .fbtns svg{width:17px;height:17px;flex:0 0 auto}
 .flist{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:10px;box-shadow:var(--shadow)}
 body.has3d .flist{background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
@@ -710,6 +714,8 @@ if (!DEMO) {
   api.add = async (table, row) => { if (table !== 'noclock_notes') row.updated_by = S.me.name; return chk(await sb.from(table).insert(row).select().single()); };
   api.del = async (table, id) => chk(await sb.from(table).delete().eq('id', id));
   api.setSetting = async (key, value) => chk(await sb.from('noclock_settings').upsert({ key, value, updated_at: new Date().toISOString(), updated_by: S.me.name }));
+  api.touch = async () => { try { await sb.rpc('noclock_touch'); } catch (e) {} };
+  api.presence = async () => { const r = await sb.from('noclock_presence').select('*'); return r.error ? [] : r.data; };
   api.menuMedia = async id => { const r = chk(await sb.from('noclock_menus').select('photos,illusts').eq('id', id).single()); return { photos: r.photos || [], illusts: r.illusts || [] }; };
   api.like = async (menu_id, on) => { if (on) { chk(await sb.from('noclock_menu_likes').insert({ menu_id, user_id: S.me.id })); S.menuLikes.push({ menu_id, user_id: S.me.id }); }
     else { chk(await sb.from('noclock_menu_likes').delete().eq('menu_id', menu_id).eq('user_id', S.me.id)); S.menuLikes = S.menuLikes.filter(l => !(l.menu_id === menu_id && l.user_id === S.me.id)); } };
@@ -754,8 +760,10 @@ if (!DEMO) {
     { id: 2, sort: 2, category: 'お金', title: '自己資金の総額', status: '決定', due_days: 240, decider: '全員', current_plan: '1,000万円', options: '', point: '', result: '1,000万円に決定' },
     { id: 3, sort: 3, category: '営業', title: '定休日', status: '検討中', due_days: 90, decider: '全員', current_plan: '週1日休み', options: '無休／週1日休み', point: '', result: '' }] });
   let D = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || sample(); } catch (e) { return sample(); } })();
-  const DEMO_DISC = {"法人にするか個人事業にするか": "【論点】\n仲間でお金を出し合ってお店をやるので、「誰がいくら出して、誰がどれだけ口を出せて、儲かったらどう分けるか」を形にできる器が要る。その器をどれにするか。\n\n【選択肢とメリット・デメリット】\n◆ 株式会社\n＋ 出資額に応じて「株」を持てるので、出資と発言権の関係がはっきりする\n＋ 世間の信用が高く、物件・取引先・採用・融資で話が通りやすい\n＋ 将来、新しい出資者を入れたり、2号店で資金を集めたりしやすい\n− 設立費が高い（電子定款で約20万円〜、紙だと約24万円〜）\n− 決算公告などの手続きが合同会社より少し多い\n◆ 合同会社\n＋ 設立費が安い（電子定款で約6万円〜）。定款の認証も要らない\n＋ 利益の分け方を、出資の割合と関係なく定款で自由に決められる\n− 出資者（社員）全員が原則として経営に関わる形なので、意見が割れると止まりやすい\n− 一般の人や取引先にはまだ「株式会社より小さい」印象を持たれることがある\n◆ 個人事業で始めて、あとで法人化\n＋ 始めるのが一番かんたんで安い\n− 名義は代表1人になるので、仲間の出資を「持ち分」として残せない（出資ではなく貸し借り扱いになりやすい）\n− 法人化の時に、契約・許可・口座などを全部名義変更し直す手間がかかる\n\n【判断のポイント】\n・6人前後で出資し合う前提なら、個人事業は現実的ではない（出資の証が残らない）\n・「将来、外から出資を受ける・2号店を出す」なら株式会社が素直\n・「仲間内だけでずっとやる・費用を抑えたい」なら合同会社もあり\n・社会保険は法人なら1人でも加入が必要。社員の安心にはつながるが、会社負担（給与の約15%）がかかる\n\n【決める前に調べること】\n・税理士の無料相談で、株式会社と合同会社の「設立費＋毎年の手間・費用」を比べてもらう\n・公庫・東京都の制度融資で、法人と個人で条件に差があるか聞く\n・資本金をいくらにするか（資本金1,000万円以上だと最初から消費税の課税事業者になるので、それ未満が一般的）\n\n【みんなで話したい問い】\n・出資した人は、全員「経営者」として決定に関わりたいか、それとも「出資して働く人」でいたいか\n・10年後、このお店をどこまで大きくしたいか（1店舗でずっと／数店舗／会社として育てる）\n\n【決めないとどうなる】\n・出資額や持ち分、代表者、融資の申込、物件の契約名義がすべてこれに左右される。最初に決めるべき項目", "自己資金の総額": "【決めたこと】\n1,000万円（必要資金3,000万円の約33%）。2026/12/2決定。\n\n【この決定の理由】\n・必要資金の3割以上の自己資金があると、融資の審査で「本気度」と「返済力」が評価されやすい\n・借入を減らすことで、毎月の返済を軽くできる\n\n【もう一度確かめたいこと】\n・誰が、いつまでに、いくら出すか（「各メンバーの出資額と株の持ち分」と合わせる）\n・その1,000万円は「自分で貯めたお金」と説明できるか（通帳で、毎月コツコツ貯めた記録があると強い。一時的に借りて見せるお金は、審査でマイナスになる）\n・親や家族からの援助を入れる場合は、贈与か貸付かをはっきりさせる（贈与なら贈与税の確認も）\n\n【見直すきっかけ】\n・物件がスケルトンになり、必要資金が増えた時（約400万円増）\n・メンバーの増減で、出資の額が変わる時", "定休日": "【論点】\nお店を毎日開けるか、週1日休むか。\n\n【選択肢とメリット・デメリット】\n◆ 無休（年中無休）\n＋ 「いつ行っても開いている」安心感。売上の機会が最大\n＋ 年365日営業で、年の売上は週1日休みより約16%多くなる計算\n− 6人のシフトで回すのはほぼ限界。誰かが休むと崩れる\n− まとめて清掃・修理・試作・研修をする日が取れない\n◆ 週1日休み（計画は年300日営業）\n＋ 全員がそろう日を作れる（ミーティング、試作、大掃除、研修）\n＋ 働く人の体と気持ちが続きやすい\n− その曜日に来たお客さんを逃す。「何曜日休みだっけ」と思われる\n◆ 月に数日だけ休む（不定休）\n＋ 柔軟に休める\n− お客さんに分かりにくい。SNSでの告知が必須\n\n【判断のポイント】\n・休むなら、一番売上の少ない曜日（オフィス街なら日曜、繁華街なら月〜火曜が多い）\n・開業直後は週1日休みで始めて、人が増えたら無休にする手もある\n・「部屋」タブのシフトお試しで、無休と週1休みの両方を6人で組んでみると比べやすい\n\n【みんなで話したい問い】\n・自分は週に何日、何時間なら無理なく働けるか"};
+  const DEMO_DISC = {"法人にするか個人事業にするか": "【論点】\n仲間でお金を出し合ってお店をやるので、「誰がいくら出して、誰がどれだけ口を出せて、儲かったらどう分けるか」を形にできる器が要る。その器をどれにするか。\n\n【選択肢とメリット・デメリット】\n◆ 株式会社\n＋ 出資額に応じて「株」を持てるので、出資と発言権の関係がはっきりする\n＋ 世間の信用が高く、物件・取引先・採用・融資で話が通りやすい\n＋ 将来、新しい出資者を入れたり、2号店で資金を集めたりしやすい\n− 設立費が高い（電子定款で約20万円〜、紙だと約24万円〜）\n− 決算公告などの手続きが合同会社より少し多い\n◆ 合同会社\n＋ 設立費が安い（電子定款で約6万円〜）。定款の認証も要らない\n＋ 利益の分け方を、出資の割合と関係なく定款で自由に決められる\n− 出資者（社員）全員が原則として経営に関わる形なので、意見が割れると止まりやすい\n− 一般の人や取引先にはまだ「株式会社より小さい」印象を持たれることがある\n◆ 個人事業で始めて、あとで法人化\n＋ 始めるのが一番かんたんで安い\n− 名義は代表1人になるので、仲間の出資を「持ち分」として残せない（出資ではなく貸し借り扱いになりやすい）\n− 法人化の時に、契約・許可・口座などを全部名義変更し直す手間がかかる\n\n【判断のポイント】\n・6人前後で出資し合う前提なら、個人事業は現実的ではない（出資の証が残らない）\n・「将来、外から出資を受ける・2号店を出す」なら株式会社が素直\n・「仲間内だけでずっとやる・費用を抑えたい」なら合同会社もあり\n・社会保険は法人なら1人でも加入が必要。社員の安心にはつながるが、会社負担（給与の約15%）がかかる\n\n【決める前に調べること】\n・税理士の無料相談で、株式会社と合同会社の「設立費＋毎年の手間・費用」を比べてもらう\n・公庫・東京都の制度融資で、法人と個人で条件に差があるか聞く\n・資本金をいくらにするか（資本金1,000万円以上だと最初から消費税の課税事業者になるので、それ未満が一般的）\n\n【決めないとどうなる】\n・出資額や持ち分、代表者、融資の申込、物件の契約名義がすべてこれに左右される。最初に決めるべき項目\n\n【話し合いの観点】\n・お金：設立費・毎年の手間（決算・税理士）の差を、何年分で考えるか\n・人：出資した人は「経営者」として関わりたいか、「出資して働く人」でいたいか\n・将来：10年後、1店舗のままか、2号店・物販で会社として育てたいか\n・リスク：うまくいかなかった時、個人の財産にどこまで影響してよいか", "自己資金の総額": "【決めたこと】\n1,000万円（必要資金3,000万円の約33%）。2026/12/2決定。\n\n【この決定の理由】\n・必要資金の3割以上の自己資金があると、融資の審査で「本気度」と「返済力」が評価されやすい\n・借入を減らすことで、毎月の返済を軽くできる\n\n【もう一度確かめたいこと】\n・誰が、いつまでに、いくら出すか（「各メンバーの出資額と株の持ち分」と合わせる）\n・その1,000万円は「自分で貯めたお金」と説明できるか（通帳で、毎月コツコツ貯めた記録があると強い。一時的に借りて見せるお金は、審査でマイナスになる）\n・親や家族からの援助を入れる場合は、贈与か貸付かをはっきりさせる（贈与なら贈与税の確認も）\n\n【見直すきっかけ】\n・物件がスケルトンになり、必要資金が増えた時（約400万円増）\n・メンバーの増減で、出資の額が変わる時\n\n【話し合いの観点】\n・内訳：誰が・いつまでに・いくら出すかが決まっているか\n・証明：通帳でコツコツ貯めた跡を見せられるか\n・増額：スケルトン物件になった時（約400万円増）、どう補うか\n・家族：家族からの援助を入れるなら、贈与か借入かを決めたか", "定休日": "【論点】\nお店を毎日開けるか、週1日休むか。\n\n【選択肢とメリット・デメリット】\n◆ 無休（年中無休）\n＋ 「いつ行っても開いている」安心感。売上の機会が最大\n＋ 年365日営業で、年の売上は週1日休みより約16%多くなる計算\n− 6人のシフトで回すのはほぼ限界。誰かが休むと崩れる\n− まとめて清掃・修理・試作・研修をする日が取れない\n◆ 週1日休み（計画は年300日営業）\n＋ 全員がそろう日を作れる（ミーティング、試作、大掃除、研修）\n＋ 働く人の体と気持ちが続きやすい\n− その曜日に来たお客さんを逃す。「何曜日休みだっけ」と思われる\n◆ 月に数日だけ休む（不定休）\n＋ 柔軟に休める\n− お客さんに分かりにくい。SNSでの告知が必須\n\n【判断のポイント】\n・休むなら、一番売上の少ない曜日（オフィス街なら日曜、繁華街なら月〜火曜が多い）\n・開業直後は週1日休みで始めて、人が増えたら無休にする手もある\n・「部屋」タブのシフトお試しで、無休と週1休みの両方を6人で組んでみると比べやすい\n\n【話し合いの観点】\n・働き方：全員が週に何日・何時間なら無理なく働けるか\n・売上：休む曜日の売上がいくら減るか\n・全員の日：試作・ミーティング・大掃除をいつやるか\n・お客さん：「いつ行っても開いている」ことの価値をどう考えるか"};
   D.decisions.forEach(x => { if (!x.discussion && DEMO_DISC[x.title]) x.discussion = DEMO_DISC[x.title]; });
+  const DEMO_GUIDE = {"共有フォルダと議事録の置き場を作る": "【手順】\n1. このアプリの「共有フォルダ」に、事業計画書・お金・物件・メニュー・デザイン・契約・議事録のフォルダがあるか確認する（なければ作る）\n2. 事業計画書（最新版のPDF）と、今ある資料を置く\n3. ファイル名のルールを決める（例：2026-12-08_事業計画書_v3.pdf）\n4. 打ち合わせは「予定」タブの「打ち合わせ」に記録し、決まったことは「決める」タブにも反映する\n【つまずきやすい点】\n・置き場がバラバラ（LINE・個人のスマホ・メール）になると、最新版がどれか分からなくなる\n・議事録は「その日のうちに」書く。翌日以降だと半分は忘れる\n【終わったと言える状態】\n全員がアプリから最新の事業計画書を開けて、次の打ち合わせの日程が登録されている\n【話し合いの観点】\n・ルール：ファイル名・置き場所のルールを全員が守れるか\n・議事録：誰が書くか、その日のうちに書けるか\n・頻度：メンバーの打ち合わせを月何回、何曜日にするか", "出資額と毎月の積立額を決める": "【手順】\n1. 各メンバーに、出せる金額と時期を聞く（無記名アンケートにすると本音が出やすい）\n2. 合計が1,000万円に届くかを確認し、足りなければ誰が・いつまでに・どう補うかを話し合う\n3. 開業予定日までの月数で割り、1人ごとの毎月の積立額を決める\n4. 積立用の口座を1つ決め、毎月同じ日に振り込む（給料日の翌日など）\n【目安】\n・例：残り24か月で1人あたり200万円なら、毎月約8.4万円\n・公庫は通帳で6か月〜1年分の「毎月コツコツ貯めた跡」を見ることが多い\n【つまずきやすい点】\n・現金で手渡し・まとめて入金すると、出どころを説明しにくくなる\n・「出資」か「貸し付け」かをはっきりさせておく（「決める」タブの出資額の項目と合わせる）\n【終わったと言える状態】\n全員の出資額・積立額・振込日が表になっていて、1回目の振り込みが済んでいる\n【話し合いの観点】\n・無理のなさ：各自が生活に無理のない額か\n・遅れた時：積立が遅れた人が出たらどうするか\n・証明：融資の審査で見せられる形（同じ日・同じ額）になっているか", "食品衛生責任者の資格を取る": "【手順】\n1. 東京都食品衛生協会の「食品衛生責任者養成講習会」の日程を確認して申し込む\n2. 1日（約6時間）の講習を受け、修了証を受け取る（オンライン講習の日程もある）\n3. 修了証のコピーを共有フォルダに保存する（営業許可の申請で使う）\n【目安】\n・受講料は1万円前後。1日で取れる\n・調理師・製菓衛生師・栄養士などの資格がある人は講習なしでなれる\n【つまずきやすい点】\n・人気の日程はすぐ埋まる。2〜3か月先の枠を早めに取る\n・1店舗に1人必要。休みや退職に備えて、2人以上取っておくと安心\n【終わったと言える状態】\n2人以上が修了証を持っている\n【話し合いの観点】\n・人数：誰が取るか（2人以上）\n・時期：いつまでに取るか、日程を誰が押さえるか", "キャラメルの基本レシピを数値で決める": "【手順】\n1. 試作の記録表を作る：砂糖の量、焦がす温度と時間、生クリーム・バターの量、塩、仕上がりの色・香り・苦味・甘さ\n2. 温度計とスケールを使い、条件を1つずつ変えて試作する\n3. 味を「甘い⇔苦い」「軽い⇔濃厚」の2軸で評価し、自店の味を決める\n4. 決めたレシピを、誰が作っても同じになる手順書にする\n【目安】\n・温度は1〜2℃、時間は秒単位で記録する。色見本の写真も残す\n【つまずきやすい点】\n・「感覚」で作ると、人によって味がばらつく\n・湿度や鍋の大きさでも変わるので、量産するサイズでも試す\n【終わったと言える状態】\n基本のキャラメルソースのレシピが数値で決まり、2人以上が同じ味で作れる\n【話し合いの観点】\n・味の方向：甘さ寄りか、苦味・焦がし寄りか\n・再現性：誰が作っても同じ味になるか\n・競合との差：NUMBER SUGARなどと比べて、どこが違うか", "飲食店で働いて現場を覚える": "【手順】\n1. 働きたい店の条件を決める：繁盛しているカフェかバー、仕込みから閉店まで経験できる\n2. 週2〜3回、アルバイトで入る（副業ルールを確認してから）\n3. 覚えることのリストを作り、できたら消す：仕込み、発注、ピークのさばき方、レジ締め、清掃、クレーム対応\n4. 学んだことを共有フォルダにメモする\n【目安】\n・1年以上の現場経験があると、融資の審査でも評価されやすい\n【つまずきやすい点】\n・ホールだけ・キッチンだけにならないよう、両方経験させてもらえる店を選ぶ\n【終わったと言える状態】\n覚えることのリストがほぼ全部できるようになっている\n【話し合いの観点】\n・誰が：全員か、キッチン担当・ホール担当で分けるか\n・学ぶこと：自分たちの店に足りないスキルは何か", "東京都の創業助成事業に申請する": "【手順】\n1. その年度の募集要項を読み、申請期間と要件（創業ステーションの支援修了など）を確認する\n2. 申請書を2〜3週間かけて作る：事業計画、経費の内訳と見積書\n3. 期間内にオンラインで申請し、書類審査・面接に備える\n4. 交付が決まるまで、助成の対象にしたい物（物件・内装・機器）の契約や支払いをしない\n【目安】\n・申請期間は例年春と秋の各10日ほど\n・助成金は後払い。先に自分たちで払い、終わってから受け取る\n【つまずきやすい点】\n・交付決定より前に契約・支払ったものは対象外になる\n・審査に通らないこともある。通らなくても開業できる資金計画にしておく\n【終わったと言える状態】\n申請が終わり、結果（交付決定日）が分かっている\n【話し合いの観点】\n・時期：交付決定と物件・内装の契約の順番が守れるか\n・書類：誰が申請書を書き、誰が見直すか", "公庫の融資を申し込む": "【手順】\n1. 創業計画書、見積書、通帳、借入の状況、物件の資料をそろえて申し込む\n2. 面談を受ける（1時間前後。お店の予定地を見に来ることもある）\n3. 追加の書類を求められたらすぐ出す\n4. 結果を待ち、契約・実行（入金）の手続きをする\n【目安】\n・申込から実行まで1〜2か月程度\n・新規開業・スタートアップ支援資金：返済は設備20年・運転10年以内\n【つまずきやすい点】\n・融資の目処が立つまで、賃貸の本契約や内装の発注はしない\n【終わったと言える状態】\n融資の決定が出て、入金の日が決まっている\n【話し合いの観点】\n・減額された時：希望額に届かなかったら、どこを削るか", "賃貸契約を結ぶ": "【手順】\n1. 融資の目処が立ったことを確認する\n2. 契約書の最終版を確認し、署名・押印する\n3. 保証金・礼金・仲介手数料・前家賃を払う\n4. 鍵を受け取り、物件の状態を写真に残す（退去の時のため）\n【目安】\n・家賃月80万円なら、契約時に1,000万円前後の現金が出ることもある\n【つまずきやすい点】\n・助成金を使うなら、交付決定より後の日付で契約する\n【終わったと言える状態】\n契約が済み、鍵を受け取っている\n【話し合いの観点】\n・最終確認：融資・助成金・工事の日程と、契約日の順番が合っているか", "内装工事": "【手順】\n1. 着工前に工程表をもらう\n2. 週1回は現場に行き、コンセント・照明・手洗い・棚の位置を確認する\n3. 変更や追加は必ず書面（見積）で確認してから頼む\n4. 完成したら、図面どおりか、傷・不具合がないかを全員で確認する（引き渡し）\n【目安】\n・居抜きで約1か月、スケルトンで2〜3か月\n【つまずきやすい点】\n・現場で口頭で頼んだ変更は、追加費用でもめやすい\n・工期の遅れはオープン日に直結する。遅れの兆しは早めに相談\n【終わったと言える状態】\n引き渡しが終わり、不具合のリストが直っている\n【話し合いの観点】\n・現場担当：誰が週1回現場に行くか\n・変更の決め方：工事中の変更を誰の判断で決めるか", "Googleマップ・グルメサイトに店を登録する": "【手順】\n1. Googleビジネスプロフィールに店を登録し、確認の手続きをする\n2. 写真・メニュー（英語・韓国語）・営業時間・開業日を入れる\n3. 食べログなどのグルメサイトにも登録する\n4. Instagramで開業日を告知する\n【目安】\n・店を探す人の多くがGoogleマップを使う\n【つまずきやすい点】\n・確認の手続き（はがき・動画など）に時間がかかることがある。早めに始める\n・営業時間を変えたら、すべてのサイトを直す\n【終わったと言える状態】\nGoogleマップで店名を検索すると、写真と営業時間が出る\n【話し合いの観点】\n・管理：誰が情報を更新し、口コミに返信するか", "グランドオープン": "【手順】\n1. 開店前の最終チェックリストを全員で確認する：衛生、釣り銭、QR注文、BGM、看板、照明、トイレ\n2. 朝礼で役割と目標を確認する\n3. 閉店後に振り返りをする（良かったこと、直すこと）\n【つまずきやすい点】\n・初日は想定外のことが起きる前提で、判断役を決めておく\n【終わったと言える状態】\nオープンし、初日の振り返りができている\n【話し合いの観点】\n・目標：初日・1週目の目標（客数、口コミ）"};
+  D.tasks.forEach(x => { if (!x.guide && DEMO_GUIDE[x.title]) x.guide = DEMO_GUIDE[x.title]; });
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
   const T = { noclock_tasks: 'tasks', noclock_decisions: 'decisions', noclock_notes: 'notes', noclock_shifts: 'shifts', noclock_meetings: 'meetings', noclock_menus: 'menus', noclock_folders: 'folders', noclock_files: 'files' };
   if (!D.shifts) D.shifts = [];
@@ -779,6 +787,7 @@ if (!DEMO) {
   api.del = async (table, id) => { D[T[table]] = D[T[table]].filter(x => x.id !== id); store(); await api.loadAll(); };
   api.setSetting = async (key, value) => { if (key === 'open_date') D.openDate = value; if (key === 'duties') D.duties = JSON.parse(value); store(); };
   api.setMyName = async name => { D.members[0].name = name; store(); };
+  api.touch = async () => {}; api.presence = async () => [{ user_id: 'u1', last_seen: new Date().toISOString() }];
   api.menuMedia = async id => { const x = D.menus.find(y => y.id === id) || {}; return { photos: x.photos || [], illusts: x.illusts || [] }; };
   api.like = async (menu_id, on) => { D.menuLikes = D.menuLikes.filter(l => !(l.menu_id === menu_id && l.user_id === 'u1')); if (on) D.menuLikes.push({ menu_id, user_id: 'u1' }); S.menuLikes = D.menuLikes; store(); };
   api.addComment = async (menu_id, body) => { D.menuComments.push({ id: Math.max(0, ...D.menuComments.map(c => c.id)) + 1, menu_id, body, user_id: 'u1', created_at: new Date().toISOString() }); S.menuComments = D.menuComments; store(); };
@@ -860,8 +869,8 @@ function home() {
     <div class="phase">いまのフェーズ<b>${esc(cp)}</b>${cpd} / ${cpt.length} 完了</div></div>
   ${over.length ? `<button class="alert r" data-goover="1">期限切れが ${over.length} 件あります　›</button>` : ''}
   <div class="rings">
-    <div class="ring">${ringSvg(pct(done, all), '#c8782e')}<div><div class="k">ToDo</div><div class="v">${done}<small> / ${all}</small></div></div></div>
-    <div class="ring">${ringSvg(pct(dd, dall), '#2f7d52')}<div><div class="k">決めること</div><div class="v">${dd}<small> / ${dall}</small></div></div></div>
+    <div class="ring" role="button" data-goview="tasks">${ringSvg(pct(done, all), '#c8782e')}<div><div class="k">ToDo<span class="rgo">›</span></div><div class="v">${done}<small> / ${all}</small></div></div></div>
+    <div class="ring" role="button" data-goview="decisions">${ringSvg(pct(dd, dall), '#2f7d52')}<div><div class="k">決めること<span class="rgo">›</span></div><div class="v">${dd}<small> / ${dall}</small></div></div></div>
   </div>
   <h2 class="sec">共有フォルダ<button class="more" data-gofiles="1">開く</button></h2>
   <div class="flist">${S.files.slice().sort((x, y) => x.created_at < y.created_at ? 1 : -1).slice(0, 3).map(f => `<button class="frow" data-file="${f.id}">${fileIcon(f)}<span class="fb"><span class="fn">${esc(f.name)}</span><span class="fm"><span>${esc(folderPath(f.folder_id).map(x => x.name).join(' / ') || '共有フォルダ')}</span><span>${new Date(f.created_at).toLocaleDateString('ja-JP')}</span></span></span></button>`).join('') || '<button class="frow" data-gofiles="1"><span class="fic fold">' + FOLDER_IC + '</span><span class="fb"><span class="fn">ファイルを置いてみよう</span><span class="fm">事業計画書や資料をみんなで共有</span></span><span class="chev">›</span></button>'}</div>
@@ -1218,6 +1227,7 @@ function discHtml(text) {
     else if ((m = l.match(/^[＋+]\s*(.+)$/))) li('pro', m[1]);
     else if ((m = l.match(/^[−ー\-]\s+(.+)$/)) || (m = l.match(/^−\s*(.+)$/))) li('con', m[1]);
     else if ((m = l.match(/^[・･]\s*(.+)$/))) li('', m[1]);
+    else if ((m = l.match(/^(\d{1,2})[.．]\s*(.+)$/))) { if (!list) { html += '<ul>'; list = true; } html += `<li class="num"><i>${m[1]}</i>${esc(m[2])}</li>`; }
     else { close(); html += `<p>${esc(l)}</p>`; } });
   close(); return html;
 }
@@ -1445,7 +1455,7 @@ function filesView() {
   return `${banner('b-files', 'files', '共有フォルダ', '事業計画書や資料を、みんなで置いておく場所', S.files.length, '個のファイル', null)}
     <div class="crumbs"><button data-folder="">共有フォルダ</button>${path.map(f => `<i>›</i><button data-folder="${f.id}">${esc(f.name)}</button>`).join('')}</div>
     <div class="fbtns"><button class="btn" id="fUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>アップロード</button>
-      <button class="btn ghost" id="fNew">${FOLDER_IC}新しいフォルダ</button><button class="btn ghost" id="fLink">リンクを追加</button></div>
+      <button class="btn ghost" id="fNew">${FOLDER_IC}新規フォルダ</button><button class="btn ghost" id="fLink">リンクを追加</button></div>
     <input type="file" id="fInput" multiple class="hidden">
     <div class="toolbar"><input class="search" id="fq" placeholder="すべてのフォルダからさがす" value="${esc(S.fq || '')}">
       <div class="chips"><button class="chip ${S.fsort !== 'name' ? 'on' : ''}" data-fsort="new">新しい順</button><button class="chip ${S.fsort === 'name' ? 'on' : ''}" data-fsort="name">名前順</button>
@@ -1666,6 +1676,10 @@ function taskSheet(id) {
     <label class="field"><span>フェーズ</span>${sel('e_phase', PHASES, t.phase)}</label>
     <label class="field"><span>メモ・決まったこと</span><textarea id="e_memo" placeholder="進み具合や決まったことを書いておく">${esc(t.memo)}</textarea></label>
     <label class="field"><span>具体的にやること・ポイント</span><textarea id="e_detail">${esc(t.detail)}</textarea></label>
+    <div class="field"><span>くわしい手順・つまずきやすい点</span>
+      ${t.guide ? `<div class="disc" id="e_guideView">${discHtml(t.guide)}</div>` : '<div class="note" style="margin-top:0" id="e_guideView">まだ書かれていません</div>'}
+      <textarea id="e_guide" class="hidden" style="margin-top:8px;min-height:220px" placeholder="【手順】&#10;1. &#10;2. &#10;【つまずきやすい点】&#10;・&#10;【終わったと言える状態】&#10;">${esc(t.guide || '')}</textarea>
+      ${ro ? '' : `<div class="disc-tools"><button type="button" class="btn ghost sm" id="e_guideEdit">${t.guide ? '手順を編集' : '手順を書く'}</button></div>`}</div>
     <label class="field"><span>費用の目安</span><input id="e_cost" value="${esc(t.cost)}"></label>
     <label class="field"><span>一般的な目安・注意</span><textarea id="e_note">${esc(t.note)}</textarea></label>
     ${ro ? '<div class="lock">閲覧のみの権限なので、編集はできません</div>' : ''}
@@ -1674,13 +1688,15 @@ function taskSheet(id) {
     bindSeg(); bindMulti(); if (ro) lockSheet();
     const syncDone = () => { const st = segVal('st'), on = st === '完了'; $('#e_doneWrap').classList.toggle('hidden', !on);
       if (on && !$('#e_done').value) $('#e_done').value = iso(today()); };
+    if ($('#e_guideEdit')) $('#e_guideEdit').onclick = () => { const ta = $('#e_guide'); ta.classList.remove('hidden'); $('#e_guideEdit').classList.add('hidden'); $('#e_guideView').classList.add('hidden');
+      const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(220, ta.scrollHeight + 4) + 'px'; }; fit(); ta.addEventListener('input', fit); ta.focus(); };
     syncDone(); document.querySelector('[data-seg="st"]').addEventListener('click', () => setTimeout(syncDone));
     $('#e_cat').onchange = e => { $('#e_sub').innerHTML = subOpts(e.target.value); };
     $('#cancel').onclick = closeSheet;
     if ($('#save')) $('#save').onclick = async () => {
       const row = { title: $('#e_title').value.trim(), status: segVal('st'), start_days: toDays($('#e_start').value), due_days: toDays($('#e_due').value),
         owner: $('#e_owner').value.trim(), phase: $('#e_phase').value, category: $('#e_cat').value, sub: $('#e_sub').value === '—' ? null : $('#e_sub').value,
-        assignees: S.members.length ? multiVal('asg') : (t.assignees || []), memo: $('#e_memo').value, detail: $('#e_detail').value, cost: $('#e_cost').value, note: $('#e_note').value,
+        assignees: S.members.length ? multiVal('asg') : (t.assignees || []), memo: $('#e_memo').value, detail: $('#e_detail').value, cost: $('#e_cost').value, note: $('#e_note').value, guide: $('#e_guide').value,
         done_date: segVal('st') === '完了' ? ($('#e_done').value || iso(today())) : null };
       if (!row.title) { toast('やることを入力してください'); return; }
       const justDone = row.status === '完了' && t.status !== '完了'; if (justDone) FX.confetti();
@@ -1814,11 +1830,15 @@ function dutiesSheet() {
 let MEMBERS = [];
 async function loadMembers() {
   const box = $('#mlist'); if (!box) return;
-  try { MEMBERS = (await api.admin('list')).members || []; }
+  let seen = [];
+  try { [MEMBERS, seen] = await Promise.all([api.admin('list').then(r => r.members || []), api.presence()]); }
   catch (e) { box.innerHTML = `<div class="err">${esc(e.message)}</div><div class="note">Edge Function「noclock-admin」を確認してください。</div>`; return; }
-  const last = d => d ? new Date(d).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'まだログインしていません';
+  const seenBy = new Map(seen.map(p => [p.user_id, p.last_seen]));
+  const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60e3); return m < 2 ? 'たった今' : m < 60 ? `${m}分前` : m < 1440 ? `${Math.round(m / 60)}時間前` : `${Math.round(m / 1440)}日前`; };
+  const last = m => { const d = [seenBy.get(m.user_id), m.last_sign_in_at].filter(Boolean).sort().pop();
+    return d ? `${new Date(d).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}（${ago(d)}）` : 'まだ使っていません'; };
   box.innerHTML = MEMBERS.map(m => `<div class="mrow" data-member="${esc(m.user_id)}">${avatar(m.user_id)}<span class="nm">${esc(m.name)}${m.user_id === S.me.id ? '（自分）' : ''}</span>
-    <span class="role r-${esc(m.role)}">${esc(ROLES[m.role] || m.role)}</span><span class="sub">ID：${esc(m.login_id)}　最終ログイン：${esc(last(m.last_sign_in_at))}</span></div>`).join('') || '<div class="note">メンバーがいません</div>';
+    <span class="role r-${esc(m.role)}">${esc(ROLES[m.role] || m.role)}</span><span class="sub">ID：${esc(m.login_id)}　最後に使った日時：${esc(last(m))}</span></div>`).join('') || '<div class="note">メンバーがいません</div>';
   box.querySelectorAll('[data-member]').forEach(el => el.addEventListener('click', () => memberSheet(el.dataset.member)));
 }
 const genPw = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789'; const a = new Uint32Array(10); crypto.getRandomValues(a); return Array.from(a, x => c[x % c.length]).join(''); };
@@ -1866,6 +1886,7 @@ function bind() {
   const all = (sel, fn) => document.querySelectorAll(sel).forEach(el => el.addEventListener('click', e => fn(el, e)));
   all('[data-task]', el => taskSheet(+el.dataset.task));
   all('[data-dec]', el => decSheet(+el.dataset.dec));
+  all('[data-goview]', el => { window.scrollTo(0, 0); go(el.dataset.goview); });
   all('[data-meet]', el => meetingSheet(+el.dataset.meet));
   all('[data-menu]', el => menuSheet(+el.dataset.menu));
   all('[data-folder]', el => { S.folderId = el.dataset.folder ? +el.dataset.folder : null; S.fq = ''; render(); window.scrollTo(0, 0); });
@@ -2120,8 +2141,11 @@ async function enter() {
   await api.loadAll();
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
   $('#demoBar').classList.toggle('hidden', !DEMO);
-  setHeader(); go('home'); api.live();
+  setHeader(); go('home'); api.live(); touchSeen();
 }
+let lastTouch = 0;
+function touchSeen() { const now = Date.now(); if (now - lastTouch < 5 * 60e3) return; lastTouch = now; api.touch(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.me) touchSeen(); });
 function showLogin(msg) { $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); FX.theme('login'); $('#lerr').textContent = msg || ''; }
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault(); const b = $('#lbtn'); b.disabled = true; b.textContent = 'ログイン中...'; $('#lerr').textContent = '';
