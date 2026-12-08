@@ -376,6 +376,12 @@ nav.tabs button.on svg{color:#fff;stroke:#fff}
 .disc li.pro:before{content:"＋";left:2px;color:var(--green);font-weight:700}
 .disc li.con:before{content:"−";left:3px;color:var(--red);font-weight:700}
 .disc p{margin:2px 0}
+.rel{display:flex;flex-direction:column;gap:6px}
+.relc{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:inherit;font-size:14px}
+.relc .rs{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--card);color:var(--sub)}
+.relc .rt{flex:1;min-width:0;font-weight:700;line-height:1.4}
+.relc .chev{font-size:18px}
+details.relEdit{margin-top:8px}details.relEdit summary{font-size:13px;color:var(--sub);cursor:pointer;padding:4px 0}
 .disc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .donetag{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--greenbg);color:var(--green);white-space:nowrap}
 .donetag.late{background:var(--amberbg);color:var(--amber)}
@@ -519,9 +525,11 @@ body.has3d .mt{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit
 .rhead .bs .badge{background:rgba(255,255,255,.22);color:#fff}
 .rhead .edit{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.note-c{background:var(--nc,var(--card));border:1px solid var(--line);border-radius:14px;padding:12px;min-height:110px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);color:#2a1a0e}
+.note-c{min-width:0;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;background:var(--nc,var(--card));border:1px solid var(--line);border-radius:14px;padding:12px;min-height:110px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);color:#2a1a0e}
 @media (prefers-color-scheme: dark){ .note-c{border-color:transparent} }
 .note-c .tt{font-weight:700;font-size:14.5px;line-height:1.4}
+a.alink{color:#b5651d;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+@media (prefers-color-scheme: dark){.disc a.alink,.mtxt a.alink,.fnote a.alink{color:var(--gold)}}
 .note-c .bd{font-size:13px;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;line-height:1.6;opacity:.9}
 .note-c .ft{margin-top:auto;display:flex;gap:6px;align-items:center;font-size:11px;opacity:.75}
 .addnote{border:2px dashed var(--line);background:none;border-radius:14px;min-height:110px;color:var(--sub);font-weight:700;font-size:14px}
@@ -633,6 +641,8 @@ const DEFAULT_DUTIES = ['経営・企画','ホール','キッチン','ドリン�
 const DAYS = ['月','火','水','木','金','土','日'];
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const linkify = t => esc(t).replace(/https?:\/\/[^\s<>"'）」、。]+/g, u => { const href = u.replace(/[.,!?)]+$/, ''), rest = u.slice(href.length);
+  return `<a class="alink" href="${href}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${href}</a>${rest}`; });
 
 const S = { tasks: [], decisions: [], meetings: [], folders: [], files: [], folderId: null, fq: '', fsort: 'new', menus: [], menuComments: [], menuLikes: [], mf: { cat: '', st: '', mine: false, sort: 'new', q: '' }, members: [], rooms: [], notes: [], shifts: [], shiftId: null, shiftDay: 0, duties: DEFAULT_DUTIES.slice(), openDate: '2029-04-01', me: null, view: 'home', roomId: null,
   f: { phase: '', cat: '', sub: '', status: 'open', q: '', member: '', group: 'phase' }, df: { cat: '', status: 'open', q: '' }, sch: 'gantt', openPh: {} };
@@ -764,6 +774,11 @@ if (!DEMO) {
   D.decisions.forEach(x => { if (!x.discussion && DEMO_DISC[x.title]) x.discussion = DEMO_DISC[x.title]; });
   const DEMO_GUIDE = {"共有フォルダと議事録の置き場を作る": "【手順】\n1. このアプリの「共有フォルダ」に、事業計画書・お金・物件・メニュー・デザイン・契約・議事録のフォルダがあるか確認する（なければ作る）\n2. 事業計画書（最新版のPDF）と、今ある資料を置く\n3. ファイル名のルールを決める（例：2026-12-08_事業計画書_v3.pdf）\n4. 打ち合わせは「予定」タブの「打ち合わせ」に記録し、決まったことは「決める」タブにも反映する\n【つまずきやすい点】\n・置き場がバラバラ（LINE・個人のスマホ・メール）になると、最新版がどれか分からなくなる\n・議事録は「その日のうちに」書く。翌日以降だと半分は忘れる\n【終わったと言える状態】\n全員がアプリから最新の事業計画書を開けて、次の打ち合わせの日程が登録されている\n【話し合いの観点】\n・ルール：ファイル名・置き場所のルールを全員が守れるか\n・議事録：誰が書くか、その日のうちに書けるか\n・頻度：メンバーの打ち合わせを月何回、何曜日にするか", "出資額と毎月の積立額を決める": "【手順】\n1. 各メンバーに、出せる金額と時期を聞く（無記名アンケートにすると本音が出やすい）\n2. 合計が1,000万円に届くかを確認し、足りなければ誰が・いつまでに・どう補うかを話し合う\n3. 開業予定日までの月数で割り、1人ごとの毎月の積立額を決める\n4. 積立用の口座を1つ決め、毎月同じ日に振り込む（給料日の翌日など）\n【目安】\n・例：残り24か月で1人あたり200万円なら、毎月約8.4万円\n・公庫は通帳で6か月〜1年分の「毎月コツコツ貯めた跡」を見ることが多い\n【つまずきやすい点】\n・現金で手渡し・まとめて入金すると、出どころを説明しにくくなる\n・「出資」か「貸し付け」かをはっきりさせておく（「決める」タブの出資額の項目と合わせる）\n【終わったと言える状態】\n全員の出資額・積立額・振込日が表になっていて、1回目の振り込みが済んでいる\n【話し合いの観点】\n・無理のなさ：各自が生活に無理のない額か\n・遅れた時：積立が遅れた人が出たらどうするか\n・証明：融資の審査で見せられる形（同じ日・同じ額）になっているか", "食品衛生責任者の資格を取る": "【手順】\n1. 東京都食品衛生協会の「食品衛生責任者養成講習会」の日程を確認して申し込む\n2. 1日（約6時間）の講習を受け、修了証を受け取る（オンライン講習の日程もある）\n3. 修了証のコピーを共有フォルダに保存する（営業許可の申請で使う）\n【目安】\n・受講料は1万円前後。1日で取れる\n・調理師・製菓衛生師・栄養士などの資格がある人は講習なしでなれる\n【つまずきやすい点】\n・人気の日程はすぐ埋まる。2〜3か月先の枠を早めに取る\n・1店舗に1人必要。休みや退職に備えて、2人以上取っておくと安心\n【終わったと言える状態】\n2人以上が修了証を持っている\n【話し合いの観点】\n・人数：誰が取るか（2人以上）\n・時期：いつまでに取るか、日程を誰が押さえるか", "キャラメルの基本レシピを数値で決める": "【手順】\n1. 試作の記録表を作る：砂糖の量、焦がす温度と時間、生クリーム・バターの量、塩、仕上がりの色・香り・苦味・甘さ\n2. 温度計とスケールを使い、条件を1つずつ変えて試作する\n3. 味を「甘い⇔苦い」「軽い⇔濃厚」の2軸で評価し、自店の味を決める\n4. 決めたレシピを、誰が作っても同じになる手順書にする\n【目安】\n・温度は1〜2℃、時間は秒単位で記録する。色見本の写真も残す\n【つまずきやすい点】\n・「感覚」で作ると、人によって味がばらつく\n・湿度や鍋の大きさでも変わるので、量産するサイズでも試す\n【終わったと言える状態】\n基本のキャラメルソースのレシピが数値で決まり、2人以上が同じ味で作れる\n【話し合いの観点】\n・味の方向：甘さ寄りか、苦味・焦がし寄りか\n・再現性：誰が作っても同じ味になるか\n・競合との差：NUMBER SUGARなどと比べて、どこが違うか", "飲食店で働いて現場を覚える": "【手順】\n1. 働きたい店の条件を決める：繁盛しているカフェかバー、仕込みから閉店まで経験できる\n2. 週2〜3回、アルバイトで入る（副業ルールを確認してから）\n3. 覚えることのリストを作り、できたら消す：仕込み、発注、ピークのさばき方、レジ締め、清掃、クレーム対応\n4. 学んだことを共有フォルダにメモする\n【目安】\n・1年以上の現場経験があると、融資の審査でも評価されやすい\n【つまずきやすい点】\n・ホールだけ・キッチンだけにならないよう、両方経験させてもらえる店を選ぶ\n【終わったと言える状態】\n覚えることのリストがほぼ全部できるようになっている\n【話し合いの観点】\n・誰が：全員か、キッチン担当・ホール担当で分けるか\n・学ぶこと：自分たちの店に足りないスキルは何か", "東京都の創業助成事業に申請する": "【手順】\n1. その年度の募集要項を読み、申請期間と要件（創業ステーションの支援修了など）を確認する\n2. 申請書を2〜3週間かけて作る：事業計画、経費の内訳と見積書\n3. 期間内にオンラインで申請し、書類審査・面接に備える\n4. 交付が決まるまで、助成の対象にしたい物（物件・内装・機器）の契約や支払いをしない\n【目安】\n・申請期間は例年春と秋の各10日ほど\n・助成金は後払い。先に自分たちで払い、終わってから受け取る\n【つまずきやすい点】\n・交付決定より前に契約・支払ったものは対象外になる\n・審査に通らないこともある。通らなくても開業できる資金計画にしておく\n【終わったと言える状態】\n申請が終わり、結果（交付決定日）が分かっている\n【話し合いの観点】\n・時期：交付決定と物件・内装の契約の順番が守れるか\n・書類：誰が申請書を書き、誰が見直すか", "公庫の融資を申し込む": "【手順】\n1. 創業計画書、見積書、通帳、借入の状況、物件の資料をそろえて申し込む\n2. 面談を受ける（1時間前後。お店の予定地を見に来ることもある）\n3. 追加の書類を求められたらすぐ出す\n4. 結果を待ち、契約・実行（入金）の手続きをする\n【目安】\n・申込から実行まで1〜2か月程度\n・新規開業・スタートアップ支援資金：返済は設備20年・運転10年以内\n【つまずきやすい点】\n・融資の目処が立つまで、賃貸の本契約や内装の発注はしない\n【終わったと言える状態】\n融資の決定が出て、入金の日が決まっている\n【話し合いの観点】\n・減額された時：希望額に届かなかったら、どこを削るか", "賃貸契約を結ぶ": "【手順】\n1. 融資の目処が立ったことを確認する\n2. 契約書の最終版を確認し、署名・押印する\n3. 保証金・礼金・仲介手数料・前家賃を払う\n4. 鍵を受け取り、物件の状態を写真に残す（退去の時のため）\n【目安】\n・家賃月80万円なら、契約時に1,000万円前後の現金が出ることもある\n【つまずきやすい点】\n・助成金を使うなら、交付決定より後の日付で契約する\n【終わったと言える状態】\n契約が済み、鍵を受け取っている\n【話し合いの観点】\n・最終確認：融資・助成金・工事の日程と、契約日の順番が合っているか", "内装工事": "【手順】\n1. 着工前に工程表をもらう\n2. 週1回は現場に行き、コンセント・照明・手洗い・棚の位置を確認する\n3. 変更や追加は必ず書面（見積）で確認してから頼む\n4. 完成したら、図面どおりか、傷・不具合がないかを全員で確認する（引き渡し）\n【目安】\n・居抜きで約1か月、スケルトンで2〜3か月\n【つまずきやすい点】\n・現場で口頭で頼んだ変更は、追加費用でもめやすい\n・工期の遅れはオープン日に直結する。遅れの兆しは早めに相談\n【終わったと言える状態】\n引き渡しが終わり、不具合のリストが直っている\n【話し合いの観点】\n・現場担当：誰が週1回現場に行くか\n・変更の決め方：工事中の変更を誰の判断で決めるか", "Googleマップ・グルメサイトに店を登録する": "【手順】\n1. Googleビジネスプロフィールに店を登録し、確認の手続きをする\n2. 写真・メニュー（英語・韓国語）・営業時間・開業日を入れる\n3. 食べログなどのグルメサイトにも登録する\n4. Instagramで開業日を告知する\n【目安】\n・店を探す人の多くがGoogleマップを使う\n【つまずきやすい点】\n・確認の手続き（はがき・動画など）に時間がかかることがある。早めに始める\n・営業時間を変えたら、すべてのサイトを直す\n【終わったと言える状態】\nGoogleマップで店名を検索すると、写真と営業時間が出る\n【話し合いの観点】\n・管理：誰が情報を更新し、口コミに返信するか", "グランドオープン": "【手順】\n1. 開店前の最終チェックリストを全員で確認する：衛生、釣り銭、QR注文、BGM、看板、照明、トイレ\n2. 朝礼で役割と目標を確認する\n3. 閉店後に振り返りをする（良かったこと、直すこと）\n【つまずきやすい点】\n・初日は想定外のことが起きる前提で、判断役を決めておく\n【終わったと言える状態】\nオープンし、初日の振り返りができている\n【話し合いの観点】\n・目標：初日・1週目の目標（客数、口コミ）"};
   D.tasks.forEach(x => { if (!x.guide && DEMO_GUIDE[x.title]) x.guide = DEMO_GUIDE[x.title]; });
+  const DEDUPE = {"DEL": ["法人か個人事業かを決める", "決算月と役員報酬を決める", "定休日と営業時間を最終決定する", "オープン記念の特典を決める"], "REN": {"出資額と毎月の積立額を決める": ["出資の積立を始める", "「決める」タブで決めた出資額をもとに、積立用の口座を作り、毎月の振り込みを始める", "【手順】\n1. 「決める」タブの「各メンバーの出資額と株の持ち分」で、各自の出資額が決まっているか確認する\n2. 開業予定日までの月数で割り、1人ごとの毎月の積立額を出す\n3. 積立用の口座を1つ作る（代表者名義など。誰の名義かも全員で確認）\n4. 毎月同じ日に振り込む（給料日の翌日など）。振り込んだら記録をつける\n【目安】\n・例：残り24か月で1人あたり200万円なら、毎月約8.4万円\n・公庫は通帳で6か月〜1年分の「毎月コツコツ貯めた跡」を見ることが多い\n【つまずきやすい点】\n・現金で手渡し・まとめて入金すると、出どころを説明しにくくなる\n・「出資」か「貸し付け」かは「決める」タブで先に決めておく\n【終わったと言える状態】\n全員の積立額・振込日が表になっていて、1回目の振り込みが済んでいる\n【話し合いの観点】\n・口座：誰の名義の口座に集めるか、通帳を誰が管理するか\n・遅れた時：積立が遅れた人が出たらどうするか\n・証明：融資の審査で見せられる形（同じ日・同じ額）になっているか", ["各メンバーの出資額と株の持ち分", "自己資金の総額"]], "コーヒー豆の焙煎所を決める": ["コーヒー豆を飲み比べる", "焙煎所3〜5社のサンプル豆を取り寄せ、キャラメルラテにした時の相性で飲み比べる。結果は「決める」タブの「コーヒー豆」で決める", "【手順】\n1. 候補の焙煎所を3〜5社選び、サンプル豆を取り寄せる\n2. エスプレッソ・キャラメルラテ・ブラックの3つで飲み比べる（できれば目隠しで）\n3. 条件を表にする：1kgあたりの価格、最低注文量、配送の頻度、焙煎日から届くまでの日数、マシンの貸し出し・研修の有無\n4. 結果を「決める」タブの「コーヒー豆（焙煎所とブレンド）」に書き、全員で決める\n【目安】\n・エスプレッソ1杯で豆約15〜20g。1kgで約50〜60杯\n【つまずきやすい点】\n・キャラメルとミルクに負けない、深めの焙煎が合うことが多い\n【終わったと言える状態】\n飲み比べの結果と条件の比較表がある\n【話し合いの観点】\n・味：キャラメルラテに一番合うのはどれか\n・打ち出し方：焙煎所の名前を出すか、オリジナルブレンドにするか", ["コーヒー豆（焙煎所とブレンド）"]], "酒類の仕入先とカクテルのレシピを決める": ["カクテル・ノンアルのレシピと原価を作る", "キャラメルカクテル・ノンアルコールカクテルのレシピを試作し、1杯ごとの原価を出す。酒販店の見積も取る", "【手順】\n1. 出すお酒のリストを作る（ウイスキー、ビール、サワー、キャラメルカクテル用のリキュールなど）\n2. キャラメルカクテル・ノンアルコールカクテルを試作し、レシピを数値で残す\n3. 1杯ごとの原価を計算する\n4. 業務用の酒販店2社の見積を取る（価格・配送・ビールサーバーの貸し出し）\n5. 品数は「決める」タブの「ノンアルコールドリンクの品数」、仕入先は「仕入先」で決める\n【目安】\n・ドリンクの原価率は20〜25%前後に収まることが多い\n【つまずきやすい点】\n・店内で出すだけなら酒類販売の免許は不要。瓶のまま持ち帰り販売するなら免許が要る\n【終わったと言える状態】\n夜のドリンクのレシピと原価、酒販店の見積がそろっている\n【話し合いの観点】\n・夜の顔：夜の看板ドリンクをどれにするか\n・品数：お酒・ノンアルを何種類置くか（在庫と回転）", ["ノンアルコールドリンクの品数", "仕入先"]], "エスプレッソマシンを試して選ぶ": ["エスプレッソマシンを試す", "業者のショールームで2〜3機種を試し、抽出量・スチームの力・メンテナンス・費用を比べる。買うかリースかは「決める」タブで決める", "【手順】\n1. 必要な能力を決める：1時間に何杯作るか（ピーク時）、グループ数（抽出口の数）、スチームの強さ\n2. 業者のショールームで2〜3機種を実際に試す\n3. 費用を表にする：新品購入・中古・リース、毎月の保守、故障時の対応（代替機の有無）\n4. 電気の容量（200Vが必要か）と給排水の条件を、物件・内装業者と確認する\n【目安】\n・業務用は新品で数十万〜100万円以上。グラインダー（豆を挽く機械）も別に必要\n【つまずきやすい点】\n・ピークに足りない機械を選ぶと、ラテの提供が遅れる\n【終わったと言える状態】\n候補の機種と、購入・リースの費用の比較表がある\n【話し合いの観点】\n・能力：ピーク時の杯数に足りるか\n・費用：買うかリースか（「決める」タブの「厨房機器を買うかリースか」で決める）", ["厨房機器を買うかリースか"]], "税理士を選ぶ": ["税理士の無料相談で2〜3人と会う", "飲食店に慣れた税理士2〜3人の無料相談を受け、頼める範囲・料金・相性を比べる。誰にするかは「決める」タブの「税理士」で決める", "【手順】\n1. 候補を2〜3人探す（創業相談での紹介、飲食店に強い事務所）\n2. 無料相談で聞く：飲食店の顧問の実績、頼める範囲（設立・役員報酬・消費税・記帳・給与計算・決算）、月額と決算料、使う会計ソフト、連絡の取りやすさ\n3. 聞いた内容を比較表にして、「決める」タブの「税理士」に貼る\n【目安】\n・顧問料は月1.5〜5万円、決算料は顧問料の4〜6か月分が多い\n【つまずきやすい点】\n・会社を作る前から相談すると、決算月・役員報酬・インボイスを一緒に決められる\n【終わったと言える状態】\n2〜3人と会い、比較表がある\n【話し合いの観点】\n・任せる範囲：記帳まで任せるか\n・相性：質問しやすい人か、返事が速いか", ["税理士", "会計ソフト", "決算月", "役員報酬の額"]], "インボイス登録と消費税の届出を決める": ["インボイス・消費税の届出を出す", "「決める」タブで決めた結論に合わせて、インボイスの登録申請や消費税の届出を税理士と出す", "【手順】\n1. 「決める」タブの「インボイス登録をするか」の結論を確認する\n2. 税理士と、必要な届出（インボイスの登録申請、簡易課税の届出など）と期限を確認する\n3. 届出を出し、控えを共有フォルダに保存する\n【つまずきやすい点】\n・届出には期限があるものが多い。会社を作ったらすぐ税理士と確認する\n【終わったと言える状態】\n必要な届出が済み、控えが共有フォルダにある\n【話し合いの観点】\n・期限：いつまでに何を出すかを、誰が管理するか", ["インボイス登録をするか", "決算月"]], "QR注文・レジ・決済を選ぶ": ["QR注文・レジ・決済を契約して設定する", "「決める」タブで選んだサービスと契約し、端末の手配とメニューの登録をする", "【手順】\n1. 「決める」タブの「QR注文・レジのサービス」「使える決済」の結論を確認する\n2. 契約し、端末・レシートプリンター・キッチン用の画面を手配する\n3. メニュー（写真・3か国語・オプション・アレルゲン）を登録する\n4. テスト注文・テスト決済をして、キッチンとドリンクへの伝わり方を確かめる\n【目安】\n・決済手数料は3%前後が一般的\n【つまずきやすい点】\n・メニューの登録には時間がかかる。開業の1か月前には始める\n【終わったと言える状態】\nテスト注文とテスト決済ができる\n【話し合いの観点】\n・お客さん：誰でも迷わず注文できるか\n・現場：注文がキッチン・ドリンクにどう伝わるか", ["QR注文・レジのサービス", "使える決済"]], "メニューと価格を確定し、メニュー表を作る": ["メニュー表を作る（3か国語・アレルゲン・税込）", "「決める」タブで決めた品目と価格で、日本語・英語・韓国語のメニュー表を作る。アレルゲンと税込価格を表示し、QR注文にも登録する", "【手順】\n1. 「決める」タブの「メニューの品目と価格」の結論を確認する\n2. 日本語・英語・韓国語のメニュー表を作る（写真つき）\n3. アレルゲン（乳・卵・小麦・ナッツなど）と税込価格を表示する\n4. QR注文の登録データも同時に作る\n【つまずきやすい点】\n・価格は税込の総額表示が必要\n・店内と持ち帰りで税率が違う（10%と8%）\n【終わったと言える状態】\nメニュー表が印刷でき、QR注文にも登録されている\n【話し合いの観点】\n・見せ方：看板商品が一番目に入る配置になっているか\n・品数：迷わない量になっているか", ["メニューの品目と価格", "看板商品"]], "厨房機器と什器を選ぶ": ["厨房機器・什器のリストと見積をそろえる", "オーブン、冷蔵・冷凍庫、製氷機、エスプレッソマシン、食洗機、ショーケース、テーブル・椅子などのリストを作り、新品・中古・リースの見積をそろえる", "【手順】\n1. 必要な機器のリストを作る：オーブン、冷蔵・冷凍庫、製氷機、エスプレッソマシン、グラインダー、食洗機、ショーケース、ブリュレ用バーナー、テーブル・椅子\n2. メニューと仕込み量から、必要な大きさ・能力を決める\n3. 新品・中古・リースの見積を比べる（どれにするかは「決める」タブの「厨房機器を買うかリースか」で決める）\n4. 電気・ガス・給排水の条件を内装業者と合わせる\n【つまずきやすい点】\n・冷蔵庫・製氷機は小さすぎると後で困る\n【終わったと言える状態】\n機器の品番・価格・見積のリストができている\n【話し合いの観点】\n・優先：お金をかける機器と、抑える機器の線引き", ["厨房機器を買うかリースか"]]}, "LINK": {"創業メンバーで決めごとを書面にする": ["各メンバーの出資額と株の持ち分", "代表者と役員を誰にするか", "意思決定のルール", "途中で辞める人の出資金・株の扱い", "給与"], "共同創業の契約書を作る": ["各メンバーの出資額と株の持ち分", "途中で辞める人の出資金・株の扱い", "法人にするか個人事業にするか"], "今の勤務先の副業ルールを確認する": ["今の勤務先を辞める時期"], "SNSのアカウント名とドメインを押さえる": ["SNS担当を誰にするか"], "SNSの運用ルールと投稿カレンダーを作る": ["SNS担当を誰にするか"], "店名アカウントで発信を始める": ["SNS担当を誰にするか"], "ロゴとブランドデザインを作る": ["ロゴ", "内装のデザインと色"], "看板2品を試作して試食してもらう": ["看板商品", "焦がし具合を選べるようにするか"], "キャラメルの基本レシピを数値で決める": ["焦がし具合を選べるようにするか", "キャラメルを自家製にするか外注するか"], "材料の銘柄を比べて決める": ["仕入先"], "全メニューのレシピカードを作る": ["メニューの品目と価格"], "試作の実際の分量で原価を計算し直す": ["メニューの品目と価格"], "社員6人をそろえる": ["社員の人数", "給与", "チーフを誰にするか", "SNS担当を誰にするか"], "人手が足りない時の採用準備": ["アルバイトを入れるか"], "雇用契約書を交わす": ["給与", "アルバイトを入れるか"], "仕入先の候補を探して見積を取る": ["仕入先"], "物販用キャラメルの日持ちを検査する": ["キャラメルを自家製にするか外注するか", "物販の品目と価格"], "物販の包装とギフト箱をデザインする": ["物販の品目と価格", "ロゴ"], "菓子製造業の許可を申請する（物販用）": ["キャラメルを自家製にするか外注するか", "テイクアウトの範囲"], "TOKYO創業ステーションの事業計画書策定支援を受ける": ["東京都の創業助成事業に申請するか、どの回か"], "東京都の創業助成事業に申請する": ["東京都の創業助成事業に申請するか、どの回か"], "創業助成の交付決定を待ってから発注する": ["東京都の創業助成事業に申請するか、どの回か"], "公庫に事前相談する": ["借入額と借入先", "据置期間をつけるか"], "東京都の制度融資や信用金庫も比べる": ["借入額と借入先"], "公庫の融資を申し込む": ["借入額と借入先", "返済期間", "据置期間をつけるか"], "自己資金を確定させる": ["自己資金の総額", "各メンバーの出資額と株の持ち分"], "資金繰り表を作る": ["運転資金をいくら手元に残すか"], "会社を設立する（法人の場合）": ["法人にするか個人事業にするか", "代表者と役員を誰にするか", "決算月"], "定款に入れる事業目的を決める": ["法人にするか個人事業にするか"], "不動産サイトに登録して新着通知を受ける": ["出店エリア", "家賃の上限", "広さと席数", "1階にこだわるか"], "候補エリアを歩いて調べる": ["出店エリア"], "物件の比較表を作る": ["どの物件に決めるか", "家賃の上限", "居抜きかスケルトンか"], "物件を内見してチェックする": ["どの物件に決めるか", "居抜きかスケルトンか"], "物件に申し込む": ["どの物件に決めるか"], "居抜きの造作譲渡の条件を交渉する": ["居抜きかスケルトンか"], "内装・厨房業者に相見積を取る": ["内装業者", "居抜きかスケルトンか"], "店舗の設計を確定する": ["内装のデザインと色", "テラス席・持ち帰り窓口をつくるか", "広さと席数"], "工事請負契約を結ぶ": ["内装業者"], "会員アプリ・サブスクを準備する": ["サブスクの内容と月額", "会員アプリのサービス"], "会員アプリの利用規約とプライバシーポリシーを作る": ["会員アプリのサービス"], "お客さん用のWi-Fiと電源を用意する": ["Wi-Fi・電源を開放するか"], "深夜の酒類提供の届出が要るか確認する": ["営業時間"], "営業マニュアルとシフト表を作る": ["営業時間", "定休日", "席の時間制限", "予約を受けるか", "子連れ・ペットの可否"], "Googleマップ・グルメサイトに店を登録する": ["グルメサイトの有料プランを使うか", "予約を受けるか"], "メディア・インフルエンサーを招待する": ["広告費", "オープン記念の特典"], "チラシ・ショップカード・名刺を作る": ["オープン記念の特典", "ロゴ"], "試食会・プレオープン": ["オープン記念の特典"], "グランドオープン": ["開業日", "オープン記念の特典"], "季節メニューを入れ替える（3か月ごと）": ["季節メニューの入れ替え頻度"], "6か月目の見直し": ["営業時間", "定休日", "メニューの品目と価格"], "物販のオンライン販売を準備する（2年目）": ["物販の品目と価格"], "1年目の決算と2年目の計画": ["2号店の場所と時期"], "社会保険・労働保険の手続きをする": ["役員報酬の額"], "出資の積立を始める": ["各メンバーの出資額と株の持ち分", "自己資金の総額"], "コーヒー豆を飲み比べる": ["コーヒー豆（焙煎所とブレンド）"], "カクテル・ノンアルのレシピと原価を作る": ["ノンアルコールドリンクの品数", "仕入先"], "エスプレッソマシンを試す": ["厨房機器を買うかリースか"], "税理士の無料相談で2〜3人と会う": ["税理士", "会計ソフト", "決算月", "役員報酬の額"], "インボイス・消費税の届出を出す": ["インボイス登録をするか", "決算月"], "QR注文・レジ・決済を契約して設定する": ["QR注文・レジのサービス", "使える決済"], "メニュー表を作る（3か国語・アレルゲン・税込）": ["メニューの品目と価格", "看板商品"], "厨房機器・什器のリストと見積をそろえる": ["厨房機器を買うかリースか"]}};
+  if (!D.dedupe12) { D.tasks = D.tasks.filter(x => !DEDUPE.DEL.includes(x.title));
+    D.tasks.forEach(x => { const r = DEDUPE.REN[x.title]; if (r) { x.title = r[0]; x.detail = r[1]; x.guide = r[2]; }
+      const ln = DEDUPE.LINK[x.title]; if (ln && !(x.dec_ids || []).length) x.dec_ids = D.decisions.filter(d => ln.includes(d.title)).map(d => d.id); });
+    D.dedupe12 = true; }
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
   const T = { noclock_tasks: 'tasks', noclock_decisions: 'decisions', noclock_notes: 'notes', noclock_shifts: 'shifts', noclock_meetings: 'meetings', noclock_menus: 'menus', noclock_folders: 'folders', noclock_files: 'files' };
   if (!D.shifts) D.shifts = [];
@@ -1207,7 +1222,7 @@ function tasksView() {
       html += `<div class="item ${done ? 'done' : ''}" style="--cc:${cc.c}">
         <div class="ttl" data-task="${t.id}">${esc(t.title)}</div>
         ${can.edit() ? `<button class="pill s-${esc(t.status)}" data-cycle="${t.id}">${esc(t.status)}</button>` : `<span class="pill s-${esc(t.status)}" data-task="${t.id}">${esc(t.status)}</span>`}
-        <div class="meta" data-task="${t.id}"><span class="due ${dueClass(d, done)}">${d ? fmt(d) : '期限なし'}</span>${t.status === '完了' && t.done_date ? doneTag(t) : ''}${catTag(t)}${avs(t) || (t.owner ? `<span>${esc(t.owner)}</span>` : '')}</div>
+        <div class="meta" data-task="${t.id}"><span class="due ${dueClass(d, done)}">${d ? fmt(d) : '期限なし'}</span>${t.status === '完了' && t.done_date ? doneTag(t) : ''}${catTag(t)}${(t.dec_ids || []).length ? `<span class="tag" style="--cb:var(--greenbg);--cc:var(--green)">決める ${(t.dec_ids || []).length}</span>` : ''}${avs(t) || (t.owner ? `<span>${esc(t.owner)}</span>` : '')}</div>
         ${t.memo ? `<div class="memo" data-task="${t.id}">${esc(t.memo)}</div>` : ''}</div>`;
     }
     html += '</div>';
@@ -1215,11 +1230,17 @@ function tasksView() {
   return html;
 }
 
+/* ---------- ToDo と決めることのつながり ---------- */
+const relDecs = t => (t.dec_ids || []).map(id => S.decisions.find(d => d.id === +id)).filter(Boolean);
+const relTasks = d => S.tasks.filter(t => (t.dec_ids || []).some(x => +x === d.id));
+const relChip = (kind, id, st, title) => `<button type="button" class="relc" data-rel${kind}="${id}"><span class="rs">${esc(st || '')}</span><span class="rt">${esc(title)}</span><span class="chev">›</span></button>`;
+document.addEventListener('click', e => { const a = e.target.closest('[data-reldec],[data-reltask]'); if (!a) return; e.preventDefault();
+  if (a.dataset.reldec) decSheet(+a.dataset.reldec); else taskSheet(+a.dataset.reltask); });
 /* ---------- 決めること ---------- */
 function discHtml(text) {
   let html = '', list = false;
   const close = () => { if (list) { html += '</ul>'; list = false; } };
-  const li = (cls, t) => { if (!list) { html += '<ul>'; list = true; } html += `<li${cls ? ` class="${cls}"` : ''}>${esc(t)}</li>`; };
+  const li = (cls, t) => { if (!list) { html += '<ul>'; list = true; } html += `<li${cls ? ` class="${cls}"` : ''}>${linkify(t)}</li>`; };
   String(text || '').split('\n').forEach(raw => { const l = raw.trim(); if (!l) { close(); return; }
     let m;
     if ((m = l.match(/^【(.+)】$/))) { close(); html += `<h5>${esc(m[1])}</h5>`; }
@@ -1228,7 +1249,7 @@ function discHtml(text) {
     else if ((m = l.match(/^[−ー\-]\s+(.+)$/)) || (m = l.match(/^−\s*(.+)$/))) li('con', m[1]);
     else if ((m = l.match(/^[・･]\s*(.+)$/))) li('', m[1]);
     else if ((m = l.match(/^(\d{1,2})[.．]\s*(.+)$/))) { if (!list) { html += '<ul>'; list = true; } html += `<li class="num"><i>${m[1]}</i>${esc(m[2])}</li>`; }
-    else { close(); html += `<p>${esc(l)}</p>`; } });
+    else { close(); html += `<p>${linkify(l)}</p>`; } });
   close(); return html;
 }
 const decText = d => [`■ ${d.title}（${d.status}）`, d.current_plan ? `今の案：${d.current_plan}` : '', d.options ? `選択肢：${d.options}` : '', d.result ? `決定：${d.result}` : '',
@@ -1307,7 +1328,7 @@ async function menuSheet(id) {
   if (!m.media) { try { m.media = await api.menuMedia(id); } catch (e) { m.media = { photos: [], illusts: [] }; } }
   const photos = (m.media.photos || []).filter(photoOk), illusts = (m.media.illusts || []).filter(photoOk);
   const lk = likesOf(id), liked = lk.some(l => l.user_id === S.me.id), r = costRate(m), cms = commentsOf(id);
-  const sec = (t, b) => b ? `<div class="msec"><h5>${t}</h5><div class="mtxt">${esc(b)}</div></div>` : '';
+  const sec = (t, b) => b ? `<div class="msec"><h5>${t}</h5><div class="mtxt">${linkify(b)}</div></div>` : '';
   openSheet(`
     ${photos.length ? `<div class="mgal">${photos.map(p => `<img src="${p}" alt="">`).join('')}</div>${photos.length > 1 ? `<div class="mdots">${photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}` : illusts.length ? '' : `<div class="mgal none">${CUP}</div>`}
     <div class="mhead"><span class="mst m-${esc(m.status)}">${esc(m.status)}</span><span class="tag">${esc(m.category || '分類なし')}</span>${(m.slots || []).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
@@ -1320,7 +1341,7 @@ async function menuSheet(id) {
     <div class="mact"><button type="button" class="btn ghost sm likebtn ${liked ? 'on' : ''}" id="mLike">${HEART(liked)}いいね ${lk.length}</button>
       ${lk.length ? `<span class="avs">${lk.map(l => avatar(l.user_id, 'sm')).join('')}</span>` : ''}</div>
     <div class="msec"><h5>みんなの感想 ${cms.length}</h5>
-      ${cms.map(c => `<div class="cmt">${avatar(c.user_id, 'sm')}<div class="cb"><div class="cn">${esc(mem(c.user_id)?.name || '')}<span>${new Date(c.created_at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>${c.user_id === S.me.id || can.del() ? `<button type="button" class="cdel" data-cdel="${c.id}">削除</button>` : ''}</div><div class="ct">${esc(c.body)}</div></div></div>`).join('') || '<div class="note" style="margin-top:0">試食した感想や、アイデアを書いてみよう</div>'}
+      ${cms.map(c => `<div class="cmt">${avatar(c.user_id, 'sm')}<div class="cb"><div class="cn">${esc(mem(c.user_id)?.name || '')}<span>${new Date(c.created_at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>${c.user_id === S.me.id || can.del() ? `<button type="button" class="cdel" data-cdel="${c.id}">削除</button>` : ''}</div><div class="ct">${linkify(c.body)}</div></div></div>`).join('') || '<div class="note" style="margin-top:0">試食した感想や、アイデアを書いてみよう</div>'}
       <div class="cform"><textarea id="mCmt" placeholder="感想を書く（例：甘さはちょうどいい。焦がしをもう少し強めでも）"></textarea><button type="button" class="btn sm" id="mCmtSend">送る</button></div></div>
     <div class="minibtns" style="margin-top:14px"><button type="button" class="btn ghost sm" id="mCopy">共有用にコピー</button></div>
     <div class="actions"><button class="btn ghost" id="cancel">閉じる</button>${canEditMenu(m) ? '<button class="btn" id="mEdit">編集</button>' : ''}</div>${wholine(m)}`, () => {
@@ -1518,7 +1539,7 @@ async function fileSheet(id) {
     <div class="fmeta2"><div><small>場所</small>${esc(where)}</div><div><small>置いた人</small>${avatar(f.uploaded_by, 'xs')} ${esc(mem(f.uploaded_by)?.name || '')}</div>
       <div><small>日付</small>${new Date(f.created_at).toLocaleString('ja-JP', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</div>${f.size ? `<div><small>サイズ</small>${fsize(f.size)}</div>` : ''}
       ${f.kind === 'link' ? `<div style="grid-column:1/-1;word-break:break-all"><small>URL</small>${esc(f.url)}</div>` : ''}</div>
-    ${f.note ? `<div class="msec"><h5>メモ</h5><div class="mtxt">${esc(f.note)}</div></div>` : ''}
+    ${f.note ? `<div class="msec"><h5>メモ</h5><div class="mtxt">${linkify(f.note)}</div></div>` : ''}
     <div class="fbig"><button class="btn" id="fOpen">${f.kind === 'link' ? 'リンクを開く' : '開く'}</button>${f.kind === 'link' ? '' : '<button class="btn ghost" id="fDl">ダウンロード</button>'}</div>
     ${ed ? `<div class="minibtns" style="margin-top:12px"><button type="button" class="btn ghost sm" id="fRen">名前・メモを変える</button><button type="button" class="btn ghost sm" id="fMove">別のフォルダへ移す</button></div>` : ''}
     <div class="actions"><button class="btn ghost" id="cancel">閉じる</button></div>
@@ -1606,9 +1627,9 @@ function roomView(id) {
   ${ts.length ? `<ul class="mini">${ts.slice(0, 30).map(t => { const d = fromDays(t.due_days), c = catOf(t.category); return `<li data-task="${t.id}" style="--cc:${c.c}"><span class="dot"></span><span>${esc(t.title)}</span><span class="d due ${dueClass(d, false)}">${fmtS(d)}</span></li>`; }).join('')}</ul>`
     : `<div class="empty">担当しているToDoはありません${can.edit() ? '<br>ToDoの詳細で「担当メンバー」を選ぶとここに出ます' : ''}</div>`}
   <h2 class="sec">${self ? 'メモ' : '公開メモ'}<span class="c">${self ? '自分だけ／みんなに公開を選べます' : `${esc(m.name)}さんが公開しているメモ`}</span></h2>
-  <div class="notes">${self ? '<button class="addnote" id="addNote">＋ メモを書く</button>' : ''}${notes.map(n => `<button class="note-c" data-note="${n.id}" style="--nc:${esc(n.color || '#fffdf9')}">
-    <span class="tt">${n.pinned ? '<span class="tag" style="margin-right:4px">固定</span>' : ''}${esc(n.title || '（無題）')}</span><span class="bd">${esc(n.body || '')}</span>
-    <span class="ft">${n.shared ? 'みんなに公開' : '自分だけ'}・${new Date(n.updated_at).toLocaleDateString('ja-JP', { month: 'numeric', day: 'numeric' })}</span></button>`).join('')}</div>
+  <div class="notes">${self ? '<button class="addnote" id="addNote">＋ メモを書く</button>' : ''}${notes.map(n => `<div class="note-c" role="button" tabindex="0" data-note="${n.id}" style="--nc:${esc(n.color || '#fffdf9')}">
+    <span class="tt">${n.pinned ? '<span class="tag" style="margin-right:4px">固定</span>' : ''}${esc(n.title || '（無題）')}</span><span class="bd">${linkify(n.body || '')}</span>
+    <span class="ft">${n.shared ? 'みんなに公開' : '自分だけ'}・${new Date(n.updated_at).toLocaleDateString('ja-JP', { month: 'numeric', day: 'numeric' })}</span></div>`).join('')}</div>
   ${!self && !notes.length ? '<div class="empty">公開しているメモはありません</div>' : ''}`;
 }
 
@@ -1680,6 +1701,9 @@ function taskSheet(id) {
       ${t.guide ? `<div class="disc" id="e_guideView">${discHtml(t.guide)}</div>` : '<div class="note" style="margin-top:0" id="e_guideView">まだ書かれていません</div>'}
       <textarea id="e_guide" class="hidden" style="margin-top:8px;min-height:220px" placeholder="【手順】&#10;1. &#10;2. &#10;【つまずきやすい点】&#10;・&#10;【終わったと言える状態】&#10;">${esc(t.guide || '')}</textarea>
       ${ro ? '' : `<div class="disc-tools"><button type="button" class="btn ghost sm" id="e_guideEdit">${t.guide ? '手順を編集' : '手順を書く'}</button></div>`}</div>
+    <div class="field"><span>関係する決めること</span>
+      ${relDecs(t).length ? `<div class="rel">${relDecs(t).map(d => relChip('dec', d.id, d.status, d.title)).join('')}</div>` : '<div class="note" style="margin-top:0">つながっている決めることはありません</div>'}
+      ${ro || !S.decisions.length ? '' : `<details class="relEdit"><summary>つなげる決めることを変える</summary>${multi('tdec', S.decisions.slice().sort((a, b) => (a.sort ?? a.id) - (b.sort ?? b.id)).map(d => [String(d.id), d.title]), (t.dec_ids || []).map(String))}</details>`}</div>
     <label class="field"><span>費用の目安</span><input id="e_cost" value="${esc(t.cost)}"></label>
     <label class="field"><span>一般的な目安・注意</span><textarea id="e_note">${esc(t.note)}</textarea></label>
     ${ro ? '<div class="lock">閲覧のみの権限なので、編集はできません</div>' : ''}
@@ -1696,7 +1720,7 @@ function taskSheet(id) {
     if ($('#save')) $('#save').onclick = async () => {
       const row = { title: $('#e_title').value.trim(), status: segVal('st'), start_days: toDays($('#e_start').value), due_days: toDays($('#e_due').value),
         owner: $('#e_owner').value.trim(), phase: $('#e_phase').value, category: $('#e_cat').value, sub: $('#e_sub').value === '—' ? null : $('#e_sub').value,
-        assignees: S.members.length ? multiVal('asg') : (t.assignees || []), memo: $('#e_memo').value, detail: $('#e_detail').value, cost: $('#e_cost').value, note: $('#e_note').value, guide: $('#e_guide').value,
+        assignees: S.members.length ? multiVal('asg') : (t.assignees || []), memo: $('#e_memo').value, detail: $('#e_detail').value, cost: $('#e_cost').value, note: $('#e_note').value, guide: $('#e_guide').value, dec_ids: document.querySelector('[data-seg="tdec"]') ? multiVal('tdec').map(Number) : (t.dec_ids || []),
         done_date: segVal('st') === '完了' ? ($('#e_done').value || iso(today())) : null };
       if (!row.title) { toast('やることを入力してください'); return; }
       const justDone = row.status === '完了' && t.status !== '完了'; if (justDone) FX.confetti();
@@ -1719,6 +1743,7 @@ function decSheet(id) {
       ${d.discussion ? `<div class="disc" id="g_discView">${discHtml(d.discussion)}</div>` : '<div class="note" style="margin-top:0" id="g_discView">まだ資料はありません</div>'}
       <textarea id="g_disc" class="hidden" style="margin-top:8px;min-height:220px" placeholder="【論点】&#10;【選択肢とメリット・デメリット】&#10;◆ 案A&#10;＋ よい点&#10;− 気になる点&#10;【判断のポイント】&#10;・">${esc(d.discussion || '')}</textarea>
       <div class="disc-tools">${ro ? '' : `<button type="button" class="btn ghost sm" id="g_discEdit">${d.discussion ? '資料を編集' : '資料を書く'}</button>`}<button type="button" class="btn ghost sm" id="g_copy">共有用にコピー</button>${!ro && id && upcomingMeets()[0] ? '<button type="button" class="btn ghost sm" id="g_toMeet">次の打ち合わせの議題に入れる</button>' : ''}</div></div>
+    ${id && relTasks(d).length ? `<div class="field"><span>関係するToDo（決めるための作業・決めた後の作業）</span><div class="rel">${relTasks(d).sort((x, y) => (x.due_days ?? 0) < (y.due_days ?? 0) ? 1 : -1).map(t => relChip('task', t.id, t.status, t.title)).join('')}</div></div>` : ''}
     <div class="row2"><label class="field"><span>決める期限</span><input type="date" id="g_due" value="${x ? iso(x) : ''}"></label>
       <label class="field"><span>分類</span>${sel('g_cat', DCATS, d.category)}</label></div>
     <label class="field"><span>決める人</span><input id="g_decider" value="${esc(d.decider)}"></label>
