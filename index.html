@@ -607,6 +607,8 @@ body.has3d .mt{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .note-c{min-width:0;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;background:var(--nc,var(--card));border:1px solid var(--line);border-radius:14px;padding:12px;min-height:110px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);color:#2a1a0e}
 @media (prefers-color-scheme: dark){ .note-c{border-color:transparent} }
+.note-c .nph{position:relative;display:block;margin:-12px -12px 10px;aspect-ratio:16/10;overflow:hidden;background:#fff}.note-c .nph img{width:100%;height:100%;object-fit:cover;display:block}.note-c .nph i{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border-radius:999px;padding:1px 7px}
+button.pcell{padding:0;border:0;cursor:zoom-in}.pcell img[data-zi]{cursor:zoom-in}
 .note-c .tt{font-weight:700;font-size:14.5px;line-height:1.4}
 a.alink{color:#b5651d;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 @media (prefers-color-scheme: dark){.disc a.alink,.mtxt a.alink,.fnote a.alink{color:var(--gold)}}
@@ -846,7 +848,7 @@ if (!DEMO) {
       sb.from('noclock_settings').select('*'),
       sb.from('noclock_members').select('user_id,name,role').order('created_at'),
       sb.from('noclock_rooms').select('*'),
-      sb.from('noclock_notes').select('*').order('pinned', { ascending: false }).order('updated_at', { ascending: false }),
+      sb.from('noclock_notes').select('id,user_id,title,body,color,pinned,shared,thumb,pcount,created_at,updated_at').order('pinned', { ascending: false }).order('updated_at', { ascending: false }),
       sb.from('noclock_shifts').select('*').order('id'),
       sb.from('noclock_meetings').select('*').order('meet_date').order('start_time'),
       sb.from('noclock_menus').select('id,name,category,status,price,cost,description,ingredients,steps,allergens,slots,note,author,creator,thumb,created_at,updated_at,updated_by').order('created_at', { ascending: false }),
@@ -878,6 +880,7 @@ if (!DEMO) {
   api.rate = async (trial_id, row) => { const saved = chk(await sb.from('noclock_trial_ratings').upsert({ trial_id, user_id: S.me.id, ...row }, { onConflict: 'trial_id,user_id' }).select().single());
     S.trialRatings = S.trialRatings.filter(r => !(r.trial_id === trial_id && r.user_id === S.me.id)); S.trialRatings.push(saved); };
   api.presence = async () => { const r = await sb.from('noclock_presence').select('*'); return r.error ? [] : r.data; };
+  api.noteMedia = async id => { const r = chk(await sb.from('noclock_notes').select('photos').eq('id', id).single()); return r.photos || []; };
   api.menuMedia = async id => { const r = chk(await sb.from('noclock_menus').select('photos,illusts').eq('id', id).single()); return { photos: r.photos || [], illusts: r.illusts || [] }; };
   api.like = async (menu_id, on) => { if (on) { chk(await sb.from('noclock_menu_likes').insert({ menu_id, user_id: S.me.id })); S.menuLikes.push({ menu_id, user_id: S.me.id }); }
     else { chk(await sb.from('noclock_menu_likes').delete().eq('menu_id', menu_id).eq('user_id', S.me.id)); S.menuLikes = S.menuLikes.filter(l => !(l.menu_id === menu_id && l.user_id === S.me.id)); } };
@@ -969,6 +972,7 @@ if (!DEMO) {
   api.trialMedia = async id => (D.trials.find(x => x.id === id) || {}).photos || [];
   api.rate = async (trial_id, row) => { D.trialRatings = D.trialRatings.filter(r => !(r.trial_id === trial_id && r.user_id === 'u1')); D.trialRatings.push({ trial_id, user_id: 'u1', ...row, created_at: new Date().toISOString() }); S.trialRatings = D.trialRatings; store(); };
   api.touch = async () => {}; api.presence = async () => [{ user_id: 'u1', last_seen: new Date().toISOString() }];
+  api.noteMedia = async id => { const x = D.notes.find(y => y.id === id) || {}; return x.photos || []; };
   api.menuMedia = async id => { const x = D.menus.find(y => y.id === id) || {}; return { photos: x.photos || [], illusts: x.illusts || [] }; };
   api.like = async (menu_id, on) => { D.menuLikes = D.menuLikes.filter(l => !(l.menu_id === menu_id && l.user_id === 'u1')); if (on) D.menuLikes.push({ menu_id, user_id: 'u1' }); S.menuLikes = D.menuLikes; store(); };
   api.addComment = async (menu_id, body) => { D.menuComments.push({ id: Math.max(0, ...D.menuComments.map(c => c.id)) + 1, menu_id, body, user_id: 'u1', created_at: new Date().toISOString() }); S.menuComments = D.menuComments; store(); };
@@ -2117,7 +2121,7 @@ function roomView(id) {
     : `<div class="empty">担当しているToDoはありません${can.edit() ? '<br>ToDoの詳細で「担当メンバー」を選ぶとここに出ます' : ''}</div>`}
   <h2 class="sec">${self ? 'メモ' : '公開メモ'}<span class="c">${self ? '自分だけ／みんなに公開を選べます' : `${esc(m.name)}さんが公開しているメモ`}</span></h2>
   <div class="notes">${self ? '<button class="addnote" id="addNote">＋ メモを書く</button>' : ''}${notes.map(n => `<div class="note-c" role="button" tabindex="0" data-note="${n.id}" style="--nc:${esc(n.color || '#fffdf9')}">
-    <span class="tt">${n.pinned ? '<span class="tag" style="margin-right:4px">固定</span>' : ''}${esc(n.title || '（無題）')}</span><span class="bd">${linkify(n.body || '')}</span>
+    ${photoOk(n.thumb) ? `<span class="nph"><img src="${n.thumb}" alt="">${n.pcount > 1 ? `<i>${n.pcount}枚</i>` : ''}</span>` : ''}<span class="tt">${n.pinned ? '<span class="tag" style="margin-right:4px">固定</span>' : ''}${esc(n.title || '（無題）')}</span><span class="bd">${linkify(n.body || '')}</span>
     <span class="ft">${n.shared ? 'みんなに公開' : '自分だけ'}・${new Date(n.updated_at).toLocaleDateString('ja-JP', { month: 'numeric', day: 'numeric' })}</span></div>`).join('')}</div>
   ${!self && !notes.length ? '<div class="empty">公開しているメモはありません</div>' : ''}`;
 }
@@ -2266,26 +2270,47 @@ function decSheet(id) {
   });
 }
 
-function noteSheet(id) {
+async function noteSheet(id) {
   const n = id ? S.notes.find(x => x.id === id) : { title: '', body: '', color: NOTE_COLORS[0], pinned: false, shared: false, user_id: S.me.id };
   if (!n) return;
-  const mine = n.user_id === S.me.id; let color = n.color || NOTE_COLORS[0];
+  if (id && !n.media) n.media = await api.noteMedia(id).catch(() => []);
+  const mine = n.user_id === S.me.id, MAXN = 6; let color = n.color || NOTE_COLORS[0];
+  const photos = id ? (n.media || []).filter(photoOk) : [];
   openSheet(`
     <h3>${id ? (mine ? 'メモを編集' : `${esc(mem(n.user_id)?.name || '')}さんのメモ`) : 'メモを書く'}</h3>
     <label class="field"><span>タイトル</span><input id="n_title" value="${esc(n.title)}" placeholder="例：次の会議で話すこと"></label>
     <label class="field"><span>中身</span><textarea id="n_body" style="min-height:200px">${esc(n.body)}</textarea></label>
+    ${mine ? `<div class="field"><span>写真（${MAXN}枚まで）</span><div class="pgrid" id="ngrid"></div><input type="file" id="nfile" accept="image/*" multiple class="hidden"></div>`
+      : photos.length ? `<div class="field"><span>写真 ${photos.length}枚</span><div class="pgrid">${photos.map((p, i) => `<button type="button" class="pcell" data-nz="${i}"><img src="${p}" alt=""></button>`).join('')}</div></div>` : ''}
     ${mine ? `<div class="field"><span>色</span><div class="colors">${NOTE_COLORS.map(c => `<button type="button" class="${c === color ? 'on' : ''}" data-c="${c}" style="--c:${c};border-color:${c === color ? 'var(--ink)' : 'var(--line)'}"></button>`).join('')}</div></div>
     <label class="toggle"><span>みんなに公開する<br><span class="note" style="margin:0">オフだと自分だけが見られます</span></span><input type="checkbox" id="n_shared" ${n.shared ? 'checked' : ''}></label>
     <label class="toggle"><span>上に固定する</span><input type="checkbox" id="n_pin" ${n.pinned ? 'checked' : ''}></label>` : ''}
     <div class="actions"><button class="btn ghost" id="cancel">閉じる</button>${mine ? '<button class="btn" id="save">保存</button>' : ''}</div>
     ${id && mine ? '<div class="actions"><button class="btn danger" id="del">このメモを削除</button></div>' : ''}`, () => {
     if (!mine) lockSheet();
+    document.querySelectorAll('[data-nz]').forEach(b => b.onclick = () => zoomImg(photos, +b.dataset.nz));
+    if (mine) {
+      const draw = () => { const g = $('#ngrid');
+        g.innerHTML = photos.map((p, i) => `<div class="pcell"><img src="${p}" alt="" data-zi="${i}">${i === 0 ? '' : `<button type="button" class="pfirst" data-first="${i}">先頭にする</button>`}<button type="button" class="px" data-x="${i}" aria-label="外す">×</button></div>`).join('')
+          + (photos.length < MAXN ? '<button type="button" class="padd" data-add="1"><b>＋</b>写真を追加</button>' : '');
+        g.querySelectorAll('[data-zi]').forEach(im => im.onclick = () => zoomImg(photos, +im.dataset.zi));
+        g.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { photos.splice(+b.dataset.x, 1); draw(); });
+        g.querySelectorAll('[data-first]').forEach(b => b.onclick = () => { const [p] = photos.splice(+b.dataset.first, 1); photos.unshift(p); draw(); });
+        const add = g.querySelector('[data-add]'); if (add) add.onclick = () => $('#nfile').click(); };
+      draw();
+      $('#nfile').onchange = async e => { const fs = [...e.target.files].slice(0, MAXN - photos.length); e.target.value = '';
+        for (const f of fs) { try { photos.push(await fitPhoto(f, 1400, 0.82)); } catch (er) { toast('読み込めない画像がありました'); } } draw(); };
+    }
     document.querySelectorAll('.colors button').forEach(b => b.onclick = () => { color = b.dataset.c; document.querySelectorAll('.colors button').forEach(x => { x.classList.toggle('on', x === b); x.style.borderColor = x === b ? 'var(--ink)' : 'var(--line)'; }); });
     $('#cancel').onclick = closeSheet;
     if ($('#save')) $('#save').onclick = async () => {
-      const row = { title: $('#n_title').value.trim(), body: $('#n_body').value, color, shared: $('#n_shared').checked, pinned: $('#n_pin').checked };
-      if (!row.title && !row.body.trim()) { toast('タイトルか中身を書いてください'); return; }
-      try { if (id) Object.assign(n, await api.save('noclock_notes', id, row)); else S.notes.unshift(await api.add('noclock_notes', row)); closeSheet(); render(); toast('保存しました'); } catch (e) { fail(e); }
+      const row = { title: $('#n_title').value.trim(), body: $('#n_body').value, color, shared: $('#n_shared').checked, pinned: $('#n_pin').checked, photos: [...photos], pcount: photos.length };
+      if (!row.title && !row.body.trim() && !photos.length) { toast('タイトルか中身を書くか、写真を貼ってください'); return; }
+      const btn = $('#save'); btn.disabled = true; btn.textContent = '保存中…';
+      try { row.thumb = photos[0] ? await squareFromData(photos[0], 320) : null;
+        let saved; if (id) { saved = await api.save('noclock_notes', id, row); Object.assign(n, saved); } else { saved = await api.add('noclock_notes', row); if (!S.notes.includes(saved)) S.notes.unshift(saved); }
+        const t = id ? n : saved; t.media = [...photos]; if (!DEMO) delete t.photos;
+        closeSheet(); render(); toast('保存しました'); } catch (e) { btn.disabled = false; btn.textContent = '保存'; fail(e); }
     };
     if ($('#del')) twoStepDelete($('#del'), async () => { await api.del('noclock_notes', id); S.notes = S.notes.filter(x => x.id !== id); closeSheet(); render(); toast('削除しました'); });
   });
