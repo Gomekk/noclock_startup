@@ -599,6 +599,16 @@ body.has3d .mt{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit
 .rhead .back{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
 .rhead .who{display:flex;align-items:center;gap:12px;margin-top:14px}
 .rhead .av.lg{background:rgba(255,255,255,.95)!important;color:var(--rc)}
+.rhead .avw{position:relative;flex:none;display:inline-flex;padding:0;border:0;background:none;border-radius:50%;cursor:zoom-in}
+.avpop{position:fixed;inset:0;z-index:60;background:rgba(20,12,6,.38);display:grid;place-items:center;padding:20px;animation:avfade .15s ease}
+.avpop .card{position:relative;width:min(84vw,300px);background:var(--card);border-radius:22px;padding:26px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);animation:avpop .18s ease}
+.avpop .big{width:180px;height:180px;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:#fff;font-size:72px;font-weight:700}
+.avpop .big img{width:100%;height:100%;object-fit:cover}
+.avpop .nm{font-size:17px;font-weight:700;color:var(--ink)}
+.avpop .btn{min-width:150px}
+.avpop .zx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--sub);font-size:22px;cursor:pointer}
+@keyframes avfade{from{opacity:0}to{opacity:1}}@keyframes avpop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.pfedit{display:flex;align-items:center;gap:16px;margin:6px 0 14px}.pfedit .av.lg{width:72px;height:72px;font-size:28px}.pfacts{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .rhead .who .n{font-family:"Shippori Mincho",serif;font-size:24px;font-weight:700;line-height:1.2}
 .rhead .who .h{font-size:13.5px;opacity:.92}
 .rhead .bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -2114,7 +2124,7 @@ function roomView(id) {
   const ts = S.tasks.filter(t => !isDone(t) && (t.assignees || []).includes(id)).sort((a, b) => (fromDays(a.due_days) || 0) - (fromDays(b.due_days) || 0));
   const notes = S.notes.filter(n => n.user_id === id).sort((a, b) => (b.pinned - a.pinned) || (new Date(b.updated_at) - new Date(a.updated_at)));
   return `<div class="rhead" style="--rc:${esc(mcolor(id))}"><button class="back" id="backRooms">‹ 部屋一覧</button>${canDuty ? `<button class="edit" id="editRoom">${self ? '編集' : '担当を編集'}</button>` : ''}
-    <div class="who">${avatar(id, 'lg')}<div><div class="n">${esc(m.name)}</div><div class="h">${esc(r.headline || (self ? 'ひとことを書いてみましょう' : ''))}</div></div></div>
+    <div class="who"><button type="button" class="avw" id="avZoom" aria-label="写真を大きく見る">${avatar(id, 'lg')}</button><div><div class="n">${esc(m.name)}</div><div class="h">${esc(r.headline || (self ? 'ひとことを書いてみましょう' : ''))}</div></div></div>
     <div class="bs">${dutiesOf(id).map(d => `<span class="badge">${esc(d)}</span>`).join('') || '<span style="opacity:.8;font-size:13px">担当はまだありません</span>'}</div></div>
   <h2 class="sec">担当しているToDo<span class="c">未完了 ${ts.length}件</span><button class="more" data-memtasks="${esc(id)}">ToDoで見る</button></h2>
   ${ts.length ? `<ul class="mini">${ts.slice(0, 30).map(t => { const d = fromDays(t.due_days), c = catOf(t.category); return `<li data-task="${t.id}" style="--cc:${c.c}"><span class="dot"></span><span>${esc(t.title)}</span><span class="d due ${dueClass(d, false)}">${fmtS(d)}</span></li>`; }).join('')}</ul>`
@@ -2326,9 +2336,9 @@ function roomSheet(id) {
   const self = id === S.me.id, r = room(id); let color = mcolor(id);
   openSheet(`
     <h3>${self ? '編集' : `${esc(mem(id)?.name || '')}さんの担当`}</h3>
-    ${self ? `<div class="field"><span>アカウントの写真</span><div class="photo"><span id="r_prev">${avatar(id)}</span>
-      <div><label class="btn ghost sm" style="cursor:pointer">写真を選ぶ<input type="file" id="r_file" accept="image/*" hidden></label>
-      <button type="button" class="btn ghost sm" id="r_clear" style="margin-top:6px">写真を外す</button></div></div></div>
+    ${self ? `<div class="field"><span>アカウントの写真</span><div class="pfedit"><span id="r_prev"></span>
+      <div class="pfacts"><label class="btn ghost sm" style="cursor:pointer">写真を選ぶ<input type="file" id="r_file" accept="image/*" hidden></label>
+      <button type="button" class="btn ghost sm" id="r_clear">写真を外す</button></div></div></div>
     <label class="field"><span>名前（アプリに表示）</span><input id="r_name" value="${esc(mem(id)?.name || '')}" maxlength="20"></label>
     <label class="field"><span>ひとこと</span><input id="r_head" value="${esc(r.headline || '')}" placeholder="例：キャラメルで満たす時間をつくる"></label>
     <div class="field"><span>部屋の色</span><div class="colors">${PALETTE.map(c => `<button type="button" class="${c === color ? 'on' : ''}" data-c="${c}" style="--c:${c}"></button>`).join('')}</div></div>` : ''}
@@ -2337,11 +2347,14 @@ function roomSheet(id) {
     <div class="actions"><button class="btn ghost" id="cancel">閉じる</button><button class="btn" id="save">保存</button></div>`, () => {
     bindMulti();
     let photo = r.avatar || null;
-    const prev = () => { $('#r_prev').innerHTML = photoOk(photo) ? `<span class="av" style="background:${esc(color)}"><img src="${photo}" alt=""></span>` : `<span class="av" style="background:${esc(color)}">${esc(initial(mem(id)?.name))}</span>`; };
-    if ($('#r_file')) $('#r_file').onchange = async e => { const f = e.target.files[0]; if (!f) return;
+    const prev = () => { if (!$('#r_prev')) return; $('#r_prev').innerHTML = photoOk(photo) ? `<span class="av lg" style="background:${esc(color)}"><img src="${photo}" alt=""></span>` : `<span class="av lg" style="background:${esc(color)}">${esc(initial($('#r_name').value || mem(id)?.name))}</span>`;
+      $('#r_clear').style.display = photo ? '' : 'none'; };
+    prev();
+    if ($('#r_name')) $('#r_name').oninput = () => { if (!photo) prev(); };
+    if ($('#r_file')) $('#r_file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
       try { photo = await squarePhoto(f, 256); prev(); } catch (er) { toast('この写真は読み込めませんでした'); } };
     if ($('#r_clear')) $('#r_clear').onclick = () => { photo = null; prev(); };
-    document.querySelectorAll('.colors button').forEach(b => b.onclick = () => { color = b.dataset.c; document.querySelectorAll('.colors button').forEach(x => x.classList.toggle('on', x === b)); if ($('#r_prev')) prev(); });
+    document.querySelectorAll('.colors button').forEach(b => b.onclick = () => { color = b.dataset.c; document.querySelectorAll('.colors button').forEach(x => x.classList.toggle('on', x === b)); prev(); });
     $('#cancel').onclick = closeSheet;
     $('#save').onclick = async () => {
       const patch = { duties: multiVal('duty') }; if (self) { patch.headline = $('#r_head').value.trim(); patch.color = color; patch.avatar = photo; }
@@ -2349,6 +2362,41 @@ function roomSheet(id) {
         if (nm !== mem(id)?.name) { try { await api.setMyName(nm); const mm = mem(id); if (mm) mm.name = nm; S.me.name = nm; } catch (e) { fail(e); return; } } }
       try { const saved = await api.saveRoom(id, patch); const i = S.rooms.findIndex(x => x.user_id === id); if (i >= 0) S.rooms[i] = { ...S.rooms[i], ...saved }; else S.rooms.push(saved);
         closeSheet(); render(); setHeader(); toast('保存しました'); } catch (e) { fail(e); }
+    };
+  });
+}
+
+function avatarZoom(id) {
+  const self = id === S.me.id, m = mem(id), ph = room(id).avatar;
+  const d = document.createElement('div'); d.className = 'avpop';
+  d.innerHTML = `<div class="card"><button type="button" class="zx" aria-label="閉じる">×</button><div class="big" style="background:${esc(mcolor(id))}">${photoOk(ph) ? `<img src="${ph}" alt="">` : esc(initial(m?.name))}</div>
+    <div class="nm">${esc(m?.name || '')}</div>${self ? '<button type="button" class="btn sm" id="avEdit">写真を変える</button>' : ''}</div>`;
+  d.querySelector('.zx').onclick = () => d.remove();
+  d.onclick = e => { if (e.target === d) d.remove(); };
+  if (self) d.querySelector('#avEdit').onclick = () => { d.remove(); photoSheet(); };
+  document.body.appendChild(d);
+}
+
+function photoSheet() {
+  const id = S.me.id, r = room(id), color = mcolor(id); let photo = r.avatar || null;
+  openSheet(`
+    <h3>アイコンの写真</h3>
+    <div class="pfedit"><span id="r_prev"></span>
+      <div class="pfacts"><label class="btn ghost sm" style="cursor:pointer">写真を選ぶ<input type="file" id="r_file" accept="image/*" hidden></label>
+      <button type="button" class="btn ghost sm" id="r_clear">写真を外す</button></div></div>
+    <div class="actions"><button class="btn ghost" id="cancel">閉じる</button><button class="btn" id="save">保存</button></div>`, () => {
+    const prev = () => { $('#r_prev').innerHTML = photoOk(photo) ? `<span class="av lg" style="background:${esc(color)}"><img src="${photo}" alt=""></span>` : `<span class="av lg" style="background:${esc(color)}">${esc(initial(mem(id)?.name))}</span>`;
+      $('#r_clear').style.display = photo ? '' : 'none'; };
+    prev();
+    $('#r_file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      try { photo = await squarePhoto(f, 256); prev(); } catch (er) { toast('この写真は読み込めませんでした'); } };
+    $('#r_clear').onclick = () => { photo = null; prev(); };
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => {
+      if (photo === (r.avatar || null)) { closeSheet(); return; }
+      const btn = $('#save'); btn.disabled = true;
+      try { const saved = await api.saveRoom(id, { avatar: photo }); const i = S.rooms.findIndex(x => x.user_id === id); if (i >= 0) S.rooms[i] = { ...S.rooms[i], ...saved }; else S.rooms.push(saved);
+        closeSheet(); render(); setHeader(); toast('保存しました'); } catch (e) { btn.disabled = false; fail(e); }
     };
   });
 }
@@ -2492,6 +2540,7 @@ function bind() {
   on('#dfc', 'change', e => { S.df.cat = e.target.value; render(); });
   on('#backRooms', 'click', () => go('rooms', { room: null }));
   on('#editRoom', 'click', () => roomSheet(S.roomId));
+  on('#avZoom', 'click', () => avatarZoom(S.roomId));
   on('#addNote', 'click', () => noteSheet(null));
   on('#myRoom', 'click', () => roomSheet(S.me.id));
   on('#editDuties', 'click', dutiesSheet);
