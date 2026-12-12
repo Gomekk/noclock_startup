@@ -227,51 +227,6 @@ function acctOf(v) {
 }
 const yen = v => { const n = Number(String(v ?? "").replace(/[^\d]/g, "")); return n ? "¥" + n.toLocaleString("ja-JP") : ""; };
 const autoTags = area => ["キャラメル", ...String(area || "").split(/[・･\s]+/).filter(Boolean), "カフェ巡り", "カフェ記録"].map(t => "#" + t).join(" ");
-// ---- 長い商品名・ひとことは、文字の頭をそろえて2行以上に折り返す ----
-const LINE_MAX = 21;   // Instagram のキャプション1行に入る目安（全角の文字数）
-const cw = ch => /[\u0020-\u007e\uff61-\uff9f]/.test(ch) ? 0.5 : 1;
-const sw = str => [...str].reduce((a, c) => a + cw(c), 0);
-const NO_HEAD = "、。，．・ー〜）」』】！？!?…ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ";
-const GOOD_TAIL = "、。・ 　のとがをにでへもや";
-const scr = ch => /[\u30a0-\u30ff\uff66-\uff9f]/.test(ch) ? "k" : /[\u3040-\u309f]/.test(ch) ? "h" : /[A-Za-z0-9]/.test(ch) ? "a" : /[\u4e00-\u9fff]/.test(ch) ? "c" : "o";
-// 折り返してよい位置（読点・助詞のあと、ひらがな⇔カタカナの境目など）
-function breaks(arr) {
-  const ok = new Set();
-  for (let i = 1; i < arr.length; i++) {
-    if (NO_HEAD.includes(arr[i])) continue;
-    const p = arr[i - 1], c = arr[i];
-    if (GOOD_TAIL.includes(p) || "（(「『【".includes(c) || (scr(p) !== scr(c) && !(scr(p) === "c" && scr(c) === "h"))) ok.add(i);
-  }
-  return ok;
-}
-function wrapLines(first, cont, text, tail, balance) {
-  const arr = [...String(text)], tw = sw(tail || "");
-  const lines = []; let start = 0, lead = first;
-  while (start < arr.length) {
-    const rest = arr.slice(start), restW = sw(rest.join(""));
-    if (sw(lead) + restW + tw <= LINE_MAX) { lines.push(lead + rest.join("") + (tail || "")); return lines.join("\n"); }
-    const ok = breaks(arr); let best = -1, bestScore = Infinity;
-    for (let i = start + 1; i < arr.length; i++) {
-      const w1 = sw(lead) + sw(arr.slice(start, i).join(""));
-      if (w1 > LINE_MAX) break;
-      const fitsRest = sw(cont) + sw(arr.slice(i).join("")) + tw <= LINE_MAX;
-      if (!ok.has(i)) continue;
-      // 商品名は2行の長さがそろう位置、ひとことはできるだけ後ろの位置
-      const score = balance && fitsRest ? Math.abs(w1 - (sw(cont) + sw(arr.slice(i).join("")) + tw)) : (LINE_MAX - w1) + (fitsRest ? 0 : 0.01);
-      if (score < bestScore) { bestScore = score; best = i; }
-    }
-    if (best < 0) { // よい位置がなければ、入るところまでで切る（行頭禁則は守る）
-      let i = start + 1; while (i < arr.length && sw(lead) + sw(arr.slice(start, i + 1).join("")) <= LINE_MAX) i++;
-      while (i < arr.length && NO_HEAD.includes(arr[i])) i++;
-      best = i;
-    }
-    lines.push(lead + arr.slice(start, best).join("").replace(/[ 　]+$/, ""));
-    start = best; while (start < arr.length && /[ 　]/.test(arr[start])) start++;
-    lead = cont;
-  }
-  if (tail) lines.push(cont + tail.replace(/^[ 　]+/, ""));
-  return lines.join("\n");
-}
 function caption(d) {
   const groups = [];
   for (const it of d.items) {
@@ -282,8 +237,7 @@ function caption(d) {
   }
   const pick = groups.map(g => `${MARK[g.type] || "●"} ${LABEL[g.type] || g.type}\n` + g.list.map(it => {
     const p = yen(it.price);
-    const name = wrapLines("　─ ", "　　 ", it.name, p ? "　　" + p : "", true);
-    return name + (it.note ? "\n" + wrapLines("　　 ✎…", "　　　　 ", it.note, "") : "");
+    return `　─ ${it.name}${p ? "　　" + p : ""}` + (it.note ? `\n　　 ✎…${it.note}` : "");
   }).join("\n")).join("\n\n");
   const acc = acctOf(d.account);
   return ["⠀", `☕️ ${d.shop || "店名"}${d.area ? " ｜ " + d.area : ""}`, "", "PICK", "・・・・・・・・・", pick, "・・・・・・・・・", "",
