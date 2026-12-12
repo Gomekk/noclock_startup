@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5a2c0e">
+<title>IG投稿キット｜N o'clock</title>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2ea;--card:#fffdf9;--ink:#22150c;--sub:#7d6a5b;--line:#e9dccb;--soft:#f1e6d6;--caramel:#c8782e}
+@media (prefers-color-scheme:dark){:root{--bg:#15100c;--card:#1f1712;--ink:#f4e9dc;--sub:#b8a493;--line:#35281f;--soft:#2a2019}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:#2b190e;color:#fbefdf;padding:calc(env(safe-area-inset-top) + 14px) 16px 22px}
+header .in,main{max-width:720px;margin:0 auto}
+.back{display:inline-block;color:#e3b26b;text-decoration:none;font-size:14px;font-weight:700;padding:6px 0}
+.kicker{margin:10px 0 0;font:700 15px "Cormorant Garamond",serif;letter-spacing:.06em;color:#e3b26b}
+h1{font-family:"Shippori Mincho",serif;font-size:32px;line-height:1.15;margin:4px 0 4px}
+.area{margin:0;color:#e9d6bf;font-size:15px}
+main{padding:0 16px calc(env(safe-area-inset-bottom) + 40px)}
+h2{font-family:"Shippori Mincho",serif;font-size:20px;margin:30px 0 8px;display:flex;align-items:center;gap:8px}
+h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
+.hint{color:var(--sub);font-size:14px;margin:0 0 12px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--caramel);color:#fff;font-weight:700;font-size:17px}
+.btn.done{background:#3f7a4a}
+.ghost{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;font-size:14px;font-weight:700}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header><div class="in">
+  <a class="back" href="./">‹ 戻る</a>
+  <p class="kicker">Instagram Kit</p>
+  <h1 id="title">IG投稿キット</h1>
+  <p class="area" id="subtitle"></p>
+</div></header>
+
+<main>
+
+<style>
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.ph{flex:0 0 64%;max-width:300px;margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft);-webkit-touch-callout:default}
+.ph figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:14px}
+.ph .n{font:700 18px "Cormorant Garamond",serif;color:var(--caramel);margin-right:6px}
+.ph a{color:var(--sub);font-size:13px;font-weight:700;padding:6px 0}
+.nav{display:flex;gap:8px;justify-content:flex-end}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.phshop{font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:auto}
+</style>
+<h2><span class="no">1</span>写真を保存<span class="phshop" id="phShop"></span></h2>
+<button class="btn" id="saveAll" type="button" style="margin:0 0 10px">写真をまとめて保存（全<span id="cnt">0</span>枚）</button>
+<p class="hint">押すと共有メニューが開くので「画像を保存」を選ぶと、元の画質のまま番号順にカメラロールに入ります。1枚ずつなら、写真を長押しして「"写真"に保存」。</p>
+<div class="rail" id="rail"></div>
+<div class="nav"><button type="button" id="prev" aria-label="前の写真">‹</button><button type="button" id="next" aria-label="次の写真">›</button></div>
+
+<style>
+.drafts{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.drafts::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;min-height:44px;font-size:14px;font-weight:700;color:var(--sub);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.on{background:var(--caramel);border-color:var(--caramel);color:#fff}
+.chip.add{color:var(--caramel);border-style:dashed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.f{display:block;margin-bottom:12px}
+.f>span{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.f textarea{min-height:64px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.item{border-top:1px dashed var(--line);margin-top:6px;padding-top:14px}
+.ihead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ihead b{font:700 18px "Cormorant Garamond",serif;color:var(--caramel)}
+.del{background:none;border:0;color:var(--sub);font-size:13px;padding:8px;min-height:44px}
+.drow{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+.saved{font-size:12px;color:var(--sub);text-align:right;margin:6px 2px 0;min-height:18px}
+</style>
+<h2><span class="no">2</span>お店の情報を入力</h2>
+<p class="hint">下書きは何件でも保存できます。入力すると自動で保存されます（このスマホの中に保存）。</p>
+<div class="drafts" id="drafts"></div>
+<div class="card">
+  <label class="f"><span>店名</span><input id="f_shop" autocomplete="off"></label>
+  <label class="f"><span>店名のよみがな</span><input id="f_kana" autocomplete="off"></label>
+  <label class="f"><span>都道府県・地域（例：東京・表参道）</span><input id="f_area" autocomplete="off"></label>
+  <label class="f"><span>住所</span><input id="f_address" autocomplete="off"></label>
+  <label class="f"><span>Googleマップのリンク</span><input id="f_map" inputmode="url" autocomplete="off" autocapitalize="off"></label>
+  <label class="f"><span>お店のInstagram（任意・@なしでOK）</span><input id="f_account" autocomplete="off" autocapitalize="off"></label>
+  <div id="items"></div>
+  <button class="ghost" id="addItem" type="button" style="width:100%;margin-top:6px">＋ 商品を追加</button>
+</div>
+<div class="drow"><button class="ghost" id="dupDraft" type="button">この下書きを複製</button><button class="ghost" id="delDraft" type="button" style="color:#b0442c">この下書きを削除</button></div>
+<p class="saved" id="saved"></p>
+
+<style>
+.capbox{font-family:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:15px;line-height:1.75;margin:0 0 10px;max-height:380px;overflow:auto}
+</style>
+<h2><span class="no">3</span>キャプションをコピー</h2>
+<pre class="capbox" id="caption"></pre>
+<label class="f"><span>ハッシュタグ（空欄なら地域から自動で作ります）</span><input id="f_tags" autocomplete="off"></label>
+<button class="btn" id="copy" type="button">キャプションをコピー</button>
+<button class="ghost" id="copyClaude" type="button" style="width:100%;margin-top:10px">Claude に送る用の文をコピー</button>
+
+<style>
+.list{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.list li+li{border-top:1px solid var(--line)}
+.list label{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;min-height:48px}
+.list input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--caramel);flex:none}
+.list small{display:block;color:var(--sub);font-size:13px}
+.list input:checked+span{color:var(--sub);text-decoration:line-through}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+.site{color:var(--caramel);font-weight:700;font-size:14px;text-decoration:none}
+</style>
+<h2><span class="no">4</span>投稿前チェック</h2>
+<ul class="list" id="check"></ul>
+<div class="row"><button class="ghost" id="reset" type="button">チェックを外す</button><a class="site" href="https://gomekk.github.io/Caramel_info/" target="_blank" rel="noopener">味わいチャートのサイト ›</a></div>
+
+</main>
+
+<script src="ig/post.js"></script>
+<script>
+{
+const P = window.IG_POST || { id: "none", photos: [], checks: [] };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- 1 写真 ---------- */
+$("phShop").textContent = P.shop ? P.shop + " の写真" : "";
+$("cnt").textContent = P.photos.length;
+$("rail").innerHTML = P.photos.length ? P.photos.map(([f, l], i) =>
+  `<figure class="ph"><img src="ig/img/${esc(f)}" alt="${esc(l)}" loading="${i < 3 ? 'eager' : 'lazy'}"><figcaption><span><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(l)}</span><a href="ig/img/${esc(f)}" target="_blank" rel="noopener">開く</a></figcaption></figure>`).join('')
+  : '<p class="hint">まだ写真がありません。</p>';
+const rail = $("rail");
+const step = d => { const w = rail.querySelector('.ph')?.getBoundingClientRect().width || 200; rail.scrollBy({ left: d * (w + 10), behavior: 'smooth' }); };
+$("prev").addEventListener("click", () => step(-1));
+$("next").addEventListener("click", () => step(1));
+const sb = $("saveAll");
+sb.addEventListener("click", async () => {
+  const old = sb.innerHTML;
+  try {
+    sb.textContent = "写真を準備中…";
+    const files = [];
+    for (const [f] of P.photos) {
+      const r = await fetch("ig/img/" + f, { cache: "no-store" });
+      if (!r.ok) throw new Error(f);
+      const b = await r.blob();
+      files.push(new File([b], f, { type: b.type || "image/jpeg" }));
+    }
+    if (navigator.canShare && navigator.canShare({ files })) await navigator.share({ files });
+    else alert("このブラウザではまとめて保存できません。1枚ずつ長押しで保存してください。");
+  } catch (e) { if (e && e.name !== "AbortError") alert("保存できませんでした。1枚ずつ長押しで保存してください。"); }
+  sb.innerHTML = old;
+});
+
+/* ---------- 2 下書き ---------- */
+const DK = "noclock_ig_drafts", CK = "noclock_ig_current", GK = "noclock_ig_deleted";
+const newId = () => "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const blankItem = () => ({ type: "drink", name: "", price: "", sdir: "sweet", sval: "", caramel: "", note: "", short: "" });
+const blank = () => ({ id: newId(), shop: "", kana: "", area: "", address: "", map: "", account: "", tags: "", items: [blankItem()], updated: Date.now() });
+let drafts = LS.get(DK, []);
+// Claude が新しい投稿データ（ig/post.js）を入れたら、その内容を下書きとして1回だけ追加する
+const gone = LS.get(GK, []);
+if (P.form && !drafts.some(d => d.src === P.id) && !gone.includes(P.id)) {
+  drafts.unshift(Object.assign(blank(), JSON.parse(JSON.stringify(P.form)), { id: newId(), src: P.id }));
+}
+if (!drafts.length) drafts.push(blank());
+let cur = LS.get(CK, drafts[0].id);
+if (P.form && drafts[0].src === P.id && !LS.get("noclock_ig_seen_" + P.id, false)) { cur = drafts[0].id; LS.set("noclock_ig_seen_" + P.id, true); }
+if (!drafts.some(d => d.id === cur)) cur = drafts[0].id;
+const D = () => drafts.find(d => d.id === cur);
+const persist = () => { LS.set(DK, drafts); LS.set(CK, cur); };
+persist();
+
+const FIELDS = ["shop", "kana", "area", "address", "map", "account", "tags"];
+const TYPES = [["drink", "drink"], ["sweets", "sweets"], ["food", "food"], ["other", "その他"]];
+const SDIR = [["sweet", "甘い"], ["bitter", "ほろ苦い"], ["zero", "ちょうど真ん中（±0）"]];
+
+function drawDrafts() {
+  $("drafts").innerHTML = drafts.map(d => `<button type="button" class="chip ${d.id === cur ? 'on' : ''}" data-d="${esc(d.id)}">${esc(d.shop || "無題の下書き")}</button>`).join('')
+    + `<button type="button" class="chip add" data-new="1">＋ 新しい下書き</button>`;
+}
+function drawItems() {
+  const d = D();
+  $("items").innerHTML = d.items.map((it, i) => `<div class="item" data-i="${i}">
+    <div class="ihead"><b>${String(i + 1).padStart(2, '0')}</b>${d.items.length > 1 ? `<button type="button" class="del" data-del="${i}">この商品を消す</button>` : ''}</div>
+    <div class="two"><label class="f"><span>種類</span><select data-k="type">${TYPES.map(([v, l]) => `<option value="${v}" ${it.type === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="f"><span>価格（円）</span><input data-k="price" inputmode="numeric" value="${esc(it.price)}"></label></div>
+    <label class="f"><span>商品名</span><input data-k="name" value="${esc(it.name)}"></label>
+    <div class="two"><label class="f"><span>甘さ</span><select data-k="sdir">${SDIR.map(([v, l]) => `<option value="${v}" ${it.sdir === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="f"><span>甘さの数字（0〜5）</span><input data-k="sval" inputmode="decimal" value="${esc(it.sval)}"></label></div>
+    <label class="f"><span>キャラメル感（0〜10）</span><input data-k="caramel" inputmode="decimal" value="${esc(it.caramel)}"></label>
+    <label class="f"><span>ひとこと（キャプション用・任意）</span><textarea data-k="note">${esc(it.note)}</textarea></label>
+    <label class="f"><span>ひとこと（サイトの吹き出し用・短く・任意）</span><input data-k="short" value="${esc(it.short)}"></label>
+  </div>`).join('');
+}
+
+/* ---------- 3 キャプション ---------- */
+const MARK = { drink: "●", sweets: "■", food: "▲", other: "◆" };
+const LABEL = { drink: "drink", sweets: "sweets", food: "food", other: "other" };
+const yen = v => { const n = Number(String(v ?? "").replace(/[^\d]/g, "")); return n ? "¥" + n.toLocaleString("ja-JP") : ""; };
+const autoTags = area => ["キャラメル", ...String(area || "").split(/[・･\s]+/).filter(Boolean), "カフェ巡り", "カフェ記録"].map(t => "#" + t).join(" ");
+function caption(d) {
+  const groups = [];
+  for (const it of d.items) {
+    if (!it.name) continue;
+    let g = groups.find(x => x.type === it.type);
+    if (!g) groups.push(g = { type: it.type, list: [] });
+    g.list.push(it);
+  }
+  const pick = groups.map(g => `${MARK[g.type] || "●"} ${LABEL[g.type] || g.type}\n` + g.list.map(it => {
+    const p = yen(it.price);
+    return `　─ ${it.name}${p ? "　　" + p : ""}` + (it.note ? `\n　　 ✎…${it.note}` : "");
+  }).join("\n")).join("\n\n");
+  const acc = String(d.account || "").trim().replace(/^@+/, "");
+  return ["⠀", `☕️ ${d.shop || "店名"}${d.area ? " ｜ " + d.area : ""}`, "", "PICK", "・・・・・・・・・", pick, "・・・・・・・・・", "",
+    (d.address || "") + (acc ? "\n@" + acc : ""), "",
+    "▷味わいチャート・お店情報はプロフィールのリンクから", "gomekk.github.io/Caramel_info", "",
+    (d.tags || "").trim() || autoTags(d.area)].join("\n").replace(/\n{3,}/g, "\n\n");
+}
+function forClaude(d) {
+  const L = ["【お店】", `店名：${d.shop}`, `店名のよみがな：${d.kana}`, `都道府県・地域：${d.area}`, `住所：${d.address}`, `Googleマップのリンク：${d.map}`];
+  if (d.account) L.push(`Instagram：@${String(d.account).replace(/^@+/, "")}`);
+  d.items.filter(it => it.name).forEach((it, i) => {
+    const s = it.sdir === "zero" ? "±0" : `${it.sdir === "bitter" ? "ほろ苦い" : "甘い"}${it.sval || 0}`;
+    L.push("", `【キャラメルの商品】${i + 1}つ目`, `種類：${it.type}`, `商品名：${it.name}  ${yen(it.price)}`, `甘さ：${s}`, `キャラメル感：${it.caramel}`,
+      `ひとこと（キャプション）：${it.note || "なし"}`, `ひとこと（サイト）：${it.short || (it.note ? "キャプションと同じ" : "なし")}`);
+  });
+  return L.join("\n");
+}
+
+let tmr;
+function update(save) {
+  const d = D();
+  $("caption").textContent = caption(d);
+  $("f_tags").placeholder = autoTags(d.area);
+  $("title").textContent = d.shop || "IG投稿キット";
+  $("subtitle").textContent = d.area || "";
+  if (save) {
+    d.updated = Date.now();
+    clearTimeout(tmr);
+    tmr = setTimeout(() => { persist(); drawDrafts(); $("saved").textContent = "保存しました " + new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }); }, 300);
+  }
+}
+
+/* ---------- 4 チェック（下書きごと） ---------- */
+const ckey = () => "noclock_ig_chk_" + cur;
+function drawChecks() {
+  const st = LS.get(ckey(), {});
+  $("check").innerHTML = (P.checks || []).map(([t, s], i) =>
+    `<li><label><input type="checkbox" data-i="${i}" ${st[i] ? 'checked' : ''}><span>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</span></label></li>`).join('');
+}
+
+function showDraft() {
+  const d = D();
+  FIELDS.forEach(k => { $("f_" + k).value = d[k] || ""; });
+  $("saved").textContent = "";
+  drawItems(); drawDrafts(); drawChecks(); update(false);
+}
+
+FIELDS.forEach(k => $("f_" + k).addEventListener("input", e => { D()[k] = e.target.value; update(true); }));
+$("items").addEventListener("input", e => {
+  const box = e.target.closest(".item"), k = e.target.dataset.k; if (!box || !k) return;
+  D().items[+box.dataset.i][k] = e.target.value; update(true);
+});
+$("items").addEventListener("change", e => {
+  const box = e.target.closest(".item"), k = e.target.dataset.k; if (!box || !k || e.target.tagName !== "SELECT") return;
+  D().items[+box.dataset.i][k] = e.target.value; update(true);
+});
+$("items").addEventListener("click", e => {
+  const i = e.target.dataset.del; if (i == null) return;
+  if (!confirm("この商品を消しますか？")) return;
+  D().items.splice(+i, 1); drawItems(); update(true);
+});
+$("addItem").addEventListener("click", () => { D().items.push(blankItem()); drawItems(); update(true); });
+$("drafts").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.new) { const n = blank(); drafts.unshift(n); cur = n.id; persist(); showDraft(); $("f_shop").focus(); return; }
+  cur = b.dataset.d; persist(); showDraft();
+});
+$("dupDraft").addEventListener("click", () => {
+  const n = JSON.parse(JSON.stringify(D())); n.id = newId(); delete n.src; n.updated = Date.now();
+  n.shop = (n.shop || "無題") + "（コピー）"; drafts.unshift(n); cur = n.id; persist(); showDraft();
+});
+$("delDraft").addEventListener("click", () => {
+  const d = D();
+  if (!confirm("「" + (d.shop || "無題の下書き") + "」を削除しますか？")) return;
+  if (d.src) { const g = LS.get(GK, []); if (!g.includes(d.src)) { g.push(d.src); LS.set(GK, g); } }
+  drafts = drafts.filter(x => x.id !== cur);
+  if (!drafts.length) drafts.push(blank());
+  cur = drafts[0].id; persist(); showDraft();
+});
+
+async function copyText(text, btn, label) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); }
+  btn.textContent = ok ? "コピーしました" : "コピーできませんでした"; if (ok) btn.classList.add("done");
+  setTimeout(() => { btn.textContent = label; btn.classList.remove("done"); }, 2200);
+}
+$("copy").addEventListener("click", e => copyText(caption(D()), e.currentTarget, "キャプションをコピー"));
+$("copyClaude").addEventListener("click", e => copyText(forClaude(D()), e.currentTarget, "Claude に送る用の文をコピー"));
+$("check").addEventListener("change", e => { const i = e.target.dataset.i; if (i == null) return; const st = LS.get(ckey(), {}); st[i] = e.target.checked; LS.set(ckey(), st); });
+$("reset").addEventListener("click", () => { LS.set(ckey(), {}); drawChecks(); });
+
+showDraft();
+}
+</script>
+</body>
+</html>
