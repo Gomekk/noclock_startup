@@ -89,10 +89,12 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 .ph a{color:var(--sub);font-size:13px;font-weight:700;padding:6px 0}
 .nav{display:flex;gap:8px;justify-content:flex-end}
 .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.stamp{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--caramel)}
 .phshop{font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:auto}
 </style>
 <h2><span class="no">2</span>写真を保存<span class="phshop" id="phShop"></span></h2>
 <button class="btn" id="saveAll" type="button" style="margin:0 0 10px">写真をまとめて保存（全<span id="cnt">0</span>枚）</button>
+<p class="stamp" id="stamp"></p>
 <p class="hint">押すと共有メニューが開くので「画像を保存」を選ぶと、元の画質のまま番号順にカメラロールに入ります。1枚ずつなら、写真を長押しして「"写真"に保存」。</p>
 <div class="rail" id="rail"></div>
 <div class="nav"><button type="button" id="prev" aria-label="前の写真">‹</button><button type="button" id="next" aria-label="次の写真">›</button></div>
@@ -122,10 +124,10 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 
 </main>
 
-<script src="ig/post.js"></script>
 <script>
-{
+function start() {
 const P = window.IG_POST || { id: "none", photos: [], checks: [] };
+const VER = encodeURIComponent(P.updated || "");
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS = {
@@ -135,9 +137,10 @@ const LS = {
 
 /* ---------- 1 写真 ---------- */
 $("phShop").textContent = P.shop ? P.shop + " の写真" : "";
+$("stamp").textContent = P.updated ? "写真の最終更新：" + P.updated + (P.note ? "（" + P.note + "）" : "") : "";
 $("cnt").textContent = P.photos.length;
 $("rail").innerHTML = P.photos.length ? P.photos.map(([f, l], i) =>
-  `<figure class="ph"><img src="ig/img/${esc(f)}" alt="${esc(l)}" loading="${i < 3 ? 'eager' : 'lazy'}"><figcaption><span><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(l)}</span><a href="ig/img/${esc(f)}" target="_blank" rel="noopener">開く</a></figcaption></figure>`).join('')
+  `<figure class="ph"><img src="ig/img/${esc(f)}?v=${VER}" alt="${esc(l)}" loading="${i < 3 ? 'eager' : 'lazy'}"><figcaption><span><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(l)}</span><a href="ig/img/${esc(f)}?v=${VER}" target="_blank" rel="noopener">開く</a></figcaption></figure>`).join('')
   : '<p class="hint">まだ写真がありません。</p>';
 const rail = $("rail");
 const step = d => { const w = rail.querySelector('.ph')?.getBoundingClientRect().width || 200; rail.scrollBy({ left: d * (w + 10), behavior: 'smooth' }); };
@@ -150,7 +153,7 @@ sb.addEventListener("click", async () => {
     sb.textContent = "写真を準備中…";
     const files = [];
     for (const [f] of P.photos) {
-      const r = await fetch("ig/img/" + f, { cache: "no-store" });
+      const r = await fetch("ig/img/" + f + "?v=" + VER, { cache: "no-store" });
       if (!r.ok) throw new Error(f);
       const b = await r.blob();
       files.push(new File([b], f, { type: b.type || "image/jpeg" }));
@@ -330,6 +333,14 @@ $("reset").addEventListener("click", () => { LS.set(ckey(), {}); drawChecks(); }
 
 showDraft();
 }
+// 投稿データは毎回最新を読み込む（スマホに古いデータが残らないように）
+(function () {
+  const sc = document.createElement("script");
+  sc.src = "ig/post.js?t=" + Date.now();
+  sc.onload = start;
+  sc.onerror = start;
+  document.body.appendChild(sc);
+})();
 </script>
 </body>
 </html>
