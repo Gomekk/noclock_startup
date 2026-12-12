@@ -45,24 +45,6 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 <main>
 
 <style>
-.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.ph{flex:0 0 64%;max-width:300px;margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft);-webkit-touch-callout:default}
-.ph figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:14px}
-.ph .n{font:700 18px "Cormorant Garamond",serif;color:var(--caramel);margin-right:6px}
-.ph a{color:var(--sub);font-size:13px;font-weight:700;padding:6px 0}
-.nav{display:flex;gap:8px;justify-content:flex-end}
-.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
-.phshop{font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:auto}
-</style>
-<h2><span class="no">1</span>写真を保存<span class="phshop" id="phShop"></span></h2>
-<button class="btn" id="saveAll" type="button" style="margin:0 0 10px">写真をまとめて保存（全<span id="cnt">0</span>枚）</button>
-<p class="hint">押すと共有メニューが開くので「画像を保存」を選ぶと、元の画質のまま番号順にカメラロールに入ります。1枚ずつなら、写真を長押しして「"写真"に保存」。</p>
-<div class="rail" id="rail"></div>
-<div class="nav"><button type="button" id="prev" aria-label="前の写真">‹</button><button type="button" id="next" aria-label="次の写真">›</button></div>
-
-<style>
 .drafts{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .drafts::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;min-height:44px;font-size:14px;font-weight:700;color:var(--sub);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -81,7 +63,7 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 .drow{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
 .saved{font-size:12px;color:var(--sub);text-align:right;margin:6px 2px 0;min-height:18px}
 </style>
-<h2><span class="no">2</span>お店の情報を入力</h2>
+<h2><span class="no">1</span>お店の情報を入力</h2>
 <p class="hint">下書きは何件でも保存できます。入力すると自動で保存されます（このスマホの中に保存）。</p>
 <div class="drafts" id="drafts"></div>
 <div class="card">
@@ -90,12 +72,30 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
   <label class="f"><span>都道府県・地域（例：東京・表参道）</span><input id="f_area" autocomplete="off"></label>
   <label class="f"><span>住所</span><input id="f_address" autocomplete="off"></label>
   <label class="f"><span>Googleマップのリンク</span><input id="f_map" inputmode="url" autocomplete="off" autocapitalize="off"></label>
-  <label class="f"><span>お店のInstagram（任意・@なしでOK）</span><input id="f_account" autocomplete="off" autocapitalize="off"></label>
+  <label class="f"><span>お店のInstagram（任意・QRコードのリンクを貼るだけでOK）</span><input id="f_account" autocomplete="off" autocapitalize="off" inputmode="url" placeholder="https://www.instagram.com/… または @アカウント名"><small id="accOut" style="display:block;margin-top:4px;font-size:13px;color:var(--caramel);font-weight:700"></small></label>
   <div id="items"></div>
   <button class="ghost" id="addItem" type="button" style="width:100%;margin-top:6px">＋ 商品を追加</button>
 </div>
 <div class="drow"><button class="ghost" id="dupDraft" type="button">この下書きを複製</button><button class="ghost" id="delDraft" type="button" style="color:#b0442c">この下書きを削除</button></div>
 <p class="saved" id="saved"></p>
+
+<style>
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.ph{flex:0 0 64%;max-width:300px;margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft);-webkit-touch-callout:default}
+.ph figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:14px}
+.ph .n{font:700 18px "Cormorant Garamond",serif;color:var(--caramel);margin-right:6px}
+.ph a{color:var(--sub);font-size:13px;font-weight:700;padding:6px 0}
+.nav{display:flex;gap:8px;justify-content:flex-end}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.phshop{font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:auto}
+</style>
+<h2><span class="no">2</span>写真を保存<span class="phshop" id="phShop"></span></h2>
+<button class="btn" id="saveAll" type="button" style="margin:0 0 10px">写真をまとめて保存（全<span id="cnt">0</span>枚）</button>
+<p class="hint">押すと共有メニューが開くので「画像を保存」を選ぶと、元の画質のまま番号順にカメラロールに入ります。1枚ずつなら、写真を長押しして「"写真"に保存」。</p>
+<div class="rail" id="rail"></div>
+<div class="nav"><button type="button" id="prev" aria-label="前の写真">‹</button><button type="button" id="next" aria-label="次の写真">›</button></div>
 
 <style>
 .capbox{font-family:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:15px;line-height:1.75;margin:0 0 10px;max-height:380px;overflow:auto}
@@ -206,6 +206,22 @@ function drawItems() {
 /* ---------- 3 キャプション ---------- */
 const MARK = { drink: "●", sweets: "■", food: "▲", other: "◆" };
 const LABEL = { drink: "drink", sweets: "sweets", food: "food", other: "other" };
+// インスタのリンク（QRコードのリンク・プロフィールのURL）や「@名前」から、アカウント名だけを取り出す
+const RESERVED = ["p", "reel", "reels", "stories", "explore", "tv", "accounts", "direct", "share", "s"];
+function acctOf(v) {
+  let t = String(v || "").trim();
+  if (!t) return "";
+  const m = t.match(/instagram\.com\/([^?#\s]+)/i);
+  if (m) {
+    const seg = m[1].split("/").filter(Boolean);
+    let name = seg[0] || "";
+    if (name === "_u" && seg[1]) name = seg[1];
+    if (RESERVED.includes(name.toLowerCase())) return "";
+    t = name;
+  }
+  t = t.replace(/^@+/, "").replace(/[^A-Za-z0-9._]/g, "");
+  return t;
+}
 const yen = v => { const n = Number(String(v ?? "").replace(/[^\d]/g, "")); return n ? "¥" + n.toLocaleString("ja-JP") : ""; };
 const autoTags = area => ["キャラメル", ...String(area || "").split(/[・･\s]+/).filter(Boolean), "カフェ巡り", "カフェ記録"].map(t => "#" + t).join(" ");
 function caption(d) {
@@ -220,7 +236,7 @@ function caption(d) {
     const p = yen(it.price);
     return `　─ ${it.name}${p ? "　　" + p : ""}` + (it.note ? `\n　　 ✎…${it.note}` : "");
   }).join("\n")).join("\n\n");
-  const acc = String(d.account || "").trim().replace(/^@+/, "");
+  const acc = acctOf(d.account);
   return ["⠀", `☕️ ${d.shop || "店名"}${d.area ? " ｜ " + d.area : ""}`, "", "PICK", "・・・・・・・・・", pick, "・・・・・・・・・", "",
     (d.address || "") + (acc ? "\n@" + acc : ""), "",
     "▷味わいチャート・お店情報はプロフィールのリンクから", "gomekk.github.io/Caramel_info", "",
@@ -228,7 +244,7 @@ function caption(d) {
 }
 function forClaude(d) {
   const L = ["【お店】", `店名：${d.shop}`, `店名のよみがな：${d.kana}`, `都道府県・地域：${d.area}`, `住所：${d.address}`, `Googleマップのリンク：${d.map}`];
-  if (d.account) L.push(`Instagram：@${String(d.account).replace(/^@+/, "")}`);
+  if (acctOf(d.account)) L.push(`Instagram：@${acctOf(d.account)}`);
   d.items.filter(it => it.name).forEach((it, i) => {
     const s = it.sdir === "zero" ? "±0" : `${it.sdir === "bitter" ? "ほろ苦い" : "甘い"}${it.sval || 0}`;
     L.push("", `【キャラメルの商品】${i + 1}つ目`, `種類：${it.type}`, `商品名：${it.name}  ${yen(it.price)}`, `甘さ：${s}`, `キャラメル感：${it.caramel}`,
@@ -242,6 +258,7 @@ function update(save) {
   const d = D();
   $("caption").textContent = caption(d);
   $("f_tags").placeholder = autoTags(d.area);
+  const a = acctOf(d.account); $("accOut").textContent = d.account ? (a ? "→ キャプションには @" + a : "→ アカウント名が読み取れません") : "";
   $("title").textContent = d.shop || "IG投稿キット";
   $("subtitle").textContent = d.area || "";
   if (save) {
