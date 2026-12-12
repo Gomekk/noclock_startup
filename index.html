@@ -2124,7 +2124,7 @@ function roomsView() {
   return `${banner('b-room', 'room', 'メンバーの部屋', '担当ごとのメンバーと、各自のメモ・担当ToDo', S.members.length, '人のチーム', null)}${sw}
     <h2 class="sec" style="margin-top:8px">部屋・メンバー一覧<span class="c">${S.members.length}人・ドアを押すと入れます</span></h2><div class="doors">${cards}</div>
     <h2 class="sec">担当一覧${can.settings() ? '<button class="more" id="editDuties">種類を編集</button>' : ''}</h2><div class="duties">${duties}</div>
-    <div class="igwrap"><a class="iglink" href="ig.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>IG投稿キット</a></div>`;
+    <div class="igwrap"><a class="iglink" href="ig.html?t=${Date.now()}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>IG投稿キット</a></div>`;
 }
 function roomView(id) {
   const m = mem(id); if (!m) { S.roomId = null; return roomsView(); }
