@@ -2,9 +2,10 @@
 window.IG_POST = {
   id: "gcha-shibuya",
   updated: "12/14 14:36",            // 写真を更新した日時（ページに表示されます）
-  note: "表紙のチャートの点はまだ",
+  note: "表紙のチャートの点はまだ。最後のチャート画像は入力から自動で作られます",
   shop: "G-CHA & Ba-CHA",
   area: "東京・渋谷",
+  areaEn: "SHIBUYA",
   photos: [
     ["01_cover.jpg", "表紙"],
     ["02_caramel.jpg", "キャラメル（赤）"],

@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Noto+Serif+JP:wght@400;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f2ea;--card:#fffdf9;--ink:#22150c;--sub:#7d6a5b;--line:#e9dccb;--soft:#f1e6d6;--caramel:#c8782e}
 @media (prefers-color-scheme:dark){:root{--bg:#15100c;--card:#1f1712;--ink:#f4e9dc;--sub:#b8a493;--line:#35281f;--soft:#2a2019}}
@@ -70,6 +70,7 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
   <label class="f"><span>店名</span><input id="f_shop" autocomplete="off"></label>
   <label class="f"><span>店名のよみがな</span><input id="f_kana" autocomplete="off"></label>
   <label class="f"><span>都道府県・地域（例：東京・表参道）</span><input id="f_area" autocomplete="off"></label>
+  <label class="f"><span>地域の英語表記（チャート画像用・例：SHIBUYA）</span><input id="f_areaEn" autocomplete="off" autocapitalize="characters"></label>
   <label class="f"><span>住所</span><input id="f_address" autocomplete="off"></label>
   <label class="f"><span>Googleマップのリンク</span><input id="f_map" inputmode="url" autocomplete="off" autocapitalize="off"></label>
   <label class="f"><span>お店のInstagram（任意・QRコードのリンクを貼るだけでOK）</span><input id="f_account" autocomplete="off" autocapitalize="off" inputmode="url" placeholder="https://www.instagram.com/… または @アカウント名"><small id="accOut" style="display:block;margin-top:4px;font-size:13px;color:var(--caramel);font-weight:700"></small></label>
@@ -90,6 +91,8 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 .nav{display:flex;gap:8px;justify-content:flex-end}
 .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
 .stamp{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--caramel)}
+.ph .nochart{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;aspect-ratio:3/4;background:var(--soft);color:var(--sub);font-size:13px;padding:16px}
+.ph button.sv{background:none;border:0;color:var(--caramel);font-size:13px;font-weight:700;padding:6px 0}
 .phshop{font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:auto}
 </style>
 <h2><span class="no">2</span>写真を保存<span class="phshop" id="phShop"></span></h2>
@@ -140,10 +143,11 @@ const LS = {
 $("phShop").textContent = P.shop ? P.shop + " の写真" : "";
 $("stamp").textContent = P.updated ? "写真の最終更新：" + P.updated + (P.note ? "（" + P.note + "）" : "") : "";
 $("cnt").textContent = P.photos.length;
-$("rail").innerHTML = P.photos.length ? P.photos.map(([f, l], i) =>
+const rail = $("rail");
+rail.innerHTML = P.photos.length ? P.photos.map(([f, l], i) =>
   `<figure class="ph"><img src="ig/img/${esc(f)}?v=${VER}" alt="${esc(l)}" loading="${i < 3 ? 'eager' : 'lazy'}"><figcaption><span><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(l)}</span><a href="ig/img/${esc(f)}?v=${VER}" target="_blank" rel="noopener">開く</a></figcaption></figure>`).join('')
   : '<p class="hint">まだ写真がありません。</p>';
-const rail = $("rail");
+rail.insertAdjacentHTML("beforeend", `<figure class="ph" id="chartFig"><div class="nochart" id="chartNo">商品の名前・甘さ・キャラメル感を入力すると、ここに味わいチャートの画像ができます</div><img id="chartImg" alt="味わいチャート" hidden><figcaption><span><span class="n" id="chartN"></span>味わいチャート</span><button type="button" class="sv" id="saveChart" hidden>保存</button></figcaption></figure>`);
 const step = d => { const w = rail.querySelector('.ph')?.getBoundingClientRect().width || 200; rail.scrollBy({ left: d * (w + 10), behavior: 'smooth' }); };
 $("prev").addEventListener("click", () => step(-1));
 $("next").addEventListener("click", () => step(1));
@@ -159,6 +163,7 @@ sb.addEventListener("click", async () => {
       const b = await r.blob();
       files.push(new File([b], f, { type: b.type || "image/jpeg" }));
     }
+    if (chartWithPhotos()) files.push(await chartFile());
     if (navigator.canShare && navigator.canShare({ files })) await navigator.share({ files });
     else alert("このブラウザではまとめて保存できません。1枚ずつ長押しで保存してください。");
   } catch (e) { if (e && e.name !== "AbortError") alert("保存できませんでした。1枚ずつ長押しで保存してください。"); }
@@ -184,7 +189,7 @@ const D = () => drafts.find(d => d.id === cur);
 const persist = () => { LS.set(DK, drafts); LS.set(CK, cur); };
 persist();
 
-const FIELDS = ["shop", "kana", "area", "address", "map", "account", "tags"];
+const FIELDS = ["shop", "kana", "area", "areaEn", "address", "map", "account", "tags"];
 const TYPES = [["drink", "drink"], ["sweets", "sweets"], ["food", "food"], ["other", "その他"]];
 /* 分類（サイトの絞り込みに使う種類）：サイトの shops.js にある分類＋ここで追加した分類 */
 const KK = "noclock_ig_kinds";
@@ -269,6 +274,174 @@ function forClaude(d) {
   return L.join("\n");
 }
 
+/* ---------- 味わいチャートの画像（サイトのチャート画像と同じ描き方） ---------- */
+const CH = (() => {
+  const W = 1080, H = 1440, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  const SITE = "gomekk.github.io/Caramel_info";
+  const SERIF = '"Noto Serif JP", "Hiragino Mincho ProN", serif';
+  const SANS = 'Montserrat, "Helvetica Neue", sans-serif';
+  const CX0 = 200, CY0 = 410, CS = 680;
+  const X = v => CX0 + v / 10 * CS;
+  const Y = v => CY0 + CS - v / 10 * CS;
+  function spaced(text, x, y, spacing, align) {
+    const chars = [...text];
+    const widths = chars.map(c => g.measureText(c).width);
+    const total = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+    let cx = align === "center" ? x - total / 2 : align === "right" ? x - total : x;
+    const prev = g.textAlign; g.textAlign = "left";
+    chars.forEach((c, i) => { g.fillText(c, cx, y); cx += widths[i] + spacing; });
+    g.textAlign = prev;
+  }
+  function roundRect(x, y, w, h, r) {
+    g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  function axisLabel(text, x, y, fill, color, vertical, border) {
+    g.font = `500 30px ${SERIF}`;
+    if (vertical) {
+      const h = text.length * 36 + 24, w = 58;
+      roundRect(x - w / 2, y - h / 2, w, h, 4); g.fillStyle = fill; g.fill();
+      if (border) { g.strokeStyle = border; g.lineWidth = 2; g.stroke(); }
+      g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle";
+      [...text].forEach((c, i) => g.fillText(c, x, y - h / 2 + 30 + i * 36));
+    } else {
+      const w = text.length * 32 + 44, h = 54;
+      roundRect(x - w / 2, y - h / 2, w, h, 4); g.fillStyle = fill; g.fill();
+      if (border) { g.strokeStyle = border; g.lineWidth = 2; g.stroke(); }
+      g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle";
+      spaced(text, x, y + 1, 4, "center");
+    }
+  }
+  function mark(type, x, y, scale = 1) {
+    g.save();
+    if (type === "sweets") {
+      const s = 30 * scale; roundRect(x - s / 2, y - s / 2, s, s, 4); g.fillStyle = "#b8742a"; g.fill();
+      g.lineWidth = 3; g.strokeStyle = "#fff"; g.stroke();
+    } else {
+      g.beginPath(); g.arc(x, y, 17 * scale, 0, Math.PI * 2); g.fillStyle = "#7a4a1c"; g.fill();
+      g.lineWidth = 3; g.strokeStyle = "#fff"; g.stroke();
+    }
+    g.restore();
+  }
+  function draw(s) {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = "#f7f1e8"; g.fillRect(0, 0, W, H);
+    g.textBaseline = "alphabetic";
+    g.fillStyle = "#b8742a"; g.font = `600 26px ${SANS}`;
+    spaced("TASTE CHART", W / 2, 118, 9, "center");
+    g.fillStyle = "#3b2a1c"; g.textAlign = "center";
+    let tf = 64; g.font = `600 ${tf}px ${SERIF}`;
+    while (g.measureText(s.name).width > W - 120 && tf > 34) { tf -= 2; g.font = `600 ${tf}px ${SERIF}`; }
+    g.fillText(s.name, W / 2, 205);
+    const ar = s.area || "", en = (s.areaEn || "").toUpperCase();
+    g.font = `400 28px ${SERIF}`; const w1 = g.measureText(ar).width;
+    g.font = `600 18px ${SANS}`; const w2 = en ? [...en].reduce((a, c) => a + g.measureText(c).width, 0) + 5 * (en.length - 1) : 0;
+    const gap = en ? 16 : 0, sx = W / 2 - (w1 + gap + w2) / 2;
+    g.textAlign = "left"; g.fillStyle = "#8a7766"; g.font = `400 28px ${SERIF}`; g.fillText(ar, sx, 258);
+    if (en) { g.fillStyle = "#b8742a"; g.font = `600 18px ${SANS}`; spaced(en, sx + w1 + gap, 256, 5, "left"); }
+    g.textAlign = "center";
+    roundRect(110, 312, 860, 880, 10); g.fillStyle = "#fffaf3"; g.fill(); g.strokeStyle = "#e6d9c7"; g.lineWidth = 2; g.stroke();
+    g.strokeStyle = "#ece2d3"; g.lineWidth = 1.5;
+    for (let v = 0; v <= 10; v++) {
+      g.beginPath(); g.moveTo(X(v), CY0); g.lineTo(X(v), CY0 + CS); g.stroke();
+      g.beginPath(); g.moveTo(CX0, Y(v)); g.lineTo(CX0 + CS, Y(v)); g.stroke();
+    }
+    g.strokeStyle = "#b9a58f"; g.fillStyle = "#b9a58f"; g.lineWidth = 3.5;
+    const arrow = (x, y, dx, dy) => { g.beginPath(); g.moveTo(x, y); g.lineTo(x - dx * 18 - dy * 10, y - dy * 18 - dx * 10); g.lineTo(x - dx * 18 + dy * 10, y - dy * 18 + dx * 10); g.closePath(); g.fill(); };
+    g.beginPath(); g.moveTo(X(5), CY0 + 2); g.lineTo(X(5), CY0 + CS - 2); g.stroke();
+    g.beginPath(); g.moveTo(CX0 + 2, Y(5)); g.lineTo(CX0 + CS - 2, Y(5)); g.stroke();
+    arrow(X(5), CY0 - 2, 0, -1); arrow(X(5), CY0 + CS + 2, 0, 1); arrow(CX0 - 2, Y(5), -1, 0); arrow(CX0 + CS + 2, Y(5), 1, 0);
+    axisLabel("しっかり", W / 2, 360, "#9c4f1c", "#fff");
+    axisLabel("ほんのり", W / 2, 1145, "#f1e4cd", "#7a4a1c", false, "#d8c2a0");
+    axisLabel("ほろ苦い", 154, Y(5), "#4a2810", "#fff", true);
+    axisLabel("甘い", 926, Y(5), "#e3a94f", "#3b2a1c", true);
+    const pts = s.items.map(it => ({ it, x: X(5 + it.sweet), y: Y(it.caramel) }));
+    pts.forEach(p => mark(p.it.type, p.x, p.y));
+    const boxes = [];
+    const L0 = CX0 - 40, L1 = CX0 + CS + 40;
+    pts.forEach(({ it, x, y }) => {
+      const name = it.name, bh = 37;
+      let tw = 0, best = null, fs = 27;
+      for (fs of [27, 24, 21]) {
+        g.font = `600 ${fs}px ${SERIF}`; tw = g.measureText(name).width;
+        const hit = (x0, y0) => {
+          const x1 = x0 + tw + 12, y1 = y0 + bh;
+          if (x0 < L0 || x1 > L1) return true;
+          if (boxes.some(b => x0 < b.x1 + 4 && x1 > b.x0 - 4 && y0 < b.y1 + 4 && y1 > b.y0 - 4)) return true;
+          return pts.some(q => q.x > x0 - 16 && q.x < x1 + 16 && q.y > y0 - 16 && q.y < y1 + 16);
+        };
+        const sides = x < W / 2 ? [1, -1] : [-1, 1];
+        outer: for (const dy of [0, -46, 46, -92, 92, -138, 138]) {
+          for (const sd of sides) {
+            const x0 = sd > 0 ? x + 22 : x - 30 - tw, y0 = y + 11 - 28 + dy;
+            if (!hit(x0, y0)) { best = { x0, y0, sd, dy }; break outer; }
+          }
+          if (dy) {
+            const x0 = Math.min(Math.max(x - tw / 2 - 6, L0), L1 - tw - 12), y0 = y + 11 - 28 + dy;
+            if (!hit(x0, y0)) { best = { x0, y0, sd: 0, dy }; break outer; }
+          }
+        }
+        if (best) break;
+      }
+      if (!best) best = { x0: x + 22, y0: y - 17, sd: 1, dy: 0 };
+      boxes.push({ x0: best.x0, y0: best.y0, x1: best.x0 + tw + 12, y1: best.y0 + bh });
+      const ly = best.y0 + 28, right = best.sd > 0, mid = best.sd === 0;
+      if (best.dy) {
+        g.strokeStyle = "#cdb89e"; g.lineWidth = 2;
+        const ex = mid ? Math.min(Math.max(x, best.x0 + 6), best.x0 + tw + 6) : (right ? best.x0 : best.x0 + tw + 12);
+        const ey = mid ? (best.dy < 0 ? best.y0 + bh : best.y0) : ly - 9;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke();
+        mark(it.type, x, y);
+      }
+      g.fillStyle = "rgba(255,250,243,.85)";
+      roundRect(best.x0, best.y0, tw + 12, bh, 6); g.fill();
+      g.fillStyle = "#3b2a1c"; g.font = `600 ${fs}px ${SERIF}`; g.textAlign = right || mid ? "left" : "right";
+      g.fillText(name, right || mid ? best.x0 + 6 : best.x0 + tw + 6, ly);
+    });
+    g.textAlign = "left"; g.font = `400 26px ${SERIF}`; g.fillStyle = "#8a7766";
+    [["drink", 410], ["sweets", 590]].forEach(([t, x]) => { mark(t, x, 1240, .8); g.fillStyle = "#8a7766"; g.fillText(t, x + 26, 1249); });
+    g.fillStyle = "#7a4a1c"; g.font = `600 24px ${SANS}`;
+    spaced("CARAMEL Info", W / 2, 1338, 8, "center");
+    g.fillStyle = "#8a7766"; g.font = `500 22px ${SANS}`; g.textAlign = "center";
+    g.fillText(SITE, W / 2, 1378);
+  }
+  return { cv, draw };
+})();
+const num = v => { const t = String(v ?? "").replace(/[０-９．]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).trim(); return t === "" || isNaN(+t) ? null : +t; };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const enOf = d => (d.areaEn || "").trim() || ((window.SHOPS || []).find(s => s.area === d.area && s.areaEn) || {}).areaEn || (d.src === P.id ? P.areaEn || "" : "");
+function chartData(d) {
+  const items = d.items.filter(it => it.name && num(it.caramel) != null && (it.sdir === "zero" || num(it.sval) != null)).map(it => ({
+    name: it.name, type: it.type === "sweets" ? "sweets" : "drink",
+    sweet: it.sdir === "zero" ? 0 : clamp(num(it.sval), 0, 5) * (it.sdir === "bitter" ? -1 : 1),
+    caramel: clamp(num(it.caramel), 0, 10) }));
+  return items.length ? { name: d.shop || "店名", area: d.area || "", areaEn: enOf(d), items } : null;
+}
+const chartNo = P.photos.length + 1;
+const chartWithPhotos = () => chartReady && (D().src === P.id || (P.shop && D().shop === P.shop));
+const chartName = () => String(chartNo).padStart(2, "0") + "_chart.jpg";
+const chartFile = () => new Promise(r => CH.cv.toBlob(b => r(new File([b], chartName(), { type: "image/jpeg" })), "image/jpeg", .95));
+let chartReady = false, chartUrl = "", chartTmr, fontsOk = false;
+async function drawChart() {
+  if (!fontsOk) { try { await Promise.race([Promise.all([document.fonts.load(`600 64px "Noto Serif JP"`, "あ"), document.fonts.load(`400 28px "Noto Serif JP"`, "あ"), document.fonts.load(`600 26px Montserrat`, "A"), document.fonts.load(`500 22px Montserrat`, "A")]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {} fontsOk = true; }
+  const data = chartData(D());
+  chartReady = !!data;
+  $("chartN").textContent = String(chartNo).padStart(2, "0");
+  $("chartNo").hidden = chartReady; $("chartImg").hidden = !chartReady; $("saveChart").hidden = !chartReady;
+  $("cnt").textContent = P.photos.length + (chartWithPhotos() ? 1 : 0);
+  if (!data) return;
+  CH.draw(data);
+  CH.cv.toBlob(b => { if (chartUrl) URL.revokeObjectURL(chartUrl); chartUrl = URL.createObjectURL(b); $("chartImg").src = chartUrl; }, "image/jpeg", .95);
+}
+$("saveChart").addEventListener("click", async () => {
+  try {
+    const f = await chartFile();
+    if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] });
+    else alert("このブラウザでは保存できません。画像を長押しして保存してください。");
+  } catch (e) { if (e && e.name !== "AbortError") alert("保存できませんでした。画像を長押しして保存してください。"); }
+});
+
 let tmr;
 function update(save) {
   const d = D();
@@ -277,6 +450,8 @@ function update(save) {
   const a = acctOf(d.account); $("accOut").textContent = d.account ? (a ? "→ キャプションには @" + a : "→ アカウント名が読み取れません") : "";
   $("title").textContent = d.shop || "IG投稿キット";
   $("subtitle").textContent = d.area || "";
+  $("f_areaEn").placeholder = enOf(d) ? "空欄なら " + enOf(d) : "例：SHIBUYA";
+  clearTimeout(chartTmr); chartTmr = setTimeout(drawChart, 250);
   if (save) {
     d.updated = Date.now();
     clearTimeout(tmr);
