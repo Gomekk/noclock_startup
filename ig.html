@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Noto+Serif+JP:wght@400;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f2ea;--card:#fffdf9;--ink:#22150c;--sub:#7d6a5b;--line:#e9dccb;--soft:#f1e6d6;--caramel:#c8782e}
 @media (prefers-color-scheme:dark){:root{--bg:#15100c;--card:#1f1712;--ink:#f4e9dc;--sub:#b8a493;--line:#35281f;--soft:#2a2019}}
@@ -63,14 +63,39 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 .drow{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
 .saved{font-size:12px;color:var(--sub);text-align:right;margin:6px 2px 0;min-height:18px}
 </style>
-<h2><span class="no">1</span>お店の情報を入力</h2>
-<p class="hint">下書きは何件でも保存できます。入力すると自動で保存されます（このスマホの中に保存）。</p>
-<div class="drafts" id="drafts"></div>
+<style>
+.dlist{display:flex;flex-direction:column;gap:8px;margin:0 0 8px}
+.dcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px;min-height:72px}
+.dcard.on{border-color:var(--caramel);box-shadow:0 0 0 1px var(--caramel) inset}
+.dcard .th{flex:none;width:54px;height:72px;border-radius:8px;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;color:var(--sub);font-size:11px}
+.dcard .tx{flex:1;min-width:0}
+.dcard .nm{display:block;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard .mt{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard .st{flex:none;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--sub)}
+.dcard .st.done{background:#3f7a4a;color:#fff}
+.dcard.posted{opacity:.62}
+.dadd{width:100%;border:1px dashed var(--caramel);background:none;color:var(--caramel);border-radius:14px;min-height:48px;font-weight:700;font-size:14px}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 0;padding-top:18px;border-top:2px solid var(--line);scroll-margin-top:12px}
+.dhead .t{font-family:"Shippori Mincho",serif;font-size:22px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.posted-tg{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--sub);min-height:44px}
+.posted-tg input{width:20px;height:20px;accent-color:#3f7a4a}
+.ph{position:relative}
+.ph .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:17px;line-height:1}
+.ph .mv{background:none;border:0;color:var(--sub);font-size:13px;font-weight:700;padding:6px 0}
+.addph{display:flex;align-items:center;justify-content:center;flex:0 0 40%;max-width:180px;aspect-ratio:3/4;border:1px dashed var(--caramel);border-radius:14px;color:var(--caramel);font-weight:700;font-size:14px;scroll-snap-align:start;background:none}
+</style>
+<h2>下書き</h2>
+<p class="hint">お店ごとに、文章と写真を1つの下書きにまとめています。タップすると下に開きます（このスマホの中に保存）。</p>
+<div class="dlist" id="drafts"></div>
+<button class="dadd" id="newDraft" type="button">＋ 新しい下書き</button>
+
+<div class="dhead" id="dHead"><span class="t" id="dTitle">無題の下書き</span><label class="posted-tg"><input type="checkbox" id="f_posted">投稿済み</label></div>
+<h2 style="margin-top:8px"><span class="no">1</span>お店の情報を入力</h2>
+<p class="hint">入力すると自動で保存されます。</p>
 <div class="card">
   <label class="f"><span>店名</span><input id="f_shop" autocomplete="off"></label>
   <label class="f"><span>店名のよみがな</span><input id="f_kana" autocomplete="off"></label>
   <label class="f"><span>都道府県・地域（例：東京・表参道）</span><input id="f_area" autocomplete="off"></label>
-  <label class="f"><span>地域の英語表記（チャート画像用・例：SHIBUYA）</span><input id="f_areaEn" autocomplete="off" autocapitalize="characters"></label>
   <label class="f"><span>住所</span><input id="f_address" autocomplete="off"></label>
   <label class="f"><span>Googleマップのリンク</span><input id="f_map" inputmode="url" autocomplete="off" autocapitalize="off"></label>
   <label class="f"><span>お店のInstagram（任意・QRコードのリンクを貼るだけでOK）</span><input id="f_account" autocomplete="off" autocapitalize="off" inputmode="url" placeholder="https://www.instagram.com/… または @アカウント名"><small id="accOut" style="display:block;margin-top:4px;font-size:13px;color:var(--caramel);font-weight:700"></small></label>
@@ -90,17 +115,13 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 .ph a{color:var(--sub);font-size:13px;font-weight:700;padding:6px 0}
 .nav{display:flex;gap:8px;justify-content:flex-end}
 .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
-.stamp{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--caramel)}
-.ph .nochart{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;aspect-ratio:3/4;background:var(--soft);color:var(--sub);font-size:13px;padding:16px}
-.ph button.sv{background:none;border:0;color:var(--caramel);font-size:13px;font-weight:700;padding:6px 0}
 .phshop{font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:auto}
 </style>
-<h2><span class="no">2</span>写真を保存<span class="phshop" id="phShop"></span></h2>
+<h2><span class="no">2</span>写真</h2>
 <button class="btn" id="saveAll" type="button" style="margin:0 0 10px">写真をまとめて保存（全<span id="cnt">0</span>枚）</button>
-<p class="stamp" id="stamp"></p>
-<p class="stamp" id="coverMsg" style="color:#b0442c"></p>
-<p class="hint">押すと共有メニューが開くので「画像を保存」を選ぶと、元の画質のまま番号順にカメラロールに入ります。1枚ずつなら、写真を長押しして「"写真"に保存」。</p>
+<p class="hint">押すと共有メニューが開くので「画像を保存」を選ぶと、元の画質のまま番号順にカメラロールに入ります。1枚ずつなら、写真を長押しして「"写真"に保存」。この下書き用の写真は「＋ 写真を追加」から足せます。</p>
 <div class="rail" id="rail"></div>
+<input type="file" id="phFile" accept="image/*" multiple hidden>
 <div class="nav"><button type="button" id="prev" aria-label="前の写真">‹</button><button type="button" id="next" aria-label="次の写真">›</button></div>
 
 <style>
@@ -128,11 +149,13 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 
 </main>
 
+<script src="ig/post.js"></script>
 <script src="https://gomekk.github.io/Caramel_info/shops.js"></script>
 <script>
-function start() {
-const P = window.IG_POST || { id: "none", photos: [], checks: [] };
-const VER = encodeURIComponent(P.updated || "");
+{
+// Claude が用意した投稿データ（ig/post.js）。1件（IG_POST）でも複数（IG_POSTS）でもOK
+const POSTS = window.IG_POSTS || (window.IG_POST ? [window.IG_POST] : []);
+const DEFAULT_CHECKS = (POSTS.find(p => p.checks && p.checks.length) || {}).checks || [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS = {
@@ -140,15 +163,27 @@ const LS = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 
+/* ---------- 下書きごとの写真（このスマホの中：IndexedDB に元の画質のまま保存） ---------- */
+const PDB = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    const r = indexedDB.open("noclock_ig", 1);
+    r.onupgradeneeded = () => { const st = r.result.createObjectStore("photos", { keyPath: "id" }); st.createIndex("draft", "draft"); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const run = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction("photos", mode); const req = fn(t.objectStore("photos")); t.oncomplete = () => res(req ? req.result : undefined); t.onerror = () => rej(t.error); }); };
+  return {
+    list: async draft => { try { const r = await run("readonly", st => st.index("draft").getAll(draft)); return (r || []).sort((a, b) => a.order - b.order); } catch (e) { return []; } },
+    put: rec => run("readwrite", st => st.put(rec)),
+    del: id => run("readwrite", st => st.delete(id)),
+  };
+})();
+const postOf = d => d && d.src ? POSTS.find(p => p.id === d.src) : null;
+const srvPhotos = d => (postOf(d)?.photos || []).map(([f, l]) => ({ src: "ig/img/" + f, name: f, label: l || "" }));
+const urls = []; const revoke = () => { while (urls.length) URL.revokeObjectURL(urls.pop()); };
+
 /* ---------- 1 写真 ---------- */
-$("phShop").textContent = P.shop ? P.shop + " の写真" : "";
-$("stamp").textContent = P.updated ? "写真の最終更新：" + P.updated + (P.note ? "（" + P.note + "）" : "") : "";
-$("cnt").textContent = P.photos.length;
 const rail = $("rail");
-rail.innerHTML = P.photos.length ? P.photos.map(([f, l], i) =>
-  `<figure class="ph"><img src="ig/img/${esc(f)}?v=${VER}" alt="${esc(l)}" loading="${i < 3 ? 'eager' : 'lazy'}"><figcaption><span><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(l)}</span><a href="ig/img/${esc(f)}?v=${VER}" target="_blank" rel="noopener">開く</a></figcaption></figure>`).join('')
-  : '<p class="hint">まだ写真がありません。</p>';
-rail.insertAdjacentHTML("beforeend", `<figure class="ph" id="chartFig"><div class="nochart" id="chartNo">商品の名前・甘さ・キャラメル感を入力すると、ここに味わいチャートの画像ができます</div><img id="chartImg" alt="味わいチャート" hidden><figcaption><span><span class="n" id="chartN"></span>味わいチャート</span><button type="button" class="sv" id="saveChart" hidden>保存</button></figcaption></figure>`);
 const step = d => { const w = rail.querySelector('.ph')?.getBoundingClientRect().width || 200; rail.scrollBy({ left: d * (w + 10), behavior: 'smooth' }); };
 $("prev").addEventListener("click", () => step(-1));
 $("next").addEventListener("click", () => step(1));
@@ -158,15 +193,11 @@ sb.addEventListener("click", async () => {
   try {
     sb.textContent = "写真を準備中…";
     const files = [];
-    for (const [f] of P.photos) {
-      const r = await fetch("ig/img/" + f + "?v=" + VER, { cache: "no-store" });
-      if (!r.ok) throw new Error(f);
-      const b = await r.blob();
-      files.push(new File([b], f, { type: b.type || "image/jpeg" }));
-    }
-    if (chartWithPhotos()) {
-      const cf = await coverFile(); if (cf) files[P.cover.index || 0] = cf;
-      files.push(await chartFile());
+    if (!PH.length) { alert("この下書きには写真がありません。"); sb.innerHTML = old; return; }
+    for (const [i, p] of PH.entries()) {
+      let b = p.blob;
+      if (!b) { const r = await fetch(p.src, { cache: "no-store" }); if (!r.ok) throw new Error(p.name); b = await r.blob(); }
+      files.push(new File([b], String(i + 1).padStart(2, "0") + "_" + (p.name || "photo.jpg"), { type: b.type || "image/jpeg" }));
     }
     if (navigator.canShare && navigator.canShare({ files })) await navigator.share({ files });
     else alert("このブラウザではまとめて保存できません。1枚ずつ長押しで保存してください。");
@@ -182,18 +213,22 @@ const blank = () => ({ id: newId(), shop: "", kana: "", area: "", address: "", m
 let drafts = LS.get(DK, []);
 // Claude が新しい投稿データ（ig/post.js）を入れたら、その内容を下書きとして1回だけ追加する
 const gone = LS.get(GK, []);
-if (P.form && !drafts.some(d => d.src === P.id) && !gone.includes(P.id)) {
-  drafts.unshift(Object.assign(blank(), JSON.parse(JSON.stringify(P.form)), { id: newId(), src: P.id }));
-}
+let fresh = null;
+POSTS.forEach(P => {
+  if (P.form && !drafts.some(d => d.src === P.id) && !gone.includes(P.id)) {
+    const n = Object.assign(blank(), JSON.parse(JSON.stringify(P.form)), { id: newId(), src: P.id });
+    drafts.unshift(n); if (!LS.get("noclock_ig_seen_" + P.id, false)) { fresh = n.id; LS.set("noclock_ig_seen_" + P.id, true); }
+  }
+});
 if (!drafts.length) drafts.push(blank());
 let cur = LS.get(CK, drafts[0].id);
-if (P.form && drafts[0].src === P.id && !LS.get("noclock_ig_seen_" + P.id, false)) { cur = drafts[0].id; LS.set("noclock_ig_seen_" + P.id, true); }
+if (fresh) cur = fresh;
 if (!drafts.some(d => d.id === cur)) cur = drafts[0].id;
 const D = () => drafts.find(d => d.id === cur);
 const persist = () => { LS.set(DK, drafts); LS.set(CK, cur); };
 persist();
 
-const FIELDS = ["shop", "kana", "area", "areaEn", "address", "map", "account", "tags"];
+const FIELDS = ["shop", "kana", "area", "address", "map", "account", "tags"];
 const TYPES = [["drink", "drink"], ["sweets", "sweets"], ["food", "food"], ["other", "その他"]];
 /* 分類（サイトの絞り込みに使う種類）：サイトの shops.js にある分類＋ここで追加した分類 */
 const KK = "noclock_ig_kinds";
@@ -209,8 +244,22 @@ function addKind(type, k) { const all = LS.get(KK, {}); all[type] = all[type] ||
 const SDIR = [["sweet", "甘い"], ["bitter", "ほろ苦い"], ["zero", "ちょうど真ん中（±0）"]];
 
 function drawDrafts() {
-  $("drafts").innerHTML = drafts.map(d => `<button type="button" class="chip ${d.id === cur ? 'on' : ''}" data-d="${esc(d.id)}">${esc(d.shop || "無題の下書き")}</button>`).join('')
-    + `<button type="button" class="chip add" data-new="1">＋ 新しい下書き</button>`;
+  const sorted = [...drafts].sort((a, b) => (!!a.posted - !!b.posted) || (b.updated || 0) - (a.updated || 0));
+  $("drafts").innerHTML = sorted.map(d => {
+    const n = d.items.filter(it => it.name).length;
+    return `<button type="button" class="dcard ${d.id === cur ? 'on' : ''} ${d.posted ? 'posted' : ''}" data-d="${esc(d.id)}">
+      <span class="th" data-th="${esc(d.id)}">写真なし</span>
+      <span class="tx"><span class="nm">${esc(d.shop || "無題の下書き")}</span><span class="mt">${esc([d.area, n ? `商品${n}品` : ""].filter(Boolean).join("・") || "まだ入力がありません")}</span><span class="mt" data-pc="${esc(d.id)}"></span></span>
+      <span class="st ${d.posted ? 'done' : ''}">${d.posted ? "投稿済み" : "下書き"}</span></button>`;
+  }).join('');
+  sorted.forEach(async d => {
+    const sp = srvPhotos(d), loc = await PDB.list(d.id), total = sp.length + loc.length;
+    const th = document.querySelector(`[data-th="${CSS.escape(d.id)}"]`), pc = document.querySelector(`[data-pc="${CSS.escape(d.id)}"]`);
+    if (pc) pc.textContent = (total ? `写真${total}枚` : "写真なし") + (d.updated ? "・" + new Date(d.updated).toLocaleDateString("ja-JP", { month: "numeric", day: "numeric" }) + " 更新" : "");
+    if (!th || !total) return;
+    let u = sp[0]?.src; if (!u) { u = URL.createObjectURL(loc[0].blob); urls.push(u); }
+    th.style.backgroundImage = `url("${u}")`; th.textContent = "";
+  });
 }
 function drawItems() {
   const d = D();
@@ -278,220 +327,14 @@ function forClaude(d) {
   return L.join("\n");
 }
 
-/* ---------- 味わいチャートの画像（サイトのチャート画像と同じ描き方） ---------- */
-const CH = (() => {
-  const W = 1080, H = 1440, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const g = cv.getContext("2d");
-  const SITE = "gomekk.github.io/Caramel_info";
-  const SERIF = '"Noto Serif JP", "Hiragino Mincho ProN", serif';
-  const SANS = 'Montserrat, "Helvetica Neue", sans-serif';
-  const CX0 = 200, CY0 = 410, CS = 680;
-  const X = v => CX0 + v / 10 * CS;
-  const Y = v => CY0 + CS - v / 10 * CS;
-  function spaced(text, x, y, spacing, align) {
-    const chars = [...text];
-    const widths = chars.map(c => g.measureText(c).width);
-    const total = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
-    let cx = align === "center" ? x - total / 2 : align === "right" ? x - total : x;
-    const prev = g.textAlign; g.textAlign = "left";
-    chars.forEach((c, i) => { g.fillText(c, cx, y); cx += widths[i] + spacing; });
-    g.textAlign = prev;
-  }
-  function roundRect(x, y, w, h, r) {
-    g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
-    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
-  }
-  function axisLabel(text, x, y, fill, color, vertical, border) {
-    g.font = `500 30px ${SERIF}`;
-    if (vertical) {
-      const h = text.length * 36 + 24, w = 58;
-      roundRect(x - w / 2, y - h / 2, w, h, 4); g.fillStyle = fill; g.fill();
-      if (border) { g.strokeStyle = border; g.lineWidth = 2; g.stroke(); }
-      g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle";
-      [...text].forEach((c, i) => g.fillText(c, x, y - h / 2 + 30 + i * 36));
-    } else {
-      const w = text.length * 32 + 44, h = 54;
-      roundRect(x - w / 2, y - h / 2, w, h, 4); g.fillStyle = fill; g.fill();
-      if (border) { g.strokeStyle = border; g.lineWidth = 2; g.stroke(); }
-      g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle";
-      spaced(text, x, y + 1, 4, "center");
-    }
-  }
-  function mark(type, x, y, scale = 1) {
-    g.save();
-    if (type === "sweets") {
-      const s = 30 * scale; roundRect(x - s / 2, y - s / 2, s, s, 4); g.fillStyle = "#b8742a"; g.fill();
-      g.lineWidth = 3; g.strokeStyle = "#fff"; g.stroke();
-    } else {
-      g.beginPath(); g.arc(x, y, 17 * scale, 0, Math.PI * 2); g.fillStyle = "#7a4a1c"; g.fill();
-      g.lineWidth = 3; g.strokeStyle = "#fff"; g.stroke();
-    }
-    g.restore();
-  }
-  function draw(s) {
-    g.clearRect(0, 0, W, H);
-    g.fillStyle = "#f7f1e8"; g.fillRect(0, 0, W, H);
-    g.textBaseline = "alphabetic";
-    g.fillStyle = "#b8742a"; g.font = `600 26px ${SANS}`;
-    spaced("TASTE CHART", W / 2, 118, 9, "center");
-    g.fillStyle = "#3b2a1c"; g.textAlign = "center";
-    let tf = 64; g.font = `600 ${tf}px ${SERIF}`;
-    while (g.measureText(s.name).width > W - 120 && tf > 34) { tf -= 2; g.font = `600 ${tf}px ${SERIF}`; }
-    g.fillText(s.name, W / 2, 205);
-    const ar = s.area || "", en = (s.areaEn || "").toUpperCase();
-    g.font = `400 28px ${SERIF}`; const w1 = g.measureText(ar).width;
-    g.font = `600 18px ${SANS}`; const w2 = en ? [...en].reduce((a, c) => a + g.measureText(c).width, 0) + 5 * (en.length - 1) : 0;
-    const gap = en ? 16 : 0, sx = W / 2 - (w1 + gap + w2) / 2;
-    g.textAlign = "left"; g.fillStyle = "#8a7766"; g.font = `400 28px ${SERIF}`; g.fillText(ar, sx, 258);
-    if (en) { g.fillStyle = "#b8742a"; g.font = `600 18px ${SANS}`; spaced(en, sx + w1 + gap, 256, 5, "left"); }
-    g.textAlign = "center";
-    roundRect(110, 312, 860, 880, 10); g.fillStyle = "#fffaf3"; g.fill(); g.strokeStyle = "#e6d9c7"; g.lineWidth = 2; g.stroke();
-    g.strokeStyle = "#ece2d3"; g.lineWidth = 1.5;
-    for (let v = 0; v <= 10; v++) {
-      g.beginPath(); g.moveTo(X(v), CY0); g.lineTo(X(v), CY0 + CS); g.stroke();
-      g.beginPath(); g.moveTo(CX0, Y(v)); g.lineTo(CX0 + CS, Y(v)); g.stroke();
-    }
-    g.strokeStyle = "#b9a58f"; g.fillStyle = "#b9a58f"; g.lineWidth = 3.5;
-    const arrow = (x, y, dx, dy) => { g.beginPath(); g.moveTo(x, y); g.lineTo(x - dx * 18 - dy * 10, y - dy * 18 - dx * 10); g.lineTo(x - dx * 18 + dy * 10, y - dy * 18 + dx * 10); g.closePath(); g.fill(); };
-    g.beginPath(); g.moveTo(X(5), CY0 + 2); g.lineTo(X(5), CY0 + CS - 2); g.stroke();
-    g.beginPath(); g.moveTo(CX0 + 2, Y(5)); g.lineTo(CX0 + CS - 2, Y(5)); g.stroke();
-    arrow(X(5), CY0 - 2, 0, -1); arrow(X(5), CY0 + CS + 2, 0, 1); arrow(CX0 - 2, Y(5), -1, 0); arrow(CX0 + CS + 2, Y(5), 1, 0);
-    axisLabel("しっかり", W / 2, 360, "#9c4f1c", "#fff");
-    axisLabel("ほんのり", W / 2, 1145, "#f1e4cd", "#7a4a1c", false, "#d8c2a0");
-    axisLabel("ほろ苦い", 154, Y(5), "#4a2810", "#fff", true);
-    axisLabel("甘い", 926, Y(5), "#e3a94f", "#3b2a1c", true);
-    const pts = s.items.map(it => ({ it, x: X(5 + it.sweet), y: Y(it.caramel) }));
-    pts.forEach(p => mark(p.it.type, p.x, p.y));
-    const boxes = [];
-    const L0 = CX0 - 40, L1 = CX0 + CS + 40;
-    pts.forEach(({ it, x, y }) => {
-      const name = it.name, bh = 37;
-      let tw = 0, best = null, fs = 27;
-      for (fs of [27, 24, 21]) {
-        g.font = `600 ${fs}px ${SERIF}`; tw = g.measureText(name).width;
-        const hit = (x0, y0) => {
-          const x1 = x0 + tw + 12, y1 = y0 + bh;
-          if (x0 < L0 || x1 > L1) return true;
-          if (boxes.some(b => x0 < b.x1 + 4 && x1 > b.x0 - 4 && y0 < b.y1 + 4 && y1 > b.y0 - 4)) return true;
-          return pts.some(q => q.x > x0 - 16 && q.x < x1 + 16 && q.y > y0 - 16 && q.y < y1 + 16);
-        };
-        const sides = x < W / 2 ? [1, -1] : [-1, 1];
-        outer: for (const dy of [0, -46, 46, -92, 92, -138, 138]) {
-          for (const sd of sides) {
-            const x0 = sd > 0 ? x + 22 : x - 30 - tw, y0 = y + 11 - 28 + dy;
-            if (!hit(x0, y0)) { best = { x0, y0, sd, dy }; break outer; }
-          }
-          if (dy) {
-            const x0 = Math.min(Math.max(x - tw / 2 - 6, L0), L1 - tw - 12), y0 = y + 11 - 28 + dy;
-            if (!hit(x0, y0)) { best = { x0, y0, sd: 0, dy }; break outer; }
-          }
-        }
-        if (best) break;
-      }
-      if (!best) best = { x0: x + 22, y0: y - 17, sd: 1, dy: 0 };
-      boxes.push({ x0: best.x0, y0: best.y0, x1: best.x0 + tw + 12, y1: best.y0 + bh });
-      const ly = best.y0 + 28, right = best.sd > 0, mid = best.sd === 0;
-      if (best.dy) {
-        g.strokeStyle = "#cdb89e"; g.lineWidth = 2;
-        const ex = mid ? Math.min(Math.max(x, best.x0 + 6), best.x0 + tw + 6) : (right ? best.x0 : best.x0 + tw + 12);
-        const ey = mid ? (best.dy < 0 ? best.y0 + bh : best.y0) : ly - 9;
-        g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke();
-        mark(it.type, x, y);
-      }
-      g.fillStyle = "rgba(255,250,243,.85)";
-      roundRect(best.x0, best.y0, tw + 12, bh, 6); g.fill();
-      g.fillStyle = "#3b2a1c"; g.font = `600 ${fs}px ${SERIF}`; g.textAlign = right || mid ? "left" : "right";
-      g.fillText(name, right || mid ? best.x0 + 6 : best.x0 + tw + 6, ly);
-    });
-    g.textAlign = "left"; g.font = `400 26px ${SERIF}`; g.fillStyle = "#8a7766";
-    [["drink", 410], ["sweets", 590]].forEach(([t, x]) => { mark(t, x, 1240, .8); g.fillStyle = "#8a7766"; g.fillText(t, x + 26, 1249); });
-    g.fillStyle = "#7a4a1c"; g.font = `600 24px ${SANS}`;
-    spaced("CARAMEL Info", W / 2, 1338, 8, "center");
-    g.fillStyle = "#8a7766"; g.font = `500 22px ${SANS}`; g.textAlign = "center";
-    g.fillText(SITE, W / 2, 1378);
-  }
-  return { cv, draw };
-})();
-const num = v => { const t = String(v ?? "").replace(/[０-９．]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).trim(); return t === "" || isNaN(+t) ? null : +t; };
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const enOf = d => (d.areaEn || "").trim() || ((window.SHOPS || []).find(s => s.area === d.area && s.areaEn) || {}).areaEn || (d.src === P.id ? P.areaEn || "" : "");
-function chartData(d) {
-  const items = d.items.filter(it => it.name && num(it.caramel) != null && (it.sdir === "zero" || num(it.sval) != null)).map(it => ({
-    name: it.name, type: it.type === "sweets" ? "sweets" : "drink",
-    sweet: it.sdir === "zero" ? 0 : clamp(num(it.sval), 0, 5) * (it.sdir === "bitter" ? -1 : 1),
-    caramel: clamp(num(it.caramel), 0, 10) }));
-  return items.length ? { name: d.shop || "店名", area: d.area || "", areaEn: enOf(d), items } : null;
-}
-const chartNo = P.photos.length + 1;
-const normName = v => String(v || "").toLowerCase().replace(/[\s　&＆・.\-－ー_]/g, "");
-// 今の下書きが、キットに入っている写真のお店のものか（店名の書き方の違い・空白は気にしない）
-const isPostDraft = d => d.src === P.id || (P.shop && normName(d.shop) === normName(P.shop));
-const chartWithPhotos = () => chartReady && isPostDraft(D());
-const chartName = () => String(chartNo).padStart(2, "0") + "_chart.jpg";
-const chartFile = () => new Promise(r => CH.cv.toBlob(b => r(new File([b], chartName(), { type: "image/jpeg" })), "image/jpeg", .95));
-let chartReady = false, chartUrl = "", chartTmr, fontsOk = false;
-async function drawChart() {
-  if (!fontsOk) { try { await Promise.race([Promise.all([document.fonts.load(`600 64px "Noto Serif JP"`, "あ"), document.fonts.load(`400 28px "Noto Serif JP"`, "あ"), document.fonts.load(`600 26px Montserrat`, "A"), document.fonts.load(`500 22px Montserrat`, "A")]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {} fontsOk = true; }
-  const data = chartData(D());
-  chartReady = !!data;
-  $("chartN").textContent = String(chartNo).padStart(2, "0");
-  $("chartNo").hidden = chartReady; $("chartImg").hidden = !chartReady; $("saveChart").hidden = !chartReady;
-  $("cnt").textContent = P.photos.length + (chartWithPhotos() ? 1 : 0);
-  try { await drawCover(chartWithPhotos() ? data : null); $("coverMsg").textContent = ""; }
-  catch (e) { $("coverMsg").textContent = "表紙に点を打てませんでした（" + (e && e.message || "読み込みエラー") + "）"; }
-  if (!data) return;
-  CH.draw(data);
-  CH.cv.toBlob(b => { if (chartUrl) URL.revokeObjectURL(chartUrl); chartUrl = URL.createObjectURL(b); $("chartImg").src = chartUrl; }, "image/jpeg", .95);
-}
-/* 表紙の小さいチャートに点を打つ（表紙の写真は点なしで置いてあり、入力した数値から点を足す） */
-const CV2 = document.createElement("canvas"), g2 = CV2.getContext("2d");
-let coverImg = null, coverUrl = "", coverOk = false;
-async function drawCover(data) {
-  const C = P.cover; if (!C) return;
-  const el = $("rail").querySelectorAll(".ph img")[C.index || 0];
-  if (!data) { coverOk = false; if (el) el.src = "ig/img/" + P.photos[C.index || 0][0] + "?v=" + VER; return; }
-  if (!coverImg) {
-    coverImg = await new Promise((ok, ng) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ng; im.src = "ig/img/" + P.photos[C.index || 0][0] + "?v=" + VER + "&c=1"; });
-  }
-  CV2.width = coverImg.naturalWidth; CV2.height = coverImg.naturalHeight;
-  g2.drawImage(coverImg, 0, 0);
-  const S = C.S, off = 10000;
-  data.items.forEach(it => {
-    const px = C.x0 + 12 + (S - 24) * (5 + it.sweet) / 10, py = C.y1 - 12 - (S - 24) * it.caramel / 10;
-    g2.save();   // やわらかい影
-    g2.shadowColor = "rgba(30,22,15,.59)"; g2.shadowBlur = 12; g2.shadowOffsetX = off;
-    g2.beginPath(); g2.ellipse(px - off, py + 2, 16, 16, 0, 0, Math.PI * 2); g2.fillStyle = "#000"; g2.fill();
-    g2.restore();
-    if (it.type === "sweets") {
-      g2.fillStyle = "rgb(250,246,238)"; g2.fillRect(px - 13, py - 13, 27, 27);
-      g2.fillStyle = "rgb(205,140,62)"; g2.fillRect(px - 9, py - 9, 19, 19);
-    } else {
-      g2.beginPath(); g2.arc(px, py, 14.5, 0, Math.PI * 2); g2.fillStyle = "rgb(250,246,238)"; g2.fill();
-      g2.beginPath(); g2.arc(px, py, 10.5, 0, Math.PI * 2); g2.fillStyle = "rgb(205,140,62)"; g2.fill();
-    }
-  });
-  coverOk = true;
-  CV2.toBlob(b => { if (coverUrl) URL.revokeObjectURL(coverUrl); coverUrl = URL.createObjectURL(b); if (el) el.src = coverUrl; }, "image/jpeg", .95);
-}
-const coverFile = () => !coverOk ? Promise.resolve(null) : new Promise(r => CV2.toBlob(b => r(new File([b], P.photos[P.cover.index || 0][0], { type: "image/jpeg" })), "image/jpeg", .95));
-$("saveChart").addEventListener("click", async () => {
-  try {
-    const f = await chartFile();
-    if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] });
-    else alert("このブラウザでは保存できません。画像を長押しして保存してください。");
-  } catch (e) { if (e && e.name !== "AbortError") alert("保存できませんでした。画像を長押しして保存してください。"); }
-});
-
 let tmr;
 function update(save) {
   const d = D();
   $("caption").textContent = caption(d);
   $("f_tags").placeholder = autoTags(d.area);
   const a = acctOf(d.account); $("accOut").textContent = d.account ? (a ? "→ キャプションには @" + a : "→ アカウント名が読み取れません") : "";
-  $("title").textContent = d.shop || "IG投稿キット";
+  $("title").textContent = d.shop || "IG投稿キット"; $("dTitle").textContent = d.shop || "無題の下書き";
   $("subtitle").textContent = d.area || "";
-  $("f_areaEn").placeholder = enOf(d) ? "空欄なら " + enOf(d) : "例：SHIBUYA";
-  clearTimeout(chartTmr); chartTmr = setTimeout(drawChart, 250);
   if (save) {
     d.updated = Date.now();
     clearTimeout(tmr);
@@ -503,15 +346,44 @@ function update(save) {
 const ckey = () => "noclock_ig_chk_" + cur;
 function drawChecks() {
   const st = LS.get(ckey(), {});
-  $("check").innerHTML = (P.checks || []).map(([t, s], i) =>
+  $("check").innerHTML = ((postOf(D()) || {}).checks || DEFAULT_CHECKS).map(([t, s], i) =>
     `<li><label><input type="checkbox" data-i="${i}" ${st[i] ? 'checked' : ''}><span>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</span></label></li>`).join('');
 }
+
+let PH = [];
+async function drawPhotos() {
+  const d = D(); revoke();
+  const loc = await PDB.list(d.id);
+  PH = [...srvPhotos(d), ...loc.map(r => { const u = URL.createObjectURL(r.blob); urls.push(u); return { src: u, name: r.name, label: r.label || "", id: r.id, blob: r.blob }; })];
+  $("cnt").textContent = PH.length;
+  $("rail").innerHTML = PH.map((p, i) => `<figure class="ph"><img src="${esc(p.src)}" alt="${esc(p.label)}" loading="${i < 3 ? 'eager' : 'lazy'}">
+    ${p.id ? `<button type="button" class="x" data-x="${esc(p.id)}" aria-label="この写真を外す">×</button>` : ''}
+    <figcaption><span><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(p.label)}</span>${p.id && i > 0 && PH[i - 1].id ? `<button type="button" class="mv" data-up="${i}">← 前へ</button>` : (p.id ? '' : `<a href="${esc(p.src)}" target="_blank" rel="noopener">開く</a>`)}</figcaption></figure>`).join('')
+    + '<button type="button" class="addph" id="addPh">＋ 写真を追加</button>';
+  drawDrafts();
+}
+$("rail").addEventListener("click", async e => {
+  if (e.target.id === "addPh") { $("phFile").click(); return; }
+  const x = e.target.dataset.x, up = e.target.dataset.up;
+  if (x) { if (!confirm("この写真を下書きから外しますか？")) return; await PDB.del(x); drawPhotos(); return; }
+  if (up != null) {
+    const recs = await PDB.list(D().id), ra = recs.find(r => r.id === PH[+up - 1].id), rb = recs.find(r => r.id === PH[+up].id);
+    const t = ra.order; ra.order = rb.order; rb.order = t; await PDB.put(ra); await PDB.put(rb); drawPhotos();
+  }
+});
+$("phFile").addEventListener("change", async e => {
+  const files = [...e.target.files]; e.target.value = ""; if (!files.length) return;
+  const d = D(), have = await PDB.list(d.id); let o = have.length ? have[have.length - 1].order + 1 : 0;
+  for (const f of files) await PDB.put({ id: newId(), draft: d.id, name: f.name || "photo.jpg", label: "", blob: f, order: o++ });
+  d.updated = Date.now(); persist(); drawPhotos();
+});
 
 function showDraft() {
   const d = D();
   FIELDS.forEach(k => { $("f_" + k).value = d[k] || ""; });
   $("saved").textContent = "";
-  drawItems(); drawDrafts(); drawChecks(); update(false);
+  $("f_posted").checked = !!d.posted;
+  drawItems(); drawChecks(); update(false); drawPhotos();
 }
 
 FIELDS.forEach(k => $("f_" + k).addEventListener("input", e => { D()[k] = e.target.value; update(true); }));
@@ -537,18 +409,25 @@ $("items").addEventListener("click", e => {
 });
 $("addItem").addEventListener("click", () => { D().items.push(blankItem()); drawItems(); update(true); });
 $("drafts").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.new) { const n = blank(); drafts.unshift(n); cur = n.id; persist(); showDraft(); $("f_shop").focus(); return; }
+  const b = e.target.closest("button[data-d]"); if (!b) return;
   cur = b.dataset.d; persist(); showDraft();
+  $("dHead").scrollIntoView({ behavior: "smooth", block: "start" });
 });
-$("dupDraft").addEventListener("click", () => {
+$("newDraft").addEventListener("click", () => { const n = blank(); drafts.unshift(n); cur = n.id; persist(); showDraft(); $("dHead").scrollIntoView({ behavior: "smooth", block: "start" }); });
+$("f_posted").addEventListener("change", e => { D().posted = e.target.checked; D().updated = Date.now(); persist(); drawDrafts(); });
+$("dupDraft").addEventListener("click", async () => {
   const n = JSON.parse(JSON.stringify(D())); n.id = newId(); delete n.src; n.updated = Date.now();
-  n.shop = (n.shop || "無題") + "（コピー）"; drafts.unshift(n); cur = n.id; persist(); showDraft();
+  n.shop = (n.shop || "無題") + "（コピー）"; n.posted = false;
+  let o = 0;
+  for (const p of srvPhotos(D())) { try { const r = await fetch(p.src); if (r.ok) await PDB.put({ id: newId(), draft: n.id, name: p.name, label: p.label, blob: await r.blob(), order: o++ }); } catch (e) {} }
+  for (const r of await PDB.list(D().id)) await PDB.put({ ...r, id: newId(), draft: n.id, order: o++ });
+  drafts.unshift(n); cur = n.id; persist(); showDraft();
 });
-$("delDraft").addEventListener("click", () => {
+$("delDraft").addEventListener("click", async () => {
   const d = D();
   if (!confirm("「" + (d.shop || "無題の下書き") + "」を削除しますか？")) return;
   if (d.src) { const g = LS.get(GK, []); if (!g.includes(d.src)) { g.push(d.src); LS.set(GK, g); } }
+  for (const r of await PDB.list(cur)) await PDB.del(r.id);
   drafts = drafts.filter(x => x.id !== cur);
   if (!drafts.length) drafts.push(blank());
   cur = drafts[0].id; persist(); showDraft();
@@ -568,14 +447,6 @@ $("reset").addEventListener("click", () => { LS.set(ckey(), {}); drawChecks(); }
 
 showDraft();
 }
-// 投稿データは毎回最新を読み込む（スマホに古いデータが残らないように）
-(function () {
-  const sc = document.createElement("script");
-  sc.src = "ig/post.js?t=" + Date.now();
-  sc.onload = start;
-  sc.onerror = start;
-  document.body.appendChild(sc);
-})();
 </script>
 </body>
 </html>
