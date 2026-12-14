@@ -163,7 +163,10 @@ sb.addEventListener("click", async () => {
       const b = await r.blob();
       files.push(new File([b], f, { type: b.type || "image/jpeg" }));
     }
-    if (chartWithPhotos()) files.push(await chartFile());
+    if (chartWithPhotos()) {
+      const cf = await coverFile(); if (cf) files[P.cover.index || 0] = cf;
+      files.push(await chartFile());
+    }
     if (navigator.canShare && navigator.canShare({ files })) await navigator.share({ files });
     else alert("このブラウザではまとめて保存できません。1枚ずつ長押しで保存してください。");
   } catch (e) { if (e && e.name !== "AbortError") alert("保存できませんでした。1枚ずつ長押しで保存してください。"); }
@@ -430,10 +433,43 @@ async function drawChart() {
   $("chartN").textContent = String(chartNo).padStart(2, "0");
   $("chartNo").hidden = chartReady; $("chartImg").hidden = !chartReady; $("saveChart").hidden = !chartReady;
   $("cnt").textContent = P.photos.length + (chartWithPhotos() ? 1 : 0);
+  try { await drawCover(chartWithPhotos() ? data : null); } catch (e) {}
   if (!data) return;
   CH.draw(data);
   CH.cv.toBlob(b => { if (chartUrl) URL.revokeObjectURL(chartUrl); chartUrl = URL.createObjectURL(b); $("chartImg").src = chartUrl; }, "image/jpeg", .95);
 }
+/* 表紙の小さいチャートに点を打つ（表紙の写真は点なしで置いてあり、入力した数値から点を足す） */
+const CV2 = document.createElement("canvas"), g2 = CV2.getContext("2d");
+let coverImg = null, coverUrl = "", coverOk = false;
+async function drawCover(data) {
+  const C = P.cover; if (!C) return;
+  const el = $("rail").querySelectorAll(".ph img")[C.index || 0];
+  if (!data) { coverOk = false; if (el) el.src = "ig/img/" + P.photos[C.index || 0][0] + "?v=" + VER; return; }
+  if (!coverImg) {
+    const r = await fetch("ig/img/" + P.photos[C.index || 0][0] + "?v=" + VER, { cache: "no-store" });
+    coverImg = await createImageBitmap(await r.blob());
+  }
+  CV2.width = coverImg.width; CV2.height = coverImg.height;
+  g2.drawImage(coverImg, 0, 0);
+  const S = C.S, off = 10000;
+  data.items.forEach(it => {
+    const px = C.x0 + 12 + (S - 24) * (5 + it.sweet) / 10, py = C.y1 - 12 - (S - 24) * it.caramel / 10;
+    g2.save();   // やわらかい影
+    g2.shadowColor = "rgba(30,22,15,.59)"; g2.shadowBlur = 12; g2.shadowOffsetX = off;
+    g2.beginPath(); g2.ellipse(px - off, py + 2, 16, 16, 0, 0, Math.PI * 2); g2.fillStyle = "#000"; g2.fill();
+    g2.restore();
+    if (it.type === "sweets") {
+      g2.fillStyle = "rgb(250,246,238)"; g2.fillRect(px - 13, py - 13, 27, 27);
+      g2.fillStyle = "rgb(205,140,62)"; g2.fillRect(px - 9, py - 9, 19, 19);
+    } else {
+      g2.beginPath(); g2.arc(px, py, 14.5, 0, Math.PI * 2); g2.fillStyle = "rgb(250,246,238)"; g2.fill();
+      g2.beginPath(); g2.arc(px, py, 10.5, 0, Math.PI * 2); g2.fillStyle = "rgb(205,140,62)"; g2.fill();
+    }
+  });
+  coverOk = true;
+  CV2.toBlob(b => { if (coverUrl) URL.revokeObjectURL(coverUrl); coverUrl = URL.createObjectURL(b); if (el) el.src = coverUrl; }, "image/jpeg", .95);
+}
+const coverFile = () => !coverOk ? Promise.resolve(null) : new Promise(r => CV2.toBlob(b => r(new File([b], P.photos[P.cover.index || 0][0], { type: "image/jpeg" })), "image/jpeg", .95));
 $("saveChart").addEventListener("click", async () => {
   try {
     const f = await chartFile();
