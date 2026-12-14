@@ -89,12 +89,10 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 .ph a{color:var(--sub);font-size:13px;font-weight:700;padding:6px 0}
 .nav{display:flex;gap:8px;justify-content:flex-end}
 .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
-.stamp{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--caramel)}
 .phshop{font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:auto}
 </style>
 <h2><span class="no">2</span>写真を保存<span class="phshop" id="phShop"></span></h2>
 <button class="btn" id="saveAll" type="button" style="margin:0 0 10px">写真をまとめて保存（全<span id="cnt">0</span>枚）</button>
-<p class="stamp" id="stamp"></p>
 <p class="hint">押すと共有メニューが開くので「画像を保存」を選ぶと、元の画質のまま番号順にカメラロールに入ります。1枚ずつなら、写真を長押しして「"写真"に保存」。</p>
 <div class="rail" id="rail"></div>
 <div class="nav"><button type="button" id="prev" aria-label="前の写真">‹</button><button type="button" id="next" aria-label="次の写真">›</button></div>
@@ -124,10 +122,11 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 
 </main>
 
+<script src="ig/post.js"></script>
+<script src="https://gomekk.github.io/Caramel_info/shops.js"></script>
 <script>
-function start() {
+{
 const P = window.IG_POST || { id: "none", photos: [], checks: [] };
-const VER = encodeURIComponent(P.updated || "");
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS = {
@@ -137,10 +136,9 @@ const LS = {
 
 /* ---------- 1 写真 ---------- */
 $("phShop").textContent = P.shop ? P.shop + " の写真" : "";
-$("stamp").textContent = P.updated ? "写真の最終更新：" + P.updated + (P.note ? "（" + P.note + "）" : "") : "";
 $("cnt").textContent = P.photos.length;
 $("rail").innerHTML = P.photos.length ? P.photos.map(([f, l], i) =>
-  `<figure class="ph"><img src="ig/img/${esc(f)}?v=${VER}" alt="${esc(l)}" loading="${i < 3 ? 'eager' : 'lazy'}"><figcaption><span><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(l)}</span><a href="ig/img/${esc(f)}?v=${VER}" target="_blank" rel="noopener">開く</a></figcaption></figure>`).join('')
+  `<figure class="ph"><img src="ig/img/${esc(f)}" alt="${esc(l)}" loading="${i < 3 ? 'eager' : 'lazy'}"><figcaption><span><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(l)}</span><a href="ig/img/${esc(f)}" target="_blank" rel="noopener">開く</a></figcaption></figure>`).join('')
   : '<p class="hint">まだ写真がありません。</p>';
 const rail = $("rail");
 const step = d => { const w = rail.querySelector('.ph')?.getBoundingClientRect().width || 200; rail.scrollBy({ left: d * (w + 10), behavior: 'smooth' }); };
@@ -153,7 +151,7 @@ sb.addEventListener("click", async () => {
     sb.textContent = "写真を準備中…";
     const files = [];
     for (const [f] of P.photos) {
-      const r = await fetch("ig/img/" + f + "?v=" + VER, { cache: "no-store" });
+      const r = await fetch("ig/img/" + f, { cache: "no-store" });
       if (!r.ok) throw new Error(f);
       const b = await r.blob();
       files.push(new File([b], f, { type: b.type || "image/jpeg" }));
@@ -167,7 +165,7 @@ sb.addEventListener("click", async () => {
 /* ---------- 2 下書き ---------- */
 const DK = "noclock_ig_drafts", CK = "noclock_ig_current", GK = "noclock_ig_deleted";
 const newId = () => "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-const blankItem = () => ({ type: "drink", name: "", price: "", sdir: "sweet", sval: "", caramel: "", note: "", short: "" });
+const blankItem = () => ({ type: "drink", kind: "", name: "", price: "", sdir: "sweet", sval: "", caramel: "", note: "", short: "" });
 const blank = () => ({ id: newId(), shop: "", kana: "", area: "", address: "", map: "", account: "", tags: "", items: [blankItem()], updated: Date.now() });
 let drafts = LS.get(DK, []);
 // Claude が新しい投稿データ（ig/post.js）を入れたら、その内容を下書きとして1回だけ追加する
@@ -185,6 +183,17 @@ persist();
 
 const FIELDS = ["shop", "kana", "area", "address", "map", "account", "tags"];
 const TYPES = [["drink", "drink"], ["sweets", "sweets"], ["food", "food"], ["other", "その他"]];
+/* 分類（サイトの絞り込みに使う種類）：サイトの shops.js にある分類＋ここで追加した分類 */
+const KK = "noclock_ig_kinds";
+const BASE_KINDS = { drink: ["ラテ", "マキアート", "ミルク", "カプチーノ", "ティー"], sweets: ["プリン", "テリーヌ", "フレンチトースト", "ソフトクリーム", "クレープ", "アイス"] };
+function kindsFor(type, skip) {
+  const set = new Set(BASE_KINDS[type] || []), cnt = {};
+  (window.SHOPS || []).forEach(s => (s.items || []).forEach(it => { if (it.type === type && it.kind) { set.add(it.kind); cnt[it.kind] = (cnt[it.kind] || 0) + 1; } }));
+  (LS.get(KK, {})[type] || []).forEach(k => set.add(k));
+  drafts.forEach(d => d.items.forEach(it => { if (it !== skip && it.type === type && it.kind) set.add(it.kind); }));
+  return [...set].sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0) || a.localeCompare(b, "ja"));
+}
+function addKind(type, k) { const all = LS.get(KK, {}); all[type] = all[type] || []; if (!all[type].includes(k)) all[type].push(k); LS.set(KK, all); }
 const SDIR = [["sweet", "甘い"], ["bitter", "ほろ苦い"], ["zero", "ちょうど真ん中（±0）"]];
 
 function drawDrafts() {
@@ -197,6 +206,7 @@ function drawItems() {
     <div class="ihead"><b>${String(i + 1).padStart(2, '0')}</b>${d.items.length > 1 ? `<button type="button" class="del" data-del="${i}">この商品を消す</button>` : ''}</div>
     <div class="two"><label class="f"><span>種類</span><select data-k="type">${TYPES.map(([v, l]) => `<option value="${v}" ${it.type === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     <label class="f"><span>価格（円）</span><input data-k="price" inputmode="numeric" value="${esc(it.price)}"></label></div>
+    <label class="f"><span>分類（サイトの絞り込み用）</span><select data-k="kind"><option value="" ${it.kind ? '' : 'selected'}>選んでください</option>${kindsFor(it.type).map(k => `<option value="${esc(k)}" ${it.kind === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}<option value="__new">＋ 新しい分類を追加…</option></select></label>
     <label class="f"><span>商品名</span><input data-k="name" value="${esc(it.name)}"></label>
     <div class="two"><label class="f"><span>甘さ</span><select data-k="sdir">${SDIR.map(([v, l]) => `<option value="${v}" ${it.sdir === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     <label class="f"><span>甘さの数字（0〜5）</span><input data-k="sval" inputmode="decimal" value="${esc(it.sval)}"></label></div>
@@ -250,7 +260,7 @@ function forClaude(d) {
   if (acctOf(d.account)) L.push(`Instagram：@${acctOf(d.account)}`);
   d.items.filter(it => it.name).forEach((it, i) => {
     const s = it.sdir === "zero" ? "±0" : `${it.sdir === "bitter" ? "ほろ苦い" : "甘い"}${it.sval || 0}`;
-    L.push("", `【キャラメルの商品】${i + 1}つ目`, `種類：${it.type}`, `商品名：${it.name}  ${yen(it.price)}`, `甘さ：${s}`, `キャラメル感：${it.caramel}`,
+    L.push("", `【キャラメルの商品】${i + 1}つ目`, `種類：${it.type}`, `分類：${it.kind || "未選択"}`, `商品名：${it.name}  ${yen(it.price)}`, `甘さ：${s}`, `キャラメル感：${it.caramel}`,
       `ひとこと（キャプション）：${it.note || "なし"}`, `ひとこと（サイト）：${it.short || (it.note ? "キャプションと同じ" : "なし")}`);
   });
   return L.join("\n");
@@ -293,7 +303,14 @@ $("items").addEventListener("input", e => {
 });
 $("items").addEventListener("change", e => {
   const box = e.target.closest(".item"), k = e.target.dataset.k; if (!box || !k || e.target.tagName !== "SELECT") return;
-  D().items[+box.dataset.i][k] = e.target.value; update(true);
+  const it = D().items[+box.dataset.i];
+  if (k === "kind" && e.target.value === "__new") {
+    const v = (prompt("新しい分類の名前（例：ラテ、プリン）", "") || "").trim();
+    if (v) { addKind(it.type, v); it.kind = v; } drawItems(); update(true); return;
+  }
+  it[k] = e.target.value;
+  if (k === "type") { if (it.kind && !kindsFor(it.type, it).includes(it.kind)) it.kind = ""; drawItems(); }
+  update(true);
 });
 $("items").addEventListener("click", e => {
   const i = e.target.dataset.del; if (i == null) return;
@@ -333,14 +350,6 @@ $("reset").addEventListener("click", () => { LS.set(ckey(), {}); drawChecks(); }
 
 showDraft();
 }
-// 投稿データは毎回最新を読み込む（スマホに古いデータが残らないように）
-(function () {
-  const sc = document.createElement("script");
-  sc.src = "ig/post.js?t=" + Date.now();
-  sc.onload = start;
-  sc.onerror = start;
-  document.body.appendChild(sc);
-})();
 </script>
 </body>
 </html>
