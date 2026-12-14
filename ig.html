@@ -98,6 +98,7 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 <h2><span class="no">2</span>写真を保存<span class="phshop" id="phShop"></span></h2>
 <button class="btn" id="saveAll" type="button" style="margin:0 0 10px">写真をまとめて保存（全<span id="cnt">0</span>枚）</button>
 <p class="stamp" id="stamp"></p>
+<p class="stamp" id="coverMsg" style="color:#b0442c"></p>
 <p class="hint">押すと共有メニューが開くので「画像を保存」を選ぶと、元の画質のまま番号順にカメラロールに入ります。1枚ずつなら、写真を長押しして「"写真"に保存」。</p>
 <div class="rail" id="rail"></div>
 <div class="nav"><button type="button" id="prev" aria-label="前の写真">‹</button><button type="button" id="next" aria-label="次の写真">›</button></div>
@@ -422,7 +423,10 @@ function chartData(d) {
   return items.length ? { name: d.shop || "店名", area: d.area || "", areaEn: enOf(d), items } : null;
 }
 const chartNo = P.photos.length + 1;
-const chartWithPhotos = () => chartReady && (D().src === P.id || (P.shop && D().shop === P.shop));
+const normName = v => String(v || "").toLowerCase().replace(/[\s　&＆・.\-－ー_]/g, "");
+// 今の下書きが、キットに入っている写真のお店のものか（店名の書き方の違い・空白は気にしない）
+const isPostDraft = d => d.src === P.id || (P.shop && normName(d.shop) === normName(P.shop));
+const chartWithPhotos = () => chartReady && isPostDraft(D());
 const chartName = () => String(chartNo).padStart(2, "0") + "_chart.jpg";
 const chartFile = () => new Promise(r => CH.cv.toBlob(b => r(new File([b], chartName(), { type: "image/jpeg" })), "image/jpeg", .95));
 let chartReady = false, chartUrl = "", chartTmr, fontsOk = false;
@@ -433,7 +437,8 @@ async function drawChart() {
   $("chartN").textContent = String(chartNo).padStart(2, "0");
   $("chartNo").hidden = chartReady; $("chartImg").hidden = !chartReady; $("saveChart").hidden = !chartReady;
   $("cnt").textContent = P.photos.length + (chartWithPhotos() ? 1 : 0);
-  try { await drawCover(chartWithPhotos() ? data : null); } catch (e) {}
+  try { await drawCover(chartWithPhotos() ? data : null); $("coverMsg").textContent = ""; }
+  catch (e) { $("coverMsg").textContent = "表紙に点を打てませんでした（" + (e && e.message || "読み込みエラー") + "）"; }
   if (!data) return;
   CH.draw(data);
   CH.cv.toBlob(b => { if (chartUrl) URL.revokeObjectURL(chartUrl); chartUrl = URL.createObjectURL(b); $("chartImg").src = chartUrl; }, "image/jpeg", .95);
@@ -446,10 +451,9 @@ async function drawCover(data) {
   const el = $("rail").querySelectorAll(".ph img")[C.index || 0];
   if (!data) { coverOk = false; if (el) el.src = "ig/img/" + P.photos[C.index || 0][0] + "?v=" + VER; return; }
   if (!coverImg) {
-    const r = await fetch("ig/img/" + P.photos[C.index || 0][0] + "?v=" + VER, { cache: "no-store" });
-    coverImg = await createImageBitmap(await r.blob());
+    coverImg = await new Promise((ok, ng) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ng; im.src = "ig/img/" + P.photos[C.index || 0][0] + "?v=" + VER + "&c=1"; });
   }
-  CV2.width = coverImg.width; CV2.height = coverImg.height;
+  CV2.width = coverImg.naturalWidth; CV2.height = coverImg.naturalHeight;
   g2.drawImage(coverImg, 0, 0);
   const S = C.S, off = 10000;
   data.items.forEach(it => {
