@@ -25,8 +25,8 @@ window.IG_POST = {
     map: "",
     account: "",
     items: [
-      { type: "drink", name: "", price: "", sdir: "sweet", sval: "", caramel: "", note: "", short: "" },
-      { type: "drink", name: "", price: "", sdir: "sweet", sval: "", caramel: "", note: "", short: "" }
+      { type: "drink", kind: "", name: "", price: "", sdir: "sweet", sval: "", caramel: "", note: "", short: "" },
+      { type: "drink", kind: "", name: "", price: "", sdir: "sweet", sval: "", caramel: "", note: "", short: "" }
     ]
   },
   checks: [
