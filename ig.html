@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Noto+Serif+JP:wght@400;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f2ea;--card:#fffdf9;--ink:#22150c;--sub:#7d6a5b;--line:#e9dccb;--soft:#f1e6d6;--caramel:#c8782e}
 @media (prefers-color-scheme:dark){:root{--bg:#15100c;--card:#1f1712;--ink:#f4e9dc;--sub:#b8a493;--line:#35281f;--soft:#2a2019}}
@@ -82,6 +82,7 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 .ph{position:relative}
 .ph .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:17px;line-height:1}
 .ph .mv{background:none;border:0;color:var(--sub);font-size:13px;font-weight:700;padding:6px 0}
+.ph .nochart{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;aspect-ratio:3/4;background:var(--soft);color:var(--sub);font-size:13px;padding:16px;border-radius:12px}
 .addph{display:flex;align-items:center;justify-content:center;flex:0 0 40%;max-width:180px;aspect-ratio:3/4;border:1px dashed var(--caramel);border-radius:14px;color:var(--caramel);font-weight:700;font-size:14px;scroll-snap-align:start;background:none}
 </style>
 <h2>下書き</h2>
@@ -121,6 +122,7 @@ h2 .no{font:700 24px "Cormorant Garamond",serif;color:var(--caramel)}
 <button class="btn" id="saveAll" type="button" style="margin:0 0 10px">写真をまとめて保存（全<span id="cnt">0</span>枚）</button>
 <p class="hint">押すと共有メニューが開くので「画像を保存」を選ぶと、元の画質のまま番号順にカメラロールに入ります。1枚ずつなら、写真を長押しして「"写真"に保存」。この下書き用の写真は「＋ 写真を追加」から足せます。</p>
 <div class="rail" id="rail"></div>
+<p class="hint" id="autoMsg" style="color:#b0442c"></p>
 <input type="file" id="phFile" accept="image/*" multiple hidden>
 <div class="nav"><button type="button" id="prev" aria-label="前の写真">‹</button><button type="button" id="next" aria-label="次の写真">›</button></div>
 
@@ -179,7 +181,7 @@ const PDB = (() => {
   };
 })();
 const postOf = d => d && d.src ? POSTS.find(p => p.id === d.src) : null;
-const srvPhotos = d => (postOf(d)?.photos || []).map(([f, l]) => ({ src: "ig/img/" + f, name: f, label: l || "" }));
+const srvPhotos = d => { const P = postOf(d), v = P && P.updated ? "?v=" + encodeURIComponent(P.updated) : ""; return (P?.photos || []).map(([f, l]) => ({ src: "ig/img/" + f + v, srv: "ig/img/" + f + v, name: f, label: l || "" })); };
 const urls = []; const revoke = () => { while (urls.length) URL.revokeObjectURL(urls.pop()); };
 
 /* ---------- 1 写真 ---------- */
@@ -214,7 +216,11 @@ let drafts = LS.get(DK, []);
 // Claude が新しい投稿データ（ig/post.js）を入れたら、その内容を下書きとして1回だけ追加する
 const gone = LS.get(GK, []);
 let fresh = null;
+const normName = v => String(v || "").toLowerCase().replace(/[\s　&＆・.\-－ー_]/g, "");
 POSTS.forEach(P => {
+  // 自分で作った同じお店の下書きがあれば、新しく作らずにそこへ写真をつなぐ
+  const same = !drafts.some(d => d.src === P.id) && drafts.find(d => !d.src && d.shop && normName(d.shop) === normName(P.shop));
+  if (same) { same.src = P.id; return; }
   if (P.form && !drafts.some(d => d.src === P.id) && !gone.includes(P.id)) {
     const n = Object.assign(blank(), JSON.parse(JSON.stringify(P.form)), { id: newId(), src: P.id });
     drafts.unshift(n); if (!LS.get("noclock_ig_seen_" + P.id, false)) { fresh = n.id; LS.set("noclock_ig_seen_" + P.id, true); }
@@ -335,6 +341,7 @@ function update(save) {
   const a = acctOf(d.account); $("accOut").textContent = d.account ? (a ? "→ キャプションには @" + a : "→ アカウント名が読み取れません") : "";
   $("title").textContent = d.shop || "IG投稿キット"; $("dTitle").textContent = d.shop || "無題の下書き";
   $("subtitle").textContent = d.area || "";
+  autoSoon();
   if (save) {
     d.updated = Date.now();
     clearTimeout(tmr);
@@ -350,6 +357,208 @@ function drawChecks() {
     `<li><label><input type="checkbox" data-i="${i}" ${st[i] ? 'checked' : ''}><span>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</span></label></li>`).join('');
 }
 
+/* ---------- 味わいチャートの画像（サイトのチャート画像と同じ描き方） ---------- */
+const CH = (() => {
+  const W = 1080, H = 1440, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  const SITE = "gomekk.github.io/Caramel_info";
+  const SERIF = '"Noto Serif JP", "Hiragino Mincho ProN", serif';
+  const SANS = 'Montserrat, "Helvetica Neue", sans-serif';
+  const CX0 = 200, CY0 = 410, CS = 680;
+  const X = v => CX0 + v / 10 * CS;
+  const Y = v => CY0 + CS - v / 10 * CS;
+  function spaced(text, x, y, spacing, align) {
+    const chars = [...text];
+    const widths = chars.map(c => g.measureText(c).width);
+    const total = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+    let cx = align === "center" ? x - total / 2 : align === "right" ? x - total : x;
+    const prev = g.textAlign; g.textAlign = "left";
+    chars.forEach((c, i) => { g.fillText(c, cx, y); cx += widths[i] + spacing; });
+    g.textAlign = prev;
+  }
+  function roundRect(x, y, w, h, r) {
+    g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  function axisLabel(text, x, y, fill, color, vertical, border) {
+    g.font = `500 30px ${SERIF}`;
+    if (vertical) {
+      const h = text.length * 36 + 24, w = 58;
+      roundRect(x - w / 2, y - h / 2, w, h, 4); g.fillStyle = fill; g.fill();
+      if (border) { g.strokeStyle = border; g.lineWidth = 2; g.stroke(); }
+      g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle";
+      [...text].forEach((c, i) => g.fillText(c, x, y - h / 2 + 30 + i * 36));
+    } else {
+      const w = text.length * 32 + 44, h = 54;
+      roundRect(x - w / 2, y - h / 2, w, h, 4); g.fillStyle = fill; g.fill();
+      if (border) { g.strokeStyle = border; g.lineWidth = 2; g.stroke(); }
+      g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle";
+      spaced(text, x, y + 1, 4, "center");
+    }
+  }
+  function mark(type, x, y, scale = 1) {
+    g.save();
+    if (type === "sweets") {
+      const s = 30 * scale; roundRect(x - s / 2, y - s / 2, s, s, 4); g.fillStyle = "#b8742a"; g.fill();
+      g.lineWidth = 3; g.strokeStyle = "#fff"; g.stroke();
+    } else {
+      g.beginPath(); g.arc(x, y, 17 * scale, 0, Math.PI * 2); g.fillStyle = "#7a4a1c"; g.fill();
+      g.lineWidth = 3; g.strokeStyle = "#fff"; g.stroke();
+    }
+    g.restore();
+  }
+  function draw(s) {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = "#f7f1e8"; g.fillRect(0, 0, W, H);
+    g.textBaseline = "alphabetic";
+    g.fillStyle = "#b8742a"; g.font = `600 26px ${SANS}`;
+    spaced("TASTE CHART", W / 2, 118, 9, "center");
+    g.fillStyle = "#3b2a1c"; g.textAlign = "center";
+    let tf = 64; g.font = `600 ${tf}px ${SERIF}`;
+    while (g.measureText(s.name).width > W - 120 && tf > 34) { tf -= 2; g.font = `600 ${tf}px ${SERIF}`; }
+    g.fillText(s.name, W / 2, 205);
+    const ar = s.area || "", en = (s.areaEn || "").toUpperCase();
+    g.font = `400 28px ${SERIF}`; const w1 = g.measureText(ar).width;
+    g.font = `600 18px ${SANS}`; const w2 = en ? [...en].reduce((a, c) => a + g.measureText(c).width, 0) + 5 * (en.length - 1) : 0;
+    const gap = en ? 16 : 0, sx = W / 2 - (w1 + gap + w2) / 2;
+    g.textAlign = "left"; g.fillStyle = "#8a7766"; g.font = `400 28px ${SERIF}`; g.fillText(ar, sx, 258);
+    if (en) { g.fillStyle = "#b8742a"; g.font = `600 18px ${SANS}`; spaced(en, sx + w1 + gap, 256, 5, "left"); }
+    g.textAlign = "center";
+    roundRect(110, 312, 860, 880, 10); g.fillStyle = "#fffaf3"; g.fill(); g.strokeStyle = "#e6d9c7"; g.lineWidth = 2; g.stroke();
+    g.strokeStyle = "#ece2d3"; g.lineWidth = 1.5;
+    for (let v = 0; v <= 10; v++) {
+      g.beginPath(); g.moveTo(X(v), CY0); g.lineTo(X(v), CY0 + CS); g.stroke();
+      g.beginPath(); g.moveTo(CX0, Y(v)); g.lineTo(CX0 + CS, Y(v)); g.stroke();
+    }
+    g.strokeStyle = "#b9a58f"; g.fillStyle = "#b9a58f"; g.lineWidth = 3.5;
+    const arrow = (x, y, dx, dy) => { g.beginPath(); g.moveTo(x, y); g.lineTo(x - dx * 18 - dy * 10, y - dy * 18 - dx * 10); g.lineTo(x - dx * 18 + dy * 10, y - dy * 18 + dx * 10); g.closePath(); g.fill(); };
+    g.beginPath(); g.moveTo(X(5), CY0 + 2); g.lineTo(X(5), CY0 + CS - 2); g.stroke();
+    g.beginPath(); g.moveTo(CX0 + 2, Y(5)); g.lineTo(CX0 + CS - 2, Y(5)); g.stroke();
+    arrow(X(5), CY0 - 2, 0, -1); arrow(X(5), CY0 + CS + 2, 0, 1); arrow(CX0 - 2, Y(5), -1, 0); arrow(CX0 + CS + 2, Y(5), 1, 0);
+    axisLabel("しっかり", W / 2, 360, "#9c4f1c", "#fff");
+    axisLabel("ほんのり", W / 2, 1145, "#f1e4cd", "#7a4a1c", false, "#d8c2a0");
+    axisLabel("ほろ苦い", 154, Y(5), "#4a2810", "#fff", true);
+    axisLabel("甘い", 926, Y(5), "#e3a94f", "#3b2a1c", true);
+    const pts = s.items.map(it => ({ it, x: X(5 + it.sweet), y: Y(it.caramel) }));
+    pts.forEach(p => mark(p.it.type, p.x, p.y));
+    const boxes = [];
+    const L0 = CX0 - 40, L1 = CX0 + CS + 40;
+    pts.forEach(({ it, x, y }) => {
+      const name = it.name, bh = 37;
+      let tw = 0, best = null, fs = 27;
+      for (fs of [27, 24, 21]) {
+        g.font = `600 ${fs}px ${SERIF}`; tw = g.measureText(name).width;
+        const hit = (x0, y0) => {
+          const x1 = x0 + tw + 12, y1 = y0 + bh;
+          if (x0 < L0 || x1 > L1) return true;
+          if (boxes.some(b => x0 < b.x1 + 4 && x1 > b.x0 - 4 && y0 < b.y1 + 4 && y1 > b.y0 - 4)) return true;
+          return pts.some(q => q.x > x0 - 16 && q.x < x1 + 16 && q.y > y0 - 16 && q.y < y1 + 16);
+        };
+        const sides = x < W / 2 ? [1, -1] : [-1, 1];
+        outer: for (const dy of [0, -46, 46, -92, 92, -138, 138]) {
+          for (const sd of sides) {
+            const x0 = sd > 0 ? x + 22 : x - 30 - tw, y0 = y + 11 - 28 + dy;
+            if (!hit(x0, y0)) { best = { x0, y0, sd, dy }; break outer; }
+          }
+          if (dy) {
+            const x0 = Math.min(Math.max(x - tw / 2 - 6, L0), L1 - tw - 12), y0 = y + 11 - 28 + dy;
+            if (!hit(x0, y0)) { best = { x0, y0, sd: 0, dy }; break outer; }
+          }
+        }
+        if (best) break;
+      }
+      if (!best) best = { x0: x + 22, y0: y - 17, sd: 1, dy: 0 };
+      boxes.push({ x0: best.x0, y0: best.y0, x1: best.x0 + tw + 12, y1: best.y0 + bh });
+      const ly = best.y0 + 28, right = best.sd > 0, mid = best.sd === 0;
+      if (best.dy) {
+        g.strokeStyle = "#cdb89e"; g.lineWidth = 2;
+        const ex = mid ? Math.min(Math.max(x, best.x0 + 6), best.x0 + tw + 6) : (right ? best.x0 : best.x0 + tw + 12);
+        const ey = mid ? (best.dy < 0 ? best.y0 + bh : best.y0) : ly - 9;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke();
+        mark(it.type, x, y);
+      }
+      g.fillStyle = "rgba(255,250,243,.85)";
+      roundRect(best.x0, best.y0, tw + 12, bh, 6); g.fill();
+      g.fillStyle = "#3b2a1c"; g.font = `600 ${fs}px ${SERIF}`; g.textAlign = right || mid ? "left" : "right";
+      g.fillText(name, right || mid ? best.x0 + 6 : best.x0 + tw + 6, ly);
+    });
+    g.textAlign = "left"; g.font = `400 26px ${SERIF}`; g.fillStyle = "#8a7766";
+    [["drink", 410], ["sweets", 590]].forEach(([t, x]) => { mark(t, x, 1240, .8); g.fillStyle = "#8a7766"; g.fillText(t, x + 26, 1249); });
+    g.fillStyle = "#7a4a1c"; g.font = `600 24px ${SANS}`;
+    spaced("CARAMEL Info", W / 2, 1338, 8, "center");
+    g.fillStyle = "#8a7766"; g.font = `500 22px ${SANS}`; g.textAlign = "center";
+    g.fillText(SITE, W / 2, 1378);
+  }
+  return { cv, draw };
+})();
+const num = v => { const t = String(v ?? "").replace(/[０-９．]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).trim(); return t === "" || isNaN(+t) ? null : +t; };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const enOf = d => (d.areaEn || "").trim() || ((window.SHOPS || []).find(s => s.area === d.area && s.areaEn) || {}).areaEn || (postOf(d) || {}).areaEn || "";
+function chartData(d) {
+  const items = d.items.filter(it => it.name && num(it.caramel) != null && (it.sdir === "zero" || num(it.sval) != null)).map(it => ({
+    name: it.name, type: it.type === "sweets" ? "sweets" : "drink",
+    sweet: it.sdir === "zero" ? 0 : clamp(num(it.sval), 0, 5) * (it.sdir === "bitter" ? -1 : 1),
+    caramel: clamp(num(it.caramel), 0, 10) }));
+  return items.length ? { name: d.shop || "店名", area: d.area || "", areaEn: enOf(d), items } : null;
+}
+let fontsOk = false;
+async function fonts() {
+  if (fontsOk) return; fontsOk = true;
+  try { await Promise.race([Promise.all([document.fonts.load(`600 64px "Noto Serif JP"`, "あ"), document.fonts.load(`400 28px "Noto Serif JP"`, "あ"), document.fonts.load(`600 26px Montserrat`, "A"), document.fonts.load(`500 22px Montserrat`, "A")]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+}
+const toBlob = cv => new Promise(r => cv.toBlob(r, "image/jpeg", .95));
+const loadImg = src => new Promise((ok, ng) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ng; im.src = src; });
+/* 表紙の小さいチャートに点を打つ（Claude が点なしで用意した表紙に、入力した数値から点を足す） */
+const CV2 = document.createElement("canvas"), g2 = CV2.getContext("2d");
+async function coverBlob(src, C, data) {
+  const im = await loadImg(src);
+  CV2.width = im.naturalWidth; CV2.height = im.naturalHeight; g2.drawImage(im, 0, 0);
+  const S = C.S, off = 10000;
+  data.items.forEach(it => {
+    const px = C.x0 + 12 + (S - 24) * (5 + it.sweet) / 10, py = C.y1 - 12 - (S - 24) * it.caramel / 10;
+    g2.save(); g2.shadowColor = "rgba(30,22,15,.59)"; g2.shadowBlur = 12; g2.shadowOffsetX = off;
+    g2.beginPath(); g2.ellipse(px - off, py + 2, 16, 16, 0, 0, Math.PI * 2); g2.fillStyle = "#000"; g2.fill(); g2.restore();
+    if (it.type === "sweets") {
+      g2.fillStyle = "rgb(250,246,238)"; g2.fillRect(px - 13, py - 13, 27, 27);
+      g2.fillStyle = "rgb(205,140,62)"; g2.fillRect(px - 9, py - 9, 19, 19);
+    } else {
+      g2.beginPath(); g2.arc(px, py, 14.5, 0, Math.PI * 2); g2.fillStyle = "rgb(250,246,238)"; g2.fill();
+      g2.beginPath(); g2.arc(px, py, 10.5, 0, Math.PI * 2); g2.fillStyle = "rgb(205,140,62)"; g2.fill();
+    }
+  });
+  return toBlob(CV2);
+}
+let autoSeq = 0;
+// 入力した数値から「表紙の点」と「最後の味わいチャート」を作り直す（写真の並びはそのまま）
+async function refreshAuto() {
+  const seq = ++autoSeq, d = D(), data = chartData(d), P = postOf(d);
+  const figs = $("rail").querySelectorAll(".ph");
+  // 表紙
+  const ci = P && P.cover ? (P.cover.index || 0) : -1, cp = PH[ci];
+  if (cp && cp.srv) {
+    try {
+      if (data) { const b = await coverBlob(cp.srv, P.cover, data); if (seq !== autoSeq) return; const u = URL.createObjectURL(b); urls.push(u); cp.blob = b; cp.src = u; }
+      else { cp.blob = null; cp.src = cp.srv; }
+      const im = figs[ci] && figs[ci].querySelector("img"); if (im) im.src = cp.src;
+    } catch (e) { $("autoMsg").textContent = "表紙に点を打てませんでした"; }
+  }
+  // 味わいチャート
+  const k = PH.findIndex(p => p.auto), fig = $("chartFig");
+  if (data) {
+    await fonts(); if (seq !== autoSeq) return;
+    CH.draw(data); const b = await toBlob(CH.cv); if (seq !== autoSeq) return;
+    const u = URL.createObjectURL(b); urls.push(u);
+    const rec = { src: u, name: "chart.jpg", label: "味わいチャート（自動）", blob: b, auto: true };
+    if (k >= 0) PH[k] = rec; else PH.push(rec);
+    if (fig) { fig.querySelector("img").src = u; fig.querySelector("img").hidden = false; fig.querySelector(".nochart").hidden = true; fig.querySelector(".n").textContent = String(PH.length).padStart(2, "0"); }
+  } else {
+    if (k >= 0) PH.splice(k, 1);
+    if (fig) { fig.querySelector("img").hidden = true; fig.querySelector(".nochart").hidden = false; fig.querySelector(".n").textContent = ""; }
+  }
+  $("cnt").textContent = PH.length;
+}
+let autoTmr;
+const autoSoon = () => { clearTimeout(autoTmr); autoTmr = setTimeout(refreshAuto, 300); };
 let PH = [];
 async function drawPhotos() {
   const d = D(); revoke();
@@ -359,8 +568,10 @@ async function drawPhotos() {
   $("rail").innerHTML = PH.map((p, i) => `<figure class="ph"><img src="${esc(p.src)}" alt="${esc(p.label)}" loading="${i < 3 ? 'eager' : 'lazy'}">
     ${p.id ? `<button type="button" class="x" data-x="${esc(p.id)}" aria-label="この写真を外す">×</button>` : ''}
     <figcaption><span><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(p.label)}</span>${p.id && i > 0 && PH[i - 1].id ? `<button type="button" class="mv" data-up="${i}">← 前へ</button>` : (p.id ? '' : `<a href="${esc(p.src)}" target="_blank" rel="noopener">開く</a>`)}</figcaption></figure>`).join('')
+    + `<figure class="ph" id="chartFig"><div class="nochart">商品の名前・甘さ・キャラメル感を入力すると、ここに味わいチャートの画像が自動でできます</div><img alt="味わいチャート" hidden><figcaption><span><span class="n"></span>味わいチャート（自動）</span></figcaption></figure>`
     + '<button type="button" class="addph" id="addPh">＋ 写真を追加</button>';
   drawDrafts();
+  refreshAuto();
 }
 $("rail").addEventListener("click", async e => {
   if (e.target.id === "addPh") { $("phFile").click(); return; }
