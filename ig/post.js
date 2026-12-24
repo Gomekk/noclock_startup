@@ -1,7 +1,7 @@
 // IG投稿キットの中身（お店ごとに、このファイルと img フォルダの写真を差し替えます）
 window.IG_POST = {
   id: "crossing-shinjuku",
-  updated: "12/24 20:10",            // 写真を更新した日時
+  updated: "12/24 20:20",            // 写真を更新した日時
   note: "表紙の点と最後のチャート画像は、入力した数値から自動で作られます",
   shop: "Shinjuku CROSSING cafe&dining",
   area: "東京・新宿",
